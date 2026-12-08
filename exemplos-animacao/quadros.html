@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Quadros</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;font-family:Inter,sans-serif}
+.f{width:1280px;height:720px;position:relative;overflow:hidden;margin-bottom:20px}
+.type{font-family:"Courier 10 Pitch","FreeMono",monospace}
+.mono{font-family:"JetBrains Mono",monospace}
+/* dossiê */
+.desk{background:radial-gradient(circle at 40% 40%,#3a2e22,#1a140e)}
+.folder{position:absolute;left:150px;top:70px;width:980px;height:590px;background:#c9a86a;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.6);transform:rotate(-1.5deg)}
+.folder:before{content:"";position:absolute;left:30px;top:-28px;width:220px;height:40px;background:#c9a86a;border-radius:8px 8px 0 0}
+.sheet{position:absolute;left:40px;top:35px;width:900px;height:520px;background:#f2ead8;padding:40px 50px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.photo{position:absolute;left:50px;top:135px;width:230px;height:290px;background:#2b2b2b;border:10px solid #fff;box-shadow:0 6px 12px rgba(0,0,0,.35);transform:rotate(-3deg)}
+.clip{position:absolute;left:130px;top:115px;width:40px;height:70px;border:5px solid #888;border-radius:20px;z-index:3}
+.fields{position:absolute;left:330px;top:115px;font-size:24px;line-height:48px;color:#222}
+.fields b{display:inline-block;width:150px;color:#6b5a3c}
+.stamp{position:absolute;font-family:Inter;font-weight:900;letter-spacing:6px;border:8px solid;padding:10px 26px;border-radius:8px;opacity:.85}
+.hdr{font-size:20px;letter-spacing:4px;color:#8b2b2b;font-weight:bold}
+.cap{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.75);color:#fff;font-size:20px;padding:12px 30px}
+.cap span{color:#ffcc33;font-weight:700;margin-right:10px}
+/* relogio */
+.dark{background:#05070d}
+.flap{display:inline-block;width:120px;height:170px;margin:0 6px;background:linear-gradient(#22262e 49%,#000 49%,#000 51%,#1a1d24 51%);color:#f4f4f4;font-size:130px;font-weight:800;text-align:center;line-height:170px;border-radius:10px;box-shadow:0 10px 20px rgba(0,0,0,.6)}
+/* timeline */
+.cereb{background:radial-gradient(circle at 50% 50%,#0b1d3a,#020812)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(80,160,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(80,160,255,.07) 1px,transparent 1px);background-size:40px 40px}
+</style></head><body>
+
+<!-- 1 CARTÃO DE PERSONAGEM -->
+<div class="f desk" id="q1">
+ <div class="folder"><div class="sheet type">
+  <div class="hdr">ARQUIVO MUTANTE Nº 004 — CONFIDENCIAL</div>
+ </div>
+ <div class="clip"></div>
+ <div class="photo"><svg viewBox="0 0 210 270" width="210" height="270">
+   <rect width="210" height="270" fill="#3a4250"/>
+   <circle cx="105" cy="105" r="52" fill="#11151c"/>
+   <rect x="58" y="92" width="94" height="22" rx="8" fill="#e0262b"/>
+   <path d="M20 270 Q30 170 105 165 Q180 170 190 270Z" fill="#11151c"/>
+ </svg></div>
+ <div class="fields type">
+  <div><b>CODINOME</b> CICLOPE</div>
+  <div><b>NOME</b> Scott Summers</div>
+  <div><b>ATOR</b> James Marsden</div>
+  <div><b>PODER</b> Rajadas ópticas</div>
+  <div><b>FILME</b> O Confronto Final (2006)</div>
+  <div><b>STATUS</b> ______________</div>
+ </div>
+ <div class="stamp" style="left:560px;top:380px;color:#b3121a;border-color:#b3121a;font-size:64px;transform:rotate(-12deg)">MORTO</div>
+ </div>
+ <div class="cap"><span>QUADRO 1</span>Cartão de personagem — o carimbo cai no final do bloco do filme</div>
+</div>
+
+<!-- 2 CARIMBO ALTERADO -->
+<div class="f desk" id="q2">
+ <div class="folder"><div class="sheet type">
+  <div class="hdr">ARQUIVO MUTANTE Nº 004 — ATUALIZADO</div>
+ </div>
+ <div class="clip"></div>
+ <div class="photo"><svg viewBox="0 0 210 270" width="210" height="270">
+   <rect width="210" height="270" fill="#3a4250"/>
+   <circle cx="105" cy="105" r="52" fill="#11151c"/>
+   <rect x="58" y="92" width="94" height="22" rx="8" fill="#e0262b"/>
+   <path d="M20 270 Q30 170 105 165 Q180 170 190 270Z" fill="#11151c"/>
+ </svg></div>
+ <div class="fields type">
+  <div><b>CODINOME</b> CICLOPE</div>
+  <div><b>NOME</b> Scott Summers</div>
+  <div><b>ATOR</b> James Marsden</div>
+  <div><b>PODER</b> Rajadas ópticas</div>
+  <div><b>FILME</b> Dias de um Futuro Esquecido</div>
+  <div><b>STATUS</b> ______________</div>
+ </div>
+ <div class="stamp" style="left:560px;top:380px;color:#b3121a;border-color:#b3121a;font-size:64px;transform:rotate(-12deg);opacity:.18">MORTO</div>
+ <div style="position:absolute;left:540px;top:430px;width:330px;height:8px;background:#222;transform:rotate(-12deg);opacity:.7"></div>
+ <div class="stamp" style="left:500px;top:455px;color:#c99400;border-color:#c99400;font-size:34px;transform:rotate(4deg);background:rgba(255,230,150,.25)">VIVO · LINHA ALTERADA</div>
+ </div>
+ <div class="cap"><span>QUADRO 2</span>Depois da viagem no tempo — o "MORTO" é riscado e vira "VIVO · LINHA ALTERADA"</div>
+</div>
+
+<!-- 3 RELÓGIO -->
+<div class="f dark" id="q3">
+ <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 4px)"></div>
+ <div class="mono" style="position:absolute;top:110px;width:100%;text-align:center;color:#7c8696;font-size:22px;letter-spacing:8px">ANO DA HISTÓRIA</div>
+ <div style="position:absolute;top:170px;width:100%;text-align:center">
+  <span class="flap">1</span><span class="flap">9</span><span class="flap">7</span><span class="flap" style="color:#ff4040;text-shadow:4px 0 #3cf,-4px 0 #f0f">3</span>
+ </div>
+ <div class="mono" style="position:absolute;top:385px;width:100%;text-align:center;color:#56606e;font-size:22px">lançamento do filme: 2014</div>
+ <div style="position:absolute;left:340px;right:340px;top:440px;height:4px;background:#222"><div style="width:62%;height:4px;background:#ff4040"></div></div>
+ <div class="mono" style="position:absolute;top:470px;width:100%;text-align:center;color:#ff4040;font-size:26px;letter-spacing:4px">◄◄ VOLTANDO NO TEMPO</div>
+ <div class="cap"><span>QUADRO 3</span>Relógio cronológico — números giram estilo painel de aeroporto, com glitch na viagem</div>
+</div>
+
+<!-- 4 BIFURCAÇÃO -->
+<div class="f cereb" id="q4"><div class="grid"></div>
+ <svg width="1280" height="720" style="position:absolute;inset:0" font-family="Inter">
+  <defs><filter id="g"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <text x="640" y="70" fill="#9cc7ff" font-size="26" text-anchor="middle" letter-spacing="6" font-weight="700">MAPA DAS REALIDADES</text>
+  <!-- linha comum -->
+  <line x1="80" y1="340" x2="520" y2="340" stroke="#3d8bff" stroke-width="8" filter="url(#g)"/>
+  <!-- original apagada -->
+  <path d="M520 340 C 640 340, 680 470, 820 470 L 1200 470" stroke="#3d8bff" stroke-width="6" fill="none" stroke-dasharray="14 12" opacity=".35"/>
+  <!-- alterada -->
+  <path d="M520 340 C 640 340, 680 210, 820 210 L 1200 210" stroke="#ffc62e" stroke-width="8" fill="none" filter="url(#g)"/>
+  <!-- nós -->
+  <g fill="#0b1d3a" stroke="#3d8bff" stroke-width="5">
+   <circle cx="170" cy="340" r="16"/><circle cx="350" cy="340" r="16"/></g>
+  <circle cx="520" cy="340" r="26" fill="#ff3b3b" filter="url(#g)"/>
+  <circle cx="520" cy="340" r="46" fill="none" stroke="#ff3b3b" stroke-width="3" opacity=".5"/>
+  <g fill="#0b1d3a" stroke="#3d8bff" stroke-width="4" opacity=".4"><circle cx="900" cy="470" r="14"/><circle cx="1060" cy="470" r="14"/></g>
+  <g fill="#0b1d3a" stroke="#ffc62e" stroke-width="5"><circle cx="880" cy="210" r="16"/><circle cx="1000" cy="210" r="16"/><circle cx="1120" cy="210" r="16"/></g>
+  <g fill="#dfe9ff" font-size="17" text-anchor="middle">
+   <text x="170" y="385">1962</text><text x="170" y="405" fill="#7d93b8" font-size="14">Primeira Classe</text>
+   <text x="350" y="385">1973</text><text x="350" y="405" fill="#7d93b8" font-size="14">Paris</text>
+   <text x="520" y="410" fill="#ff7a7a" font-weight="700">PONTO DE RUPTURA</text>
+   <text x="520" y="430" fill="#ff9a9a" font-size="14">Mística poupa Trask</text>
+   <text x="880" y="175">1983</text><text x="880" y="155" fill="#c9a640" font-size="14">Apocalipse</text>
+   <text x="1000" y="175">1992</text><text x="1000" y="155" fill="#c9a640" font-size="14">Fênix Negra</text>
+   <text x="1120" y="175">2023</text><text x="1120" y="155" fill="#c9a640" font-size="14">futuro pacífico</text>
+   <text x="900" y="510" opacity=".5">X-Men</text><text x="1060" y="510" opacity=".5">Confronto Final</text>
+  </g>
+  <text x="1200" y="250" text-anchor="end" fill="#ffc62e" font-size="18" font-weight="700">LINHA ALTERADA</text>
+  <text x="1200" y="545" text-anchor="end" fill="#3d8bff" font-size="18" font-weight="700" opacity=".6">LINHA ORIGINAL (apagada)</text>
+ </svg>
+ <div class="cap"><span>QUADRO 4</span>A bifurcação — o ponto de 1973 pulsa e a linha amarela "brota" da azul</div>
+</div>
+
+<!-- 5 MULTIVERSO -->
+<div class="f" id="q5" style="background:radial-gradient(circle at 50% 50%,#2a0d45,#07020f)">
+ <svg width="1280" height="720" style="position:absolute;inset:0" font-family="Inter">
+  <defs><filter id="g2"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g id="lines" fill="none" stroke-width="2"></g>
+ </svg>
+ <svg width="1280" height="720" style="position:absolute;inset:0" font-family="Inter">
+  <path d="M0 330 C 400 300, 800 360, 1280 320" stroke="#3d8bff" stroke-width="7" fill="none" filter="url(#g2)"/>
+  <path d="M0 400 C 400 430, 800 380, 1280 410" stroke="#ffc62e" stroke-width="7" fill="none" filter="url(#g2)"/>
+  <circle cx="640" cy="365" r="70" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 8"/>
+  <circle cx="640" cy="365" r="8" fill="#fff" filter="url(#g2)"/>
+  <text x="640" y="90" fill="#e3c6ff" font-size="40" font-weight="800" text-anchor="middle" letter-spacing="4">O MULTIVERSO</text>
+  <text x="640" y="130" fill="#b38fd6" font-size="20" text-anchor="middle">as duas linhas da Fox eram só duas entre muitas</text>
+  <text x="80" y="315" fill="#3d8bff" font-size="18" font-weight="700">ORIGINAL</text>
+  <text x="80" y="445" fill="#ffc62e" font-size="18" font-weight="700">ALTERADA</text>
+  <text x="640" y="470" fill="#fff" font-size="18" text-anchor="middle" font-weight="700">PONTO DE ENCONTRO</text>
+  <text x="640" y="494" fill="#d9b8ff" font-size="15" text-anchor="middle">Vingadores: Doutor Destino</text>
+ </svg>
+ <div class="cap"><span>QUADRO 5</span>Zoom out — a câmera se afasta e revela dezenas de linhas roxas ao redor</div>
+</div>
+
+<!-- 6 RAIO-X ARMA X -->
+<div class="f" id="q6" style="background:#06141a">
+ <div class="grid" style="background-image:linear-gradient(rgba(0,255,200,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,200,.06) 1px,transparent 1px)"></div>
+ <svg width="1280" height="720" style="position:absolute;inset:0" font-family="JetBrains Mono">
+  <defs><linearGradient id="met" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d7e3ea"/><stop offset=".55" stop-color="#9fb4c2"/><stop offset=".56" stop-color="#cfe8e4" stop-opacity=".35"/><stop offset="1" stop-color="#cfe8e4" stop-opacity=".35"/></linearGradient>
+  <filter id="g3"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <!-- mão/antebraço esquemático -->
+  <g fill="url(#met)" stroke="#bff" stroke-width="1.5">
+   <rect x="430" y="470" width="40" height="230" rx="18"/><rect x="490" y="470" width="34" height="230" rx="16"/>
+   <rect x="400" y="380" width="170" height="90" rx="30"/>
+   <rect x="405" y="250" width="26" height="130" rx="12"/><rect x="445" y="225" width="28" height="155" rx="12"/>
+   <rect x="487" y="235" width="26" height="145" rx="12"/><rect x="525" y="270" width="24" height="115" rx="11"/>
+   <rect x="565" y="380" width="24" height="80" rx="11" transform="rotate(-30 577 420)"/>
+  </g>
+  <!-- garras -->
+  <g stroke="#e9f6ff" stroke-width="7" stroke-linecap="round" filter="url(#g3)">
+   <line x1="445" y1="225" x2="420" y2="60"/><line x1="472" y1="225" x2="470" y2="50"/><line x1="500" y1="235" x2="520" y2="70"/>
+  </g>
+  <line x1="380" y1="470" x2="620" y2="470" stroke="#00ffc8" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="630" y="476" fill="#00ffc8" font-size="16">◄ revestimento em andamento</text>
+  <g fill="#7ff5dc" font-size="18">
+   <text x="760" y="160" font-size="24" fill="#00ffc8" font-weight="800">PROJETO ARMA X</text>
+   <text x="760" y="200">INDIVÍDUO: LOGAN</text>
+   <text x="760" y="230">PROCEDIMENTO: ADAMANTIUM</text>
+   <text x="760" y="275" fill="#fff">PROGRESSO</text>
+  </g>
+  <rect x="760" y="290" width="360" height="22" fill="none" stroke="#00ffc8"/>
+  <rect x="764" y="294" width="230" height="14" fill="#00ffc8"/>
+  <text x="1130" y="307" fill="#00ffc8" font-size="18" font-family="JetBrains Mono">64%</text>
+  <text x="760" y="360" fill="#ff5050" font-size="18" font-family="JetBrains Mono">⚠ SINAIS VITAIS INSTÁVEIS</text>
+  <text x="60" y="60" fill="#00ffc8" font-size="14" font-family="JetBrains Mono" opacity=".6">REC ● 1979</text>
+ </svg>
+ <div class="cap"><span>QUADRO 6</span>Raio-X da Arma X — o metal "sobe" osso por osso enquanto a barra enche</div>
+</div>
+
+<!-- 7 ABERTURA DE PARTE -->
+<div class="f desk" id="q7">
+ <div style="position:absolute;left:290px;top:120px;width:700px;height:470px;background:#c9a86a;border-radius:8px;box-shadow:0 40px 80px rgba(0,0,0,.7);transform:rotate(1deg)"></div>
+ <div style="position:absolute;left:320px;top:95px;width:240px;height:50px;background:#c9a86a;border-radius:10px 10px 0 0;transform:rotate(1deg)"></div>
+ <div class="type" style="position:absolute;left:380px;top:220px;width:520px;background:#f2ead8;padding:30px 40px;transform:rotate(1deg);box-shadow:0 4px 8px rgba(0,0,0,.3)">
+  <div style="font-size:22px;color:#6b5a3c;letter-spacing:6px">PARTE 3</div>
+  <div style="font-size:48px;color:#1d1d1d;font-weight:bold;margin-top:10px">A NOVA LINHA TEMPORAL</div>
+  <div style="font-size:20px;color:#555;margin-top:16px">Filmes 8 a 13 · 1983–2020s</div>
+ </div>
+ <div class="stamp" style="left:820px;top:430px;color:#1d4fb3;border-color:#1d4fb3;font-size:30px;transform:rotate(-14deg)">ULTRASSECRETO</div>
+ <div class="cap"><span>QUADRO 7</span>Transição entre partes — a pasta se abre e a etiqueta é carimbada</div>
+</div>
+
+<script>
+// linhas roxas do multiverso
+const g=document.getElementById('lines');let s=7;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+for(let i=0;i<46;i++){const y=40+r()*640,a=(r()-.5)*260,b=(r()-.5)*260;
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+ p.setAttribute('d',`M0 ${y} C 400 ${y+a}, 880 ${y+b}, 1280 ${y+(r()-.5)*120}`);
+ p.setAttribute('stroke',`hsla(${270+r()*40},90%,${55+r()*25}%,${.15+r()*.45})`);g.appendChild(p);}
+</script>
+</body></html>
