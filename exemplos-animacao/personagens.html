@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Personagens</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;font-family:Inter,sans-serif}
+.f{width:1280px;height:720px;position:relative;overflow:hidden;margin-bottom:20px;background:radial-gradient(circle at 40% 35%,#3a2e22,#140f0a)}
+.title{position:absolute;top:26px;left:0;right:0;text-align:center;font-family:"Courier 10 Pitch",monospace;color:#e8d6ad;font-size:26px;letter-spacing:6px;font-weight:bold}
+.title small{display:block;font-size:15px;letter-spacing:3px;color:#a8946b;margin-top:4px;font-weight:normal}
+.grid{position:absolute;top:92px;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:center;gap:16px 24px;padding:0 40px}
+.card{width:384px;height:268px;background:#f2ead8;border-radius:4px;box-shadow:0 12px 24px rgba(0,0,0,.55);position:relative;padding:16px;overflow:hidden}
+.card:nth-child(odd){transform:rotate(-.8deg)} .card:nth-child(even){transform:rotate(.7deg)}
+.num{font-family:"Courier 10 Pitch",monospace;font-size:12px;color:#8b2b2b;letter-spacing:3px;font-weight:bold}
+.ph{position:absolute;left:16px;top:38px;width:132px;height:166px;border:7px solid #fff;box-shadow:0 4px 8px rgba(0,0,0,.3);background:#39414f}
+.ph svg{display:block}
+.info{position:absolute;left:164px;top:38px;right:14px;font-family:"Courier 10 Pitch",monospace;color:#222}
+.cn{font-family:Inter;font-weight:900;font-size:24px;letter-spacing:1px;color:#1a1a1a;line-height:1.05}
+.rn{font-size:14px;color:#555;margin:3px 0 10px}
+.lb{font-size:11px;color:#8a7650;letter-spacing:2px;font-weight:bold;margin-top:6px}
+.vl{font-size:14px;line-height:1.25}
+.st{position:absolute;left:16px;right:16px;bottom:14px;display:flex;align-items:center;gap:10px}
+.stamp{font-family:Inter;font-weight:900;font-size:15px;letter-spacing:2px;border:3px solid;padding:3px 9px;border-radius:4px;transform:rotate(-4deg);white-space:nowrap}
+.det{font-family:"Courier 10 Pitch",monospace;font-size:12.5px;color:#444;line-height:1.2}
+.legend{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:22px;font-size:13px;color:#d9c9a3}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style></head><body>
+<div id="root"></div>
+<script>
+const C={ret:['RETORNA','#6b2fb3'],vivo:['VIVO','#1d7a3a'],viva:['VIVA','#1d7a3a'],morto:['MORTO','#b3121a'],var:['VARIANTE ATIVA','#c58a00'],fen:['TRANSCENDEU','#d9531e'],des:['DESTRUÍDO','#b3121a'],der:['DERROTADA','#b3121a'],unk:['DESCONHECIDO','#6b6b6b']};
+// arte: silhueta base + acessórios
+const body=(c='#11151c')=>`<path d="M8 166 Q14 104 60 98 Q106 104 112 166Z" fill="${c}"/>`;
+const head=(c='#11151c',r=27)=>`<circle cx="60" cy="58" r="${r}" fill="${c}"/>`;
+const bg=c=>`<rect width="120" height="152" fill="${c}"/>`;
+const A={
+wolverine:()=>bg('#3d4552')+`<path d="M30 56 L18 24 L42 40 L60 26 L78 40 L102 24 L90 56Z" fill="#0c0f14"/>`+head()+body()+`<g stroke="#e9f2ff" stroke-width="4" stroke-linecap="round"><line x1="88" y1="150" x2="112" y2="96"/><line x1="94" y1="152" x2="118" y2="104"/><line x1="82" y1="148" x2="104" y2="92"/></g>`,
+profx:()=>bg('#2f3b52')+head('#11151c',28)+body()+`<circle cx="60" cy="58" r="40" fill="none" stroke="#7fb2ff" stroke-width="2" opacity=".7"/><circle cx="60" cy="58" r="50" fill="none" stroke="#7fb2ff" stroke-width="1.5" opacity=".4"/><circle cx="98" cy="140" r="22" fill="none" stroke="#9aa3b0" stroke-width="4"/>`,
+magneto:()=>bg('#4a2f3a')+`<path d="M24 62 Q24 18 60 18 Q96 18 96 62 L86 80 L86 56 L34 56 L34 80Z" fill="#a3203a"/>`+head('#11151c',24)+`<path d="M26 58 Q26 22 60 22 Q94 22 94 58 L84 58 Q84 34 60 34 Q36 34 36 58Z" fill="#c42a45"/>`+body('#5b1a2c')+`<path d="M8 166 Q14 104 60 98 L60 166Z" fill="#7a1f35"/>`,
+ciclope:()=>bg('#3a4250')+head()+`<rect x="30" y="48" width="60" height="16" rx="6" fill="#e0262b"/><rect x="30" y="48" width="60" height="16" rx="6" fill="none" stroke="#ff8080" stroke-width="1"/>`+body('#1c2a4a'),
+jean:()=>bg('#2a1a12')+`<path d="M60 150 C 0 110, 10 60, 40 70 C 20 40, 50 30, 60 60 C 70 30, 100 40, 80 70 C 110 60, 120 110, 60 150Z" fill="#ff6a1a" opacity=".55"/><path d="M28 62 Q26 28 60 26 Q94 28 92 62 L96 108 L24 108Z" fill="#a8341c"/>`+head()+body('#1f5130'),
+tempestade:()=>bg('#2d3646')+`<path d="M26 60 Q24 24 60 24 Q96 24 94 60 L100 120 L20 120Z" fill="#eef2f6"/>`+head()+body()+`<path d="M92 10 L78 44 L90 44 L80 74 L104 36 L92 36 L100 10Z" fill="#ffe26a"/>`,
+vampira:()=>bg('#2f3d2f')+`<path d="M28 62 Q26 26 60 26 Q94 28 92 62 L96 110 L24 110Z" fill="#7a3b1c"/><path d="M42 30 Q50 26 56 28 L50 104 L40 104Z" fill="#f4f4f4"/>`+head()+body('#1f4a2a'),
+mistica:()=>bg('#3a2f20')+`<path d="M34 50 Q34 26 60 26 Q86 26 86 50 L84 40 Q60 30 36 40Z" fill="#c0331f"/>`+head('#1f5aa8')+`<ellipse cx="49" cy="58" rx="6" ry="3.5" fill="#ffd400"/><ellipse cx="71" cy="58" rx="6" ry="3.5" fill="#ffd400"/>`+body('#1f5aa8'),
+noturno:()=>bg('#2a2438')+`<path d="M34 46 L26 30 L42 40Z M86 46 L94 30 L78 40Z" fill="#23356e"/>`+head('#23356e')+`<ellipse cx="49" cy="58" rx="5" ry="3" fill="#ffd400"/><ellipse cx="71" cy="58" rx="5" ry="3" fill="#ffd400"/>`+body('#23356e')+`<path d="M104 150 Q118 120 100 100 Q92 92 100 86 L94 84 L104 78 L106 90 Q98 94 106 102 Q124 124 108 152Z" fill="#23356e"/><path d="M60 12 l4 -6 4 6 -4 6Z M72 18 l3 -5 3 5 -3 5Z" fill="#b59cff" opacity=".8"/>`,
+fera:()=>bg('#2c3340')+`<path d="M2 166 Q4 92 60 84 Q116 92 118 166Z" fill="#2546a8"/>`+`<circle cx="60" cy="52" r="32" fill="#2546a8"/><path d="M30 40 l-6 -10 10 6Z M90 40 l6 -10 -10 6Z" fill="#2546a8"/><rect x="40" y="52" width="40" height="10" rx="3" fill="none" stroke="#e6e6e6" stroke-width="2.5"/>`,
+mercurio:()=>bg('#30353d')+`<path d="M30 56 Q26 22 60 24 Q96 22 90 56 L88 44 Q60 30 32 44Z" fill="#d9dde2"/>`+head()+body('#5a6270')+`<g stroke="#cfd6e0" stroke-width="3" stroke-linecap="round" opacity=".8"><line x1="0" y1="80" x2="18" y2="80"/><line x1="0" y1="100" x2="26" y2="100"/><line x1="0" y1="120" x2="14" y2="120"/></g><rect x="38" y="50" width="44" height="12" rx="5" fill="#7a8696" opacity=".9"/>`,
+colossus:()=>bg('#3a3f48')+`<path d="M0 166 Q4 96 60 88 Q116 96 120 166Z" fill="#b8c4cf"/><circle cx="60" cy="54" r="28" fill="#c9d3dc"/><g stroke="#7d8a96" stroke-width="1.5" fill="none"><path d="M60 26 L60 82"/><path d="M34 54 L86 54"/><path d="M20 120 L100 120"/><path d="M60 92 L60 166"/><path d="M30 100 L30 166 M90 100 L90 166"/></g><rect x="40" y="58" width="40" height="0"/>`,
+sabre:()=>bg('#3d3026')+`<path d="M22 70 Q14 20 60 20 Q106 20 98 70 L108 100 L90 80 L30 80 L12 100Z" fill="#c9a36a"/>`+head('#11151c',26)+body('#3a2a1c')+`<g fill="#f2ead8"><path d="M50 74 l3 10 3 -10Z M64 74 l3 10 3 -10Z"/></g><g stroke="#f2ead8" stroke-width="3" stroke-linecap="round"><line x1="16" y1="150" x2="8" y2="128"/><line x1="22" y1="152" x2="16" y2="128"/></g>`,
+stryker:()=>bg('#2f3a2c')+head()+`<path d="M26 50 Q28 28 60 28 Q92 28 94 50Z" fill="#4b5a35"/><rect x="22" y="48" width="76" height="7" rx="3" fill="#36421f"/>`+body('#4b5a35')+`<rect x="34" y="118" width="18" height="6" fill="#d4b13a"/><rect x="34" y="128" width="18" height="6" fill="#b3121a"/>`,
+apocalipse:()=>bg('#2a2430')+`<path d="M20 78 L14 40 L34 54 L40 18 L60 40 L80 18 L86 54 L106 40 L100 78Z" fill="#4a3f8c"/>`+head('#5b5e8f',24)+`<rect x="44" y="52" width="32" height="6" fill="#111"/>`+`<path d="M0 166 Q6 100 60 94 Q114 100 120 166Z" fill="#4a3f8c"/><path d="M40 112 L60 130 L80 112" stroke="#b0a3ff" stroke-width="3" fill="none"/>`,
+cassandra:()=>bg('#1f2630')+head('#c9ccd2',27)+`<path d="M8 166 Q14 104 60 98 Q106 104 112 166Z" fill="#1a1a1a"/><rect x="60" y="0" width="60" height="152" fill="#000" opacity=".35"/><circle cx="60" cy="58" r="38" fill="none" stroke="#ff4fd8" stroke-width="2" opacity=".6"/><circle cx="50" cy="58" r="3" fill="#ff4fd8"/><circle cx="70" cy="58" r="3" fill="#ff4fd8"/>`,
+deadpool:()=>bg('#3a2a2a')+head('#b01e23',28)+`<path d="M60 31 L60 85" stroke="#111" stroke-width="3"/><ellipse cx="45" cy="56" rx="13" ry="10" fill="#111"/><ellipse cx="75" cy="56" rx="13" ry="10" fill="#111"/><ellipse cx="46" cy="57" rx="7" ry="4" fill="#fff"/><ellipse cx="74" cy="57" rx="7" ry="4" fill="#fff"/>`+body('#b01e23')+`<g stroke="#6b6b6b" stroke-width="5" stroke-linecap="round"><line x1="88" y1="100" x2="112" y2="70"/><line x1="32" y1="100" x2="8" y2="70"/></g>`,
+laura:()=>bg('#2e3238')+`<path d="M30 62 Q26 26 60 26 Q94 26 90 62 L96 124 L24 124Z" fill="#0b0b0b"/>`+head('#1b1f26',25)+body('#4a2f38')+`<g stroke="#e9f2ff" stroke-width="3.5" stroke-linecap="round"><line x1="92" y1="150" x2="110" y2="110"/><line x1="98" y1="152" x2="116" y2="116"/></g>`,
+cable:()=>bg('#2a2e34')+head()+`<path d="M30 46 Q30 30 60 28 Q90 30 90 46 L88 40 Q60 32 32 40Z" fill="#dfe3e8"/><circle cx="70" cy="57" r="5" fill="#ffb21a"/><circle cx="70" cy="57" r="10" fill="#ffb21a" opacity=".3"/>`+body('#3b4334')+`<path d="M8 166 Q14 104 40 100 L40 166Z" fill="#8f9aa6"/><rect x="66" y="112" width="54" height="14" rx="3" fill="#5a5f66"/>`,
+gambit:()=>bg('#2b2230')+`<path d="M32 50 Q30 26 60 26 Q90 26 88 50 L84 38 Q60 30 36 38Z" fill="#5a3a24"/>`+head()+`<ellipse cx="49" cy="58" rx="4" ry="3" fill="#ff2a2a"/><ellipse cx="71" cy="58" rx="4" ry="3" fill="#ff2a2a"/>`+`<path d="M4 166 Q10 100 60 96 Q110 100 116 166Z" fill="#6b4a2a"/><g transform="translate(80 108)"><rect x="0" y="0" width="16" height="22" rx="2" fill="#fff" transform="rotate(-20)"/><rect x="6" y="-4" width="16" height="22" rx="2" fill="#fff"/><rect x="12" y="-4" width="16" height="22" rx="2" fill="#fff" transform="rotate(20 12 -4)"/></g><circle cx="98" cy="114" r="20" fill="#ff4fd8" opacity=".35"/>`,
+};
+const P={
+profx:['PROFESSOR X','Charles Xavier','Patrick Stewart / James McAvoy','Telepatia','ret','Morre em Logan; volta em Doutor Destino'],
+magneto:['MAGNETO','Erik Lehnsherr','Ian McKellen / Michael Fassbender','Controle do magnetismo','ret','Poderes voltando no fim de O Confronto Final'],
+wolverine:['WOLVERINE','James "Logan" Howlett','Hugh Jackman','Fator de cura e garras','var','Morre em Logan; variante vive em D&W'],
+ciclope:['CICLOPE','Scott Summers','James Marsden / Tye Sheridan','Rajadas ópticas','ret','Morto na linha original; vivo na alterada'],
+jean:['JEAN GREY','Jean Grey','Famke Janssen / Sophie Turner','Telepatia e telecinese','fen','Morre no Confronto Final; vira Fênix em 1992'],
+tempestade:['TEMPESTADE','Ororo Munroe','Halle Berry / Alexandra Shipp','Controle do clima','viva','Assume a escola no fim de O Confronto Final'],
+vampira:['VAMPIRA','Marie','Anna Paquin','Absorve poderes e memórias','viva','Toma a cura em O Confronto Final'],
+mistica:['MÍSTICA','Raven Darkhölme','Rebecca Romijn / Jennifer Lawrence','Mudança de forma','ret','Curada no Confronto Final; jovem morre em 1992'],
+noturno:['NOTURNO','Kurt Wagner','Alan Cumming / Kodi Smit-McPhee','Teletransporte','ret','Ausente desde X2 na linha original'],
+fera:['FERA','Hank McCoy','Kelsey Grammer / Nicholas Hoult','Força e agilidade','ret','Também aparece em As Marvels (2023)'],
+mercurio:['MERCÚRIO','Peter Maximoff','Evan Peters','Supervelocidade','vivo','Filho de Magneto (linha alterada)'],
+colossus:['COLOSSUS','Piotr Rasputin','Stefan Kapičić (voz)','Corpo de aço orgânico','vivo','Aliado de Deadpool'],
+sabre:['DENTES-DE-SABRE','Victor Creed','Liev Schreiber / Tyler Mane','Fator de cura e garras','unk','Último confronto em Origens: Wolverine'],
+stryker:['WILLIAM STRYKER','Coronel do Exército','Brian Cox / Danny Huston / Josh Helman','Nenhum (humano)','morto','Afogado na represa em X2'],
+apocalipse:['APOCALIPSE','En Sabah Nur','Oscar Isaac','Absorve e amplia poderes','des','Desintegrado por Jean em 1983'],
+cassandra:['CASSANDRA NOVA','Irmã gêmea de Xavier','Emma Corrin','Telepatia e telecinese','der','Eliminada no clímax de D&W'],
+deadpool:['DEADPOOL','Wade Wilson','Ryan Reynolds','Fator de cura','vivo','Realidade salva pela TVA'],
+laura:['X-23','Laura Kinney','Dafne Keen','Fator de cura e garras','viva','Reaparece no Vazio em D&W'],
+cable:['CABLE','Nathan Summers','Josh Brolin','Viajante do tempo, braço biônico','vivo','Fica no presente com a X-Force'],
+gambit:['GAMBIT','Remy LeBeau','Channing Tatum','Carrega objetos com energia','ret','Destino incerto após D&W; volta em Doutor Destino'],
+};
+const sheets=[
+['A EQUIPE CLÁSSICA','os fundadores e os primeiros X-Men',['profx','magneto','wolverine','ciclope','jean','tempestade']],
+['ALIADOS E IRMANDADE','mutantes que cruzam as duas gerações',['vampira','mistica','noturno','fera','mercurio','colossus']],
+['OS VILÕES','as ameaças dos 14 filmes',['sabre','stryker','apocalipse','cassandra']],
+['A ERA DO MULTIVERSO','os personagens que ligam a Fox ao MCU',['deadpool','laura','cable','gambit']],
+];
+let n=1,html='';
+sheets.forEach((s,i)=>{
+ html+=`<div class="f" id="s${i+1}"><div class="title">${s[0]}<small>${s[1]}</small></div><div class="grid" style="${s[2].length==4?'padding:0 230px;gap:16px 40px':''}">`;
+ s[2].forEach(k=>{const p=P[k],c=C[p[4]];
+  html+=`<div class="card"><div class="num">ARQUIVO Nº ${String(n++).padStart(3,'0')}</div>
+  <div class="ph"><svg viewBox="0 0 120 152" width="118" height="152">${A[k]()}</svg></div>
+  <div class="info"><div class="cn">${p[0]}</div><div class="rn">${p[1]}</div>
+  <div class="lb">ATOR</div><div class="vl">${p[2]}</div><div class="lb">PODER</div><div class="vl">${p[3]}</div></div>
+  <div class="st"><div class="stamp" style="color:${c[1]};border-color:${c[1]}">${c[0]}</div><div class="det">${p[5]}</div></div></div>`;});
+ html+=`</div><div class="legend"><span><i style="background:#6b2fb3"></i>retorna em Doutor Destino</span><span><i style="background:#1d7a3a"></i>vivo</span><span><i style="background:#c58a00"></i>variante</span><span><i style="background:#d9531e"></i>transcendeu</span><span><i style="background:#b3121a"></i>morto / destruído</span><span><i style="background:#6b6b6b"></i>desconhecido</span></div></div>`;
+});
+document.getElementById('root').innerHTML=html;
+</script></body></html>
