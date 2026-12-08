@@ -1,0 +1,245 @@
+{
+ "voices": {
+  "N": {
+   "nome": "Narrador",
+   "voice_id": "mIgzUFvoCFT3Ux9rdB3u"
+  },
+  "D": {
+   "nome": "Doutor Destino",
+   "voice_id": "4XmhZ74tBbUVCXIYNMMo"
+  },
+  "V": {
+   "nome": "Victor (jovem)",
+   "voice_id": "6TTixGON25Rq6y6JrW7V"
+  },
+  "W": {
+   "nome": "Werner von Doom",
+   "voice_id": "zoe2cQFqDDW4DteHDEWI"
+  },
+  "R": {
+   "nome": "Reed Richards",
+   "voice_id": "xKvjc3Nd3YFOegnOuntg"
+  },
+  "B": {
+   "nome": "O Barão",
+   "voice_id": "bEYEuRWlSrSpweXZIhwF"
+  }
+ },
+ "segs": [
+  {
+   "id": "s01",
+   "spk": "N",
+   "text": "Ele governa um país inteiro. Já enfrentou o Quarteto Fantástico, os Vingadores e até o próprio Mephisto. Para muitos fãs, é o maior vilão da Marvel."
+  },
+  {
+   "id": "s02",
+   "spk": "D",
+   "text": "Vocês ousam falar de Destino sem conhecer a sua história? Pois então... ouçam."
+  },
+  {
+   "id": "s03",
+   "spk": "N",
+   "text": "Hoje você vai conhecer a origem do Doutor Destino nas HQs: do menino que perdeu tudo nas montanhas da Latvéria ao rei de armadura que jurou superar Reed Richards."
+  },
+  {
+   "id": "s04",
+   "spk": "N",
+   "text": "Tudo começa em 1962. Stan Lee e Jack Kirby tinham acabado de lançar o Quarteto Fantástico e precisavam de um vilão à altura."
+  },
+  {
+   "id": "s05",
+   "spk": "N",
+   "text": "Em julho daquele ano, na edição número cinco, surgia um homem de armadura de metal e capa verde. Seu nome: Doutor Destino."
+  },
+  {
+   "id": "s06",
+   "spk": "N",
+   "text": "Logo na estreia, ele faz a Mulher Invisível de refém e obriga os heróis a viajar no tempo para roubar o tesouro do pirata Barba Negra."
+  },
+  {
+   "id": "s07",
+   "spk": "N",
+   "text": "Mas a origem completa do vilão só seria contada em 1964, no segundo Anual do Quarteto Fantástico. E é essa história que vamos seguir."
+  },
+  {
+   "id": "s08",
+   "spk": "N",
+   "text": "Victor von Doom nasceu na Latvéria, um pequeno reino fictício do Leste Europeu, numa comunidade romani, os ciganos, como as revistas da época os chamavam."
+  },
+  {
+   "id": "s09",
+   "spk": "N",
+   "text": "Seu pai, Werner, era um curandeiro respeitado. Sua mãe, Cynthia, praticava feitiçaria em segredo. Ela morreu quando Victor ainda era muito pequeno."
+  },
+  {
+   "id": "s10",
+   "spk": "N",
+   "text": "Certa noite, os soldados do Barão que governava a região levaram Werner até o castelo. A esposa do nobre estava gravemente doente."
+  },
+  {
+   "id": "s11",
+   "spk": "B",
+   "text": "[angry] Você é o curandeiro! Salve a minha esposa... ou pagará com a própria vida!"
+  },
+  {
+   "id": "s12",
+   "spk": "N",
+   "text": "Werner fez tudo o que podia, mas a doença não tinha cura. Quando a mulher morreu, o Barão acusou o curandeiro de assassinato."
+  },
+  {
+   "id": "s13",
+   "spk": "N",
+   "text": "Werner fugiu com o filho pelas montanhas, em pleno inverno. A nevasca não dava trégua."
+  },
+  {
+   "id": "s14",
+   "spk": "W",
+   "text": "[weak, shivering] Victor... fique perto de mim, meu filho. Eu vou te manter aquecido."
+  },
+  {
+   "id": "s15",
+   "spk": "N",
+   "text": "Na manhã seguinte, Victor acordou vivo, enrolado no casaco do pai. Werner tinha morrido congelado para proteger o filho."
+  },
+  {
+   "id": "s16",
+   "spk": "N",
+   "text": "Diante do corpo do pai, o menino culpou o Barão, e o mundo inteiro, pela tragédia."
+  },
+  {
+   "id": "s17",
+   "spk": "V",
+   "text": "[holding back tears, angry] Eu juro... ninguém nunca mais vai tirar nada de mim."
+  },
+  {
+   "id": "s18",
+   "spk": "N",
+   "text": "De volta ao acampamento, Victor encontrou um baú escondido entre os pertences da mãe: livros e objetos de magia. Foi assim que descobriu que Cynthia era uma feiticeira."
+  },
+  {
+   "id": "s19",
+   "spk": "N",
+   "text": "A partir dali, ele decidiu dominar duas forças ao mesmo tempo: a ciência do pai e a magia da mãe."
+  },
+  {
+   "id": "s20",
+   "spk": "N",
+   "text": "Victor cresceu e se tornou um gênio. Suas invenções impressionavam a todos, e o seu nome virou lenda entre o seu povo."
+  },
+  {
+   "id": "s21",
+   "spk": "N",
+   "text": "A fama chegou aos Estados Unidos. Um reitor viajou até a Latvéria e ofereceu ao jovem uma bolsa de estudos numa universidade americana."
+  },
+  {
+   "id": "s22",
+   "spk": "N",
+   "text": "No campus, Victor conheceu um estudante tão brilhante quanto ele: Reed Richards, o futuro Senhor Fantástico."
+  },
+  {
+   "id": "s23",
+   "spk": "R",
+   "text": "Oi! Ouvi dizer que você é o melhor aluno de ciências daqui. Que tal a gente trabalhar junto?"
+  },
+  {
+   "id": "s24",
+   "spk": "V",
+   "text": "[cold, arrogant] Victor von Doom não precisa de parceiros."
+  },
+  {
+   "id": "s25",
+   "spk": "N",
+   "text": "Em segredo, Victor construía uma máquina para alcançar outras dimensões. O objetivo: chegar ao mundo dos mortos e falar com a mãe."
+  },
+  {
+   "id": "s26",
+   "spk": "N",
+   "text": "Reed viu os cálculos e percebeu um erro."
+  },
+  {
+   "id": "s27",
+   "spk": "R",
+   "text": "[worried] Victor, espera! Essas equações estão erradas. Se você ligar isso, vai explodir!"
+  },
+  {
+   "id": "s28",
+   "spk": "V",
+   "text": "[dismissive] Você só tem inveja do meu gênio, Richards."
+  },
+  {
+   "id": "s29",
+   "spk": "N",
+   "text": "Victor ligou a máquina mesmo assim."
+  },
+  {
+   "id": "s30",
+   "spk": "N",
+   "text": "A explosão destruiu o laboratório e deixou uma cicatriz no seu rosto. Expulso da universidade, Victor nunca aceitou o próprio erro. Para sempre, a culpa seria de Reed Richards."
+  },
+  {
+   "id": "s31",
+   "spk": "N",
+   "text": "Sem rumo, Victor vagou pelo mundo até cair exausto nas montanhas do Tibete. Lá, foi acolhido por uma ordem de monges."
+  },
+  {
+   "id": "s32",
+   "spk": "N",
+   "text": "Ele aprendeu os segredos daqueles monges e, em pouco tempo, passou a comandá-los. Ordenou que forjassem para ele uma armadura de metal e uma máscara."
+  },
+  {
+   "id": "s33",
+   "spk": "N",
+   "text": "Em recontagens posteriores, Victor veste a máscara ainda em brasa, sem esperar o metal esfriar. O rosto, já marcado, fica de vez desfigurado."
+  },
+  {
+   "id": "s34",
+   "spk": "D",
+   "text": "[solemn] Victor von Doom está morto. De hoje em diante... eu sou Destino."
+  },
+  {
+   "id": "s35",
+   "spk": "N",
+   "text": "Com ciência e feitiçaria, ele voltou à Latvéria, derrubou o governo tirano e se coroou monarca absoluto do país."
+  },
+  {
+   "id": "s36",
+   "spk": "N",
+   "text": "Como chefe de Estado, Destino ganhou imunidade diplomática: podia atacar seus inimigos e depois se esconder atrás das fronteiras do próprio reino."
+  },
+  {
+   "id": "s37",
+   "spk": "N",
+   "text": "E o alvo da sua vingança era claro: Reed Richards e o Quarteto Fantástico."
+  },
+  {
+   "id": "s38",
+   "spk": "N",
+   "text": "Agora, algumas curiosidades. Primeira: o Doutor do nome não vem de um diploma. Victor foi expulso antes de concluir os estudos."
+  },
+  {
+   "id": "s39",
+   "spk": "N",
+   "text": "Segunda: Jack Kirby chegou a comentar que imaginava a cicatriz de Victor como algo pequeno. Na visão dele, o que desfigurava Destino era a vaidade."
+  },
+  {
+   "id": "s40",
+   "spk": "N",
+   "text": "E terceira: o desejo de resgatar a mãe atravessou décadas. Em 1989, na graphic novel Triunfo e Tormento, de Roger Stern e Mike Mignola, Destino finalmente liberta a alma de Cynthia das garras de Mephisto."
+  },
+  {
+   "id": "s41",
+   "spk": "N",
+   "text": "Gênio, feiticeiro, rei e vilão. Mais do que um homem de armadura, Victor von Doom é a história de alguém que preferiu culpar o mundo a admitir um único erro."
+  },
+  {
+   "id": "s42",
+   "spk": "D",
+   "text": "[menacing] Destino não erra. Destino... apenas espera."
+  },
+  {
+   "id": "s43",
+   "spk": "N",
+   "text": "Se você curtiu, deixe seu like e diga nos comentários: qual vilão a gente conta a origem no próximo vídeo?"
+  }
+ ]
+}
