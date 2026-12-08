@@ -19,11 +19,20 @@ def add(buf, x, t, g=1.0):
 voice = np.zeros(N, np.float32)
 for v in TL['voice']:
     with wave.open(v['f']) as w: a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768; sr = w.getframerate()
-    a = resample_poly(a, 160, 147) if sr == 22050 else a
+    if sr != SR: from math import gcd; g = gcd(SR, sr); a = resample_poly(a, SR // g, sr // g).astype(np.float32)
     add(voice, a, v['t'])
 # tratamento de voz: limpeza, presença, compressão suave
-voice = hp(voice, 75); voice = voice + .35 * bp(voice, 2500, 5000)
-env = np.sqrt(np.maximum(lp(voice ** 2, 8), 0) + 1e-9); gain = np.minimum(1, (0.12 / np.maximum(env, 1e-4)) ** .35); voice = voice * gain
+from scipy.signal import oaconvolve
+voice = hp(voice, 80, 3)
+voice = voice + .28 * bp(voice, 110, 260) - .18 * bp(voice, 320, 520) + .30 * bp(voice, 2500, 5000) + .12 * hp(voice, 8500)  # corpo, menos "caixa", presença, ar
+# de-esser: abaixa sibilância (5–9 kHz) só quando ela passa do limite
+sib = bp(voice, 5000, 9000); se = np.sqrt(lp(sib ** 2, 40) + 1e-10); thr = np.percentile(se[se > 1e-4], 90) if np.any(se > 1e-4) else 1
+voice = voice - sib * np.clip(1 - thr / np.maximum(se, 1e-9), 0, .6); del sib, se
+# compressão suave (nivela o volume entre frases)
+env = np.sqrt(np.maximum(lp(voice ** 2, 8), 0) + 1e-9); gain = np.minimum(1, (0.12 / np.maximum(env, 1e-4)) ** .4); voice = voice * gain; del env, gain
+# ambiência curta (sala pequena), bem discreta, para a voz não soar "seca" de robô
+ir_t = tt(.28); ir = (rng.standard_normal(len(ir_t)) * np.exp(-ir_t * 22)).astype(np.float32); ir = lp(ir, 6000); ir /= np.sqrt((ir ** 2).sum())
+voice = voice + .10 * oaconvolve(voice, ir)[:len(voice)].astype(np.float32); del ir
 voice = voice / (np.abs(voice).max() + 1e-9) * .9
 venv = lp(np.abs(voice), 3); venv = venv / (venv.max() + 1e-9)
 

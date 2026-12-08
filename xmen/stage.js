@@ -157,9 +157,9 @@ R.intro = (ctx, b, t) => {
   // 4) logotipo com fonte de pincel (como o do canal)
   const LX = 1300;
   const slam = (s, y, t0, o) => { const q = lin(lt, t0, t0 + .22); if (q <= 0) return; ctx.save(); ctx.translate(LX, y); ctx.rotate(-.06); const sc = mix(2.6, 1, eo(q)); ctx.scale(sc, sc); ctx.globalAlpha = cl(q * 4);
-    ctx.font = font('Knewave', o.s); const s0 = fit(ctx, s, o.max || 1150, o.s, 'Knewave');
-    txt(ctx, s, 0, 0, { f: 'Knewave', s: s0, fill: null, stroke: '#000', sw: o.sw + 18, shadow: null });
-    txt(ctx, s, 0, 0, { f: 'Knewave', s: s0, fill: o.fill, stroke: o.stroke, sw: o.sw, shadow: o.shadow, sx: 12, sy: 12 }); ctx.restore(); };
+    ctx.font = font('Sedgwick', o.s); const s0 = fit(ctx, s, o.max || 1150, o.s, 'Sedgwick');
+    txt(ctx, s, 0, 0, { f: 'Sedgwick', s: s0, fill: null, stroke: '#000', sw: o.sw + 18, shadow: null });
+    txt(ctx, s, 0, 0, { f: 'Sedgwick', s: s0, fill: o.fill, stroke: o.stroke, sw: o.sw, shadow: o.shadow, sx: 12, sy: 12 }); ctx.restore(); };
   slam('EU TÔ', 330, 2.72, { s: 170, fill: '#fff', stroke: '#000', sw: 14, shadow: '#000' });
   slam('DESOCUPADO', 530, 2.98, { s: 200, fill: C.red, stroke: '#fff', sw: 16, shadow: '#000', max: 980 });
   // coroa (rabisco amarelo, como na logo)
@@ -439,7 +439,7 @@ R.outro = (ctx, b, t) => {
   const p = eob(lin(lt, .1, .7)); const r = 170 * p;
   if (r > 1) { ctx.save(); ctx.translate(W / 2, 300); ctx.rotate(t); ctx.strokeStyle = C.red; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(0, 0, r + 20, 0, 2.4); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, r + 20, 3.14, 5.5); ctx.stroke(); ctx.restore();
     ctx.save(); ctx.beginPath(); ctx.arc(W / 2, 300, r, 0, 7); ctx.clip(); ctx.drawImage(IMG.perfil, W / 2 - r, 300 - r, r * 2, r * 2); ctx.restore(); ctx.strokeStyle = C.red; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(W / 2, 300, r, 0, 7); ctx.stroke(); }
-  const q = lin(lt, .5, .9); ctx.globalAlpha = q; txt(ctx, 'EU TÔ DESOCUPADO', W / 2, 545, { f: 'Knewave', s: 76, fill: '#fff', stroke: '#000', sw: 10, shadow: C.red, sx: 5, sy: 5 }); ctx.globalAlpha = 1;
+  const q = lin(lt, .5, .9); ctx.globalAlpha = q; txt(ctx, 'EU TÔ DESOCUPADO', W / 2, 545, { f: 'Sedgwick', s: 76, fill: '#fff', stroke: '#000', sw: 10, shadow: C.red, sx: 5, sy: 5 }); ctx.globalAlpha = 1;
   // botões
   const btn = (x, label, col, rt, icon) => { const k = eob(lin(lt, rt, rt + .4)); if (k <= 0) return; ctx.save(); ctx.translate(x, 700); ctx.scale(k, k); const press = Math.sin(cl((lt - rt - 1) / .25) * Math.PI) * .08; ctx.scale(1 - press, 1 - press); rr(ctx, -210, -60, 420, 120, 60); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = '#000'; ctx.lineWidth = 6; ctx.stroke(); txt(ctx, icon + ' ' + label, 0, 4, { f: 'Bangers', s: 58, fill: '#fff', ls: 2 }); ctx.restore(); };
   btn(W / 2 - 480, 'COMENTA', '#2a2a32', .9, '💬'); btn(W / 2, 'LIKE', '#2a2a32', 1.2, '👍'); btn(W / 2 + 480, 'INSCREVA-SE', C.red, 1.5, '🔔');
@@ -743,7 +743,7 @@ window.draw = draw;
 window.grab = (t, f, q = .92) => { draw(t); return cv.toDataURL('image/jpeg', q); };
 (async () => {
   await Promise.all(NAMES.map(load));
-  await Promise.all(['Anton', 'Bangers', 'Marker', 'Bebas', 'Knewave'].map(f => document.fonts.load(`40px ${f}`, 'ÁÉÍÓÚÃÕÇ áéíóúãõç')));
+  await Promise.all(['Anton', 'Bangers', 'Marker', 'Bebas', 'Sedgwick'].map(f => document.fonts.load(`40px ${f}`, 'ÁÉÍÓÚÃÕÇ áéíóúãõç')));
   await document.fonts.load('800 40px Inter'); await document.fonts.load('40px Inter');
   prep(); draw(0); window.ready = true;
 })();
