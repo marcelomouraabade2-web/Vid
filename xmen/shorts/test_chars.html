@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#333}</style></head><body><canvas id="c" width="2400" height="1500"></canvas>
+<script type="module">
+import { drawChar, NAMES } from './chars.js';
+const c = document.getElementById('c').getContext('2d');
+c.fillStyle = '#e8e2d0'; c.fillRect(0, 0, 2400, 1500);
+NAMES.forEach((n, i) => { c.save(); c.translate(200 + (i % 6) * 400, 700 + Math.floor(i / 6) * 760); c.scale(.82, .82);
+  const pose = { armL: [.3, .2], armR: [.3, .2] };
+  if (n === 'logan') pose.armR = [1.2, -.6]; if (n === 'magneto') pose.armR = [2.4, .3];
+  drawChar(c, n, { t: 1, pose, claws: 1, energy: n === 'doom' ? 'rgba(60,255,120,.8)' : (n === 'magneto' ? 'rgba(200,120,255,.8)' : null) }); c.restore(); c.fillStyle = '#000'; c.font = '30px sans-serif'; c.fillText(n, 120 + (i % 6) * 400, 740 + Math.floor(i / 6) * 760); });
+window.done = true;
+</script></body></html>
