@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Cenas</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;font-family:Inter,sans-serif}
+.f{width:1280px;height:720px;position:relative;overflow:hidden;margin-bottom:20px}
+.f svg{position:absolute;inset:0}
+.lt{position:absolute;left:60px;bottom:58px;background:rgba(10,12,18,.82);border-left:6px solid #ffc62e;padding:12px 22px 14px;color:#fff;max-width:760px}
+.lt b{display:block;font-size:13px;letter-spacing:4px;color:#ffc62e;margin-bottom:4px}
+.lt span{font-size:22px;line-height:1.3}
+.yr{position:absolute;right:50px;top:40px;font-family:"JetBrains Mono",monospace;color:#fff;font-size:44px;font-weight:800;background:rgba(0,0,0,.45);padding:4px 16px;border-radius:6px}
+.yr small{display:block;font-size:12px;letter-spacing:3px;color:#bbb;font-weight:400}
+</style></head><body>
+<div id="root"></div>
+<script>
+// ================= BIBLIOTECA DE PERSONAGENS (estilo vetorial plano) =================
+const sh=(c,a=.18)=>`fill="#000" opacity="${a}"`;
+function face(o){
+ const e=o.eyes||'#1b1b1b',ex=o.expr||'neutral';let s='';
+ if(o.visor) s+=`<rect x="-25" y="-272" width="50" height="14" rx="7" fill="#e0262b"/><rect x="-25" y="-272" width="50" height="5" rx="2.5" fill="#ff8a8a" opacity=".8"/><rect x="-40" y="-276" width="80" height="22" rx="11" fill="#ff3030" opacity=".18"/>`;
+ else if(o.mask){}
+ else{
+  if(o.glow) s+=`<ellipse cx="-9" cy="-263" rx="8" ry="6" fill="${o.glow}" opacity=".35"/><ellipse cx="9" cy="-263" rx="8" ry="6" fill="${o.glow}" opacity=".35"/>`;
+  const ec=o.glow||e;
+  s+=`<ellipse cx="-9" cy="-263" rx="3.4" ry="4.4" fill="${ec}"/><ellipse cx="9" cy="-263" rx="3.4" ry="4.4" fill="${ec}"/>`;
+  if(!o.glow) s+=`<circle cx="-8" cy="-264.5" r="1.2" fill="#fff"/><circle cx="10" cy="-264.5" r="1.2" fill="#fff"/>`;
+  const bc=o.brow||'#2a1d14';
+  const br={neutral:'M-15 -272 L-4 -271 M4 -271 L15 -272',angry:'M-15 -275 L-4 -269 M4 -269 L15 -275',sad:'M-15 -269 L-4 -273 M4 -273 L15 -269',smile:'M-15 -273 Q-9 -276 -4 -273 M4 -273 Q9 -276 15 -273',determined:'M-15 -274 L-4 -270 M4 -270 L15 -274'}[ex];
+  s+=`<path d="${br}" stroke="${bc}" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+  s+=`<path d="M0 -260 L-3 -251 L2 -251" stroke="#000" stroke-opacity=".25" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  const m={neutral:'M-6 -243 L6 -243',angry:'M-7 -242 Q0 -246 7 -242',sad:'M-6 -241 Q0 -245 6 -241',smile:'M-8 -245 Q0 -238 8 -245',determined:'M-7 -243 L7 -244'}[ex];
+  s+=`<path d="${m}" stroke="#5a2a22" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+ }
+ return s;
+}
+function arm(x,ang,o,side){
+ const sl=o.sleeve||o.suit,hd=o.glove||o.skin;
+ let s=`<g transform="rotate(${ang} ${x} -214)"><rect x="${x-11}" y="-222" width="22" height="104" rx="11" fill="${sl}"/>`;
+ if(o.cuff) s+=`<rect x="${x-11.5}" y="-140" width="23" height="14" rx="5" fill="${o.cuff}"/>`;
+ s+=`<circle cx="${x}" cy="-114" r="11" fill="${hd}"/>`;
+ if(o.claws&&o.claws.includes(side)) s+=`<g stroke="#eef4ff" stroke-width="3.2" stroke-linecap="round"><line x1="${x-6}" y1="-108" x2="${x-9}" y2="-58"/><line x1="${x}" y1="-106" x2="${x}" y2="-52"/><line x1="${x+6}" y1="-108" x2="${x+9}" y2="-58"/></g>`;
+ if(o.claws2&&o.claws2.includes(side)) s+=`<g stroke="#eef4ff" stroke-width="3" stroke-linecap="round"><line x1="${x-4}" y1="-108" x2="${x-6}" y2="-64"/><line x1="${x+4}" y1="-108" x2="${x+6}" y2="-64"/></g>`;
+ if(o.cards&&side==='r') s+=`<g transform="translate(${x+4} -112) rotate(-20)"><rect x="-6" y="-26" width="16" height="22" rx="2" fill="#fff" stroke="#c33" stroke-width="1"/><rect x="2" y="-28" width="16" height="22" rx="2" fill="#fff" stroke="#c33" stroke-width="1" transform="rotate(18)"/><circle cx="6" cy="-18" r="20" fill="#ff4fd8" opacity=".35"/></g>`;
+ if(o.spark&&o.spark.includes(side)) s+=`<circle cx="${x}" cy="-114" r="24" fill="${o.sparkC}" opacity=".35"/><circle cx="${x}" cy="-114" r="15" fill="${o.sparkC}" opacity=".5"/>`;
+ return s+`</g>`;
+}
+const HAIR={
+ wolvie:(c)=>({front:`<path d="M-27 -258 Q-31 -292 -12 -292 L-36 -316 L-2 -300 L2 -300 L36 -316 L12 -292 Q31 -292 27 -258 Q24 -280 0 -283 Q-24 -280 -27 -258Z" fill="${c}"/><path d="M-26 -262 L-21 -262 L-19 -240 Q-25 -244 -26 -262Z M26 -262 L21 -262 L19 -240 Q25 -244 26 -262Z" fill="${c}"/>`}),
+ short:(c)=>({front:`<path d="M-27 -262 Q-30 -298 0 -297 Q30 -298 27 -262 Q24 -284 4 -284 Q-6 -280 -12 -286 Q-22 -282 -27 -262Z" fill="${c}"/>`}),
+ messy:(c)=>({front:`<path d="M-28 -258 Q-34 -300 0 -300 Q34 -300 28 -258 L24 -276 L16 -282 L8 -276 L0 -284 L-8 -276 L-16 -282 L-24 -276Z" fill="${c}"/>`}),
+ slick:(c)=>({front:`<path d="M-27 -262 Q-30 -298 0 -298 Q30 -298 27 -262 Q24 -290 0 -290 Q-24 -290 -27 -262Z" fill="${c}"/>`}),
+ long:(c,st)=>({back:`<path d="M-31 -266 Q-36 -304 0 -304 Q36 -304 31 -266 L38 -190 Q20 -180 0 -186 Q-20 -180 -38 -190Z" fill="${c}"/>`,front:`<path d="M-27 -258 Q-30 -300 0 -300 Q30 -300 27 -258 Q20 -290 2 -286 Q-14 -286 -27 -258Z" fill="${c}"/>${st?`<path d="M-14 -297 Q-20 -284 -26 -258 L-30 -200 L-22 -200 L-20 -258 Q-16 -280 -6 -296Z" fill="${st}"/>`:''}`}),
+ medium:(c)=>({back:`<path d="M-30 -266 Q-34 -302 0 -302 Q34 -302 30 -266 L32 -228 L-32 -228Z" fill="${c}"/>`,front:`<path d="M-27 -258 Q-30 -300 0 -300 Q30 -300 27 -258 Q16 -288 -8 -284 Q-20 -280 -27 -258Z" fill="${c}"/>`}),
+ flame:(c)=>({back:`<path d="M-30 -262 Q-50 -300 -34 -340 Q-24 -310 -16 -330 Q-12 -300 0 -350 Q12 -300 16 -330 Q24 -310 34 -340 Q50 -300 30 -262Z" fill="${c}"/>`,front:`<path d="M-27 -258 Q-30 -300 0 -300 Q30 -300 27 -258 Q20 -290 2 -286 Q-14 -286 -27 -258Z" fill="${c}"/>`}),
+ white:(c)=>({back:`<path d="M-32 -266 Q-40 -306 0 -306 Q40 -306 32 -266 L44 -170 Q0 -160 -44 -170Z" fill="${c}"/>`,front:`<path d="M-27 -258 Q-30 -302 0 -302 Q30 -302 27 -258 Q18 -292 0 -290 Q-18 -292 -27 -258Z" fill="${c}"/>`}),
+ bald:()=>({front:`<path d="M-14 -286 Q-4 -292 8 -288" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>`}),
+};
+function C(o){
+ const sk=o.skin,su=o.suit,leg=o.legs||su,bt=o.boots||'#1a1a1a';
+ const H=o.hair?HAIR[o.hair[0]](o.hair[1],o.hair[2]):{};
+ const bw=o.bulk||1,sx=50*bw;
+ let s='';
+ if(o.cape) s+=`<path d="M-44 -218 Q-80 -110 -${70*bw} 0 L${70*bw} 0 Q80 -110 44 -218Z" fill="${o.cape}"/><path d="M0 -218 L44 -218 Q80 -110 ${70*bw} 0 L0 0Z" ${sh()}/>`;
+ if(o.tail) s+=`<path d="M10 -132 Q70 -120 66 -60 Q62 -20 92 -24" stroke="${su}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 -34 L104 -22 L88 -12 L92 -23Z" fill="${su}"/>`;
+ if(o.katanas) s+=`<g stroke="#2a2a2a" stroke-width="6" stroke-linecap="round"><line x1="-30" y1="-210" x2="-52" y2="-262"/><line x1="30" y1="-210" x2="52" y2="-262"/></g>`;
+ if(H.back) s+=H.back;
+ // pernas
+ if(o.seated){
+  s+=`<rect x="-34" y="-142" width="68" height="34" rx="12" fill="${leg}"/><rect x="-30" y="-118" width="24" height="96" rx="11" fill="${leg}"/><rect x="6" y="-118" width="24" height="96" rx="11" fill="${leg}"/><rect x="-32" y="-26" width="28" height="22" rx="8" fill="${bt}"/><rect x="4" y="-26" width="28" height="22" rx="8" fill="${bt}"/>`;
+  if(o.blanket) s+=`<path d="M-40 -146 L40 -146 L36 -40 L-36 -40Z" fill="${o.blanket}"/><path d="M0 -146 L40 -146 L36 -40 L0 -40Z" ${sh(.12)}/>`;
+ } else {
+  s+=`<rect x="-31" y="-138" width="27" height="136" rx="12" fill="${leg}"/><rect x="4" y="-138" width="27" height="136" rx="12" fill="${leg}"/><rect x="4" y="-138" width="27" height="136" rx="12" ${sh(.12)}/>`;
+  s+=`<path d="M-33 -36 L-2 -36 L-2 -2 Q-2 2 -6 2 L-38 2 Q-42 2 -40 -4Z" fill="${bt}"/><path d="M2 -36 L33 -36 L40 -4 Q42 2 38 2 L6 2 Q2 2 2 -2Z" fill="${bt}"/>`;
+ }
+ // braços de trás
+ s+=arm(-sx,o.al||8,o,'l');
+ // tronco
+ s+=`<g transform="scale(${bw} 1)"><path d="M-46 -224 Q-52 -222 -48 -200 L-34 -128 L34 -128 L48 -200 Q52 -222 46 -224Z" fill="${su}"/>`;
+ if(o.torsoFx) s+=o.torsoFx;
+ s+=`<path d="M10 -224 L46 -224 Q52 -222 48 -200 L34 -128 L10 -128Z" ${sh(.16)}/>`;
+ if(o.belt) s+=`<rect x="-36" y="-146" width="72" height="13" rx="3" fill="${o.belt}"/>`;
+ if(o.buckle) s+=`<g transform="translate(0 -139.5)"><circle r="9" fill="${o.buckle}"/><path d="M-5 -5 L5 5 M5 -5 L-5 5" stroke="#b3121a" stroke-width="2.6"/></g>`;
+ s+=`</g>`;
+ s+=arm(sx,o.ar||-8,o,'r');
+ // pescoço/cabeça
+ s+=`<rect x="-9" y="-240" width="18" height="20" fill="${sk}"/><rect x="0" y="-240" width="9" height="20" ${sh(.12)}/>`;
+ if(o.collar) s+=`<path d="M-24 -226 L0 -214 L24 -226 L20 -232 L0 -222 L-20 -232Z" fill="${o.collar}"/>`;
+ if(o.ears) s+=`<path d="M-24 -266 L-40 -286 L-22 -252Z M24 -266 L40 -286 L22 -252Z" fill="${sk}"/>`;
+ else s+=`<ellipse cx="-25" cy="-260" rx="5" ry="8" fill="${sk}"/><ellipse cx="25" cy="-260" rx="5" ry="8" fill="${sk}"/>`;
+ s+=`<ellipse cx="0" cy="-262" rx="25" ry="29" fill="${sk}"/><path d="M8 -290 Q30 -280 24 -250 Q18 -236 4 -234 Q20 -250 8 -290Z" ${sh(.1)}/>`;
+ if(o.beard) s+=`<path d="M-22 -258 Q-20 -232 0 -232 Q20 -232 22 -258 Q14 -240 0 -240 Q-14 -240 -22 -258Z" fill="${o.beard}"/>`;
+ s+=face(o);
+ if(o.mask) s+=`<path d="M0 -291 L0 -233" stroke="#111" stroke-width="2.5"/><path d="M-22 -272 Q-10 -280 -2 -266 Q-6 -250 -18 -254 Q-26 -258 -22 -272Z M22 -272 Q10 -280 2 -266 Q6 -250 18 -254 Q26 -258 22 -272Z" fill="#111"/><path d="M-17 -265 Q-10 -268 -6 -263 Q-10 -259 -17 -265Z M17 -265 Q10 -268 6 -263 Q10 -259 17 -265Z" fill="#fff"/>`;
+ if(H.front) s+=H.front;
+ if(o.helmet) s+=`<path d="M-31 -246 Q-34 -308 0 -308 Q34 -308 31 -246 L23 -236 L23 -262 Q22 -284 0 -284 Q-22 -284 -23 -262 L-23 -236Z" fill="${o.helmet}"/><path d="M-6 -284 L0 -296 L6 -284Z" fill="#000" opacity=".2"/><path d="M8 -306 Q31 -300 31 -246 L23 -236 L23 -262 Q22 -282 8 -284Z" ${sh(.15)}/>`;
+ if(o.glasses) s+=`<g fill="none" stroke="#222" stroke-width="2"><rect x="-17" y="-269" width="13" height="10" rx="3"/><rect x="4" y="-269" width="13" height="10" rx="3"/><path d="M-4 -264 L4 -264"/></g>`;
+ if(o.extra) s+=o.extra;
+ return s;
+}
+const G=(x,y,sc,o,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-sc:sc} ${sc})">${C(o)}</g>`;
+const WHEEL=(x,y,sc)=>`<g transform="translate(${x} ${y}) scale(${sc})"><rect x="-52" y="-250" width="104" height="120" rx="14" fill="#2b2b33"/><circle cx="-58" cy="-46" r="46" fill="none" stroke="#3a3a44" stroke-width="9"/><circle cx="58" cy="-46" r="46" fill="none" stroke="#3a3a44" stroke-width="9"/><circle cx="-58" cy="-46" r="46" fill="none" stroke="#7a7f8a" stroke-width="2"/><circle cx="58" cy="-46" r="46" fill="none" stroke="#7a7f8a" stroke-width="2"/><rect x="-56" y="-146" width="112" height="14" rx="6" fill="#2b2b33"/></g>`;
+// ================= FIGURAS ORIGINAIS (storyboard) =================
+// Figuras genéricas: uniforme neutro + cor de identificação. Sem trajes, máscaras ou acessórios dos personagens.
+const U=(o)=>({suit:'#2e3a4f',legs:'#232c3d',boots:'#161b26',belt:o.acc,al:10,ar:-10,expr:'neutral',
+ torsoFx:`<path d="M-46 -224 L-36 -224 L-30 -128 L-36 -128Z M46 -224 L36 -224 L30 -128 L36 -128Z" fill="${o.acc}"/>`,...o});
+const P={
+a:U({skin:'#e7b48f',hair:['messy','#1d1612'],acc:'#f0c419',expr:'angry'}),
+b:U({skin:'#efc2a0',hair:['bald'],acc:'#4aa3ff',seated:1,blanket:'#4a5568',expr:'smile',al:22,ar:-22}),
+c:U({skin:'#efc2a0',hair:['short','#d9d9d9'],acc:'#c43a5a',expr:'determined'}),
+d:U({skin:'#eab896',hair:['short','#6b4a2a'],acc:'#e0262b'}),
+e:U({skin:'#f1c6a8',hair:['long','#b8381e'],acc:'#ff8a3d'}),
+f:U({skin:'#7a4a30',hair:['white','#f1f3f6'],brow:'#d8dde3',acc:'#bfe3ff',expr:'determined'}),
+g:U({skin:'#f3cfb3',hair:['long','#7a3b1c'],acc:'#3aa36a',expr:'sad'}),
+h:U({skin:'#c98d6a',hair:['slick','#2a1d14'],acc:'#2c7ab3',expr:'smile'}),
+i:U({skin:'#a87a5a',hair:['messy','#141a33'],acc:'#7a5cff',expr:'smile'}),
+j:U({skin:'#e9bf9e',hair:['medium','#3a2a1c'],acc:'#2fb3a3',bulk:1.25,glasses:1,expr:'smile'}),
+k:U({skin:'#d9a07a',hair:['short','#2a1d14'],acc:'#ff4f6a',expr:'smile'}),
+};
+const TAG=(x,y,t,c)=>`<g transform="translate(${x} ${y})"><rect x="-${t.length*5+12}" y="-16" width="${t.length*10+24}" height="26" rx="13" fill="#0b0f1a" opacity=".85" stroke="${c}" stroke-width="2"/><text y="3" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" letter-spacing="1.5">${t}</text></g>`;
+let H='';
+const frame=(id,bg,svg,html='')=>{H+=`<div class="f" id="${id}" style="background:${bg}"><svg width="1280" height="720" viewBox="0 0 1280 720">${svg}</svg>${html}</div>`;};
+
+// 0 — ELENCO
+(()=>{let s=`<defs><radialGradient id="sp" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#2a3a5c"/><stop offset="1" stop-color="#0b0f1a"/></radialGradient></defs><rect width="1280" height="720" fill="url(#sp)"/>
+<ellipse cx="640" cy="630" rx="640" ry="60" fill="#000" opacity=".35"/>
+<text x="640" y="66" text-anchor="middle" fill="#fff" font-size="38" font-weight="900" letter-spacing="10">ESTILO DOS PERSONAGENS</text>
+<text x="640" y="98" text-anchor="middle" fill="#9fb3d6" font-size="16" letter-spacing="3">FIGURAS DE STORYBOARD · CADA COR = UM PERSONAGEM</text>`;
+const row=[['g',95,'VAMPIRA'],['i',205,'NOTURNO'],['f',318,'TEMPESTADE'],['d',428,'CICLOPE'],['a',540,'WOLVERINE'],['b',655,'PROF. X'],['c',770,'MAGNETO'],['e',880,'JEAN GREY'],['h',985,'MÍSTICA'],['j',1090,'FERA'],['k',1200,'DEADPOOL']];
+row.forEach(([k,x,n])=>{ if(k==='b') s+=WHEEL(x,615,1.05);
+ s+=G(x,615,1.05,P[k]);
+ s+=`<text x="${x}" y="660" text-anchor="middle" fill="${P[k].acc}" font-size="13" font-weight="800" letter-spacing="2">${n}</text>`;});
+frame('c0','#0b0f1a',s);})();
+
+// 1 — XADREZ 1962
+(()=>{const ch=U({skin:'#efc2a0',hair:['short','#5a3a22'],acc:'#4aa3ff',expr:'smile',suit:'#3c4a6b',al:-30,ar:-40});
+const er=U({skin:'#e9bf9e',hair:['short','#4a3420'],acc:'#c43a5a',expr:'determined',suit:'#2b2b30',al:40,ar:30});
+let s=`<rect width="1280" height="720" fill="#4a3424"/><rect x="0" y="0" width="1280" height="470" fill="#5a4030"/>
+${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*170}" y="0" width="6" height="470" fill="#4a3424"/>`).join('')}
+<rect x="440" y="70" width="400" height="260" rx="6" fill="#1d2a44"/><rect x="452" y="82" width="376" height="236" fill="#2f4a78"/><circle cx="740" cy="140" r="30" fill="#f6e7b0"/><path d="M452 318 L540 240 L620 290 L720 210 L828 300 L828 318Z" fill="#1d2a44"/><rect x="636" y="70" width="8" height="260" fill="#1d2a44"/><rect x="440" y="196" width="400" height="8" fill="#1d2a44"/>
+<rect x="0" y="470" width="1280" height="250" fill="#3a2a1e"/>
+${G(380,700,1.25,ch)}${G(900,700,1.25,er)}
+<rect x="330" y="500" width="620" height="26" rx="6" fill="#6b4428"/><rect x="380" y="526" width="20" height="170" fill="#4a2f1c"/><rect x="880" y="526" width="20" height="170" fill="#4a2f1c"/>
+<g transform="translate(540 456)">${Array.from({length:16},(_,i)=>`<rect x="${(i%8)*25}" y="${Math.floor(i/8)*23}" width="25" height="23" fill="${(i+Math.floor(i/8))%2?'#2a1d14':'#e9dcc0'}"/>`).join('')}</g>
+<g fill="#f4f0e6"><path d="M570 456 l-7 0 2 -14 a6 6 0 1 1 6 0 l2 14Z"/><path d="M600 456 l-8 0 2 -22 a7 7 0 1 1 8 0 l2 22Z"/></g>
+<g fill="#151515"><path d="M690 456 l-7 0 2 -14 a6 6 0 1 1 6 0 l2 14Z"/><path d="M720 456 l-9 0 2 -28 l-4 -6 l12 0 l-4 6 l2 28Z"/></g>
+<g opacity=".9"><circle cx="380" cy="372" r="48" fill="none" stroke="#9fd0ff" stroke-width="3"/><circle cx="380" cy="372" r="70" fill="none" stroke="#9fd0ff" stroke-width="2" opacity=".5"/></g>
+${TAG(380,300,'CHARLES XAVIER','#4aa3ff')}${TAG(900,300,'ERIK LEHNSHERR','#c43a5a')}`;
+frame('c1','#4a3424',s,`<div class="yr"><small>ANO DA HISTÓRIA</small>1962</div><div class="lt"><b>X-MEN: PRIMEIRA CLASSE (2011)</b><span>"Charles e Erik descobrem que possuem um objetivo em comum: proteger os mutantes."</span></div>`);})();
+
+// 2 — A ENERGIA FORA DE CONTROLE
+(()=>{const ph={...P.e,hair:['flame','#d9361a'],glow:'#ffe066',expr:'angry',al:60,ar:-60,spark:'lr',sparkC:'#ffb03a'};
+const lg={...P.a,expr:'sad',al:20,ar:-24};
+let s=`<defs><radialGradient id="fx" cx=".62" cy=".42" r=".65"><stop offset="0" stop-color="#ffd36a"/><stop offset=".25" stop-color="#ff6a1a"/><stop offset=".6" stop-color="#7a1408"/><stop offset="1" stop-color="#1a0604"/></radialGradient></defs>
+<rect width="1280" height="720" fill="url(#fx)"/>
+${Array.from({length:22},(_,i)=>{const a=i/22*Math.PI*2;return `<path d="M790 300 L${790+Math.cos(a)*900} ${300+Math.sin(a)*900} L${790+Math.cos(a+.06)*900} ${300+Math.sin(a+.06)*900}Z" fill="#ffe0a0" opacity=".08"/>`}).join('')}
+<circle cx="790" cy="300" r="190" fill="#ffb03a" opacity=".25"/><circle cx="790" cy="300" r="120" fill="#fff2b0" opacity=".25"/>
+<rect x="0" y="560" width="1280" height="160" fill="#2a0a06"/>
+<g fill="#5a2010">${[[560,240,22],[980,180,30],[1080,360,18],[480,120,16],[1150,250,24]].map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[2]*.7}" transform="rotate(25 ${r[0]} ${r[1]})"/>`).join('')}</g>
+${G(790,520,1.35,ph)}<ellipse cx="790" cy="600" rx="140" ry="16" fill="#000" opacity=".3"/>
+${G(260,700,1.75,lg)}${TAG(790,90,'JEAN GREY','#ff8a3d')}${TAG(260,150,'WOLVERINE','#f0c419')}`;
+frame('c2','#1a0604',s,`<div class="yr"><small>ANO DA HISTÓRIA</small>2006</div><div class="lt" style="left:auto;right:60px"><b>X-MEN: O CONFRONTO FINAL (2006)</b><span>"Wolverine percebe que talvez seja o único capaz de detê-la."</span></div>`);})();
+
+// 3 — FUTURO 2023 (robô gigante de design próprio)
+(()=>{let s=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0d16"/><stop offset=".7" stop-color="#3a2238"/><stop offset="1" stop-color="#6a3428"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b3b" stop-opacity=".7"/><stop offset="1" stop-color="#ff3b3b" stop-opacity="0"/></linearGradient></defs>
+<rect width="1280" height="720" fill="url(#sky)"/>
+<g fill="#1a1420">${[[0,380,90],[80,330,70],[170,410,110],[300,300,60],[380,360,100],[1000,340,80],[1090,280,90],[1190,370,90]].map(r=>`<path d="M${r[0]} ${r[1]} l${r[2]*.3} -18 l${r[2]*.4} 26 l${r[2]*.3} -10 L${r[0]+r[2]} 720 L${r[0]} 720Z"/>`).join('')}</g>
+<g fill="#ffb24a" opacity=".5">${Array.from({length:30},(_,i)=>`<rect x="${(i*137)%1280}" y="${380+(i*71)%300}" width="5" height="7"/>`).join('')}</g>
+<path d="M610 230 L420 720 L860 720 L700 230Z" fill="url(#beam)"/>
+<g transform="translate(660 0)">
+ <path d="M-210 360 Q-200 250 -120 230 L120 230 Q200 250 210 360 L170 720 L-170 720Z" fill="#3a3550"/><path d="M0 230 L120 230 Q200 250 210 360 L170 720 L0 720Z" fill="#000" opacity=".2"/>
+ <circle cx="0" cy="285" r="26" fill="#6a5fb0"/><circle cx="0" cy="285" r="14" fill="#ff3b3b"/>
+ <rect x="-78" y="60" width="156" height="150" rx="40" fill="#4a4566"/>
+ <rect x="-62" y="126" width="124" height="18" rx="9" fill="#ff3b3b"/><rect x="-62" y="126" width="124" height="6" rx="3" fill="#ffb0b0"/>
+ <path d="M-210 360 L-300 560 L-250 580 L-160 400Z M210 360 L300 560 L250 580 L160 400Z" fill="#4a4566"/>
+</g>
+<rect x="0" y="640" width="1280" height="80" fill="#120c14"/>
+${WHEEL(470,690,.62)}${G(470,690,.62,P.b)}${G(380,690,.68,P.f)}${G(560,690,.7,P.a)}${G(650,690,.7,P.c)}${G(300,690,.66,P.d)}
+<rect x="0" y="690" width="1280" height="30" fill="#0a070c"/>
+${TAG(660,40,'SENTINELA (DESIGN A CRIAR)','#ff3b3b')}`;
+frame('c3','#0a0d16',s,`<div class="yr"><small>ANO DA HISTÓRIA</small>2023</div><div class="lt" style="bottom:auto;top:90px"><b>X-MEN: DIAS DE UM FUTURO ESQUECIDO (2014)</b><span>"A humanidade criou máquinas conhecidas como Sentinelas."</span></div>`);})();
+
+// 4 — O VAZIO
+(()=>{let s=`<defs><radialGradient id="vz" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#e8c79a"/><stop offset=".6" stop-color="#b58a5a"/><stop offset="1" stop-color="#4a321e"/></radialGradient></defs>
+<rect width="1280" height="720" fill="url(#vz)"/>
+<path d="M0 520 Q300 480 640 510 Q980 540 1280 500 L1280 720 L0 720Z" fill="#8a6440"/><path d="M0 580 Q320 560 640 590 Q960 620 1280 580 L1280 720 L0 720Z" fill="#6b4a2c"/>
+<g opacity=".55"><rect x="120" y="430" width="200" height="90" fill="#5a3e24" transform="rotate(-12 120 430)"/><path d="M1060 520 Q1100 380 1180 360 L1200 520Z" fill="#5a3e24"/><path d="M900 520 L930 360 L990 380 L1010 520Z" fill="#5a3e24"/></g>
+${G(470,660,1.45,{...P.k,al:70,ar:-20,expr:'smile'})}${G(820,660,1.45,{...P.a,al:24,ar:-24})}
+<g fill="#fff" stroke="#111" stroke-width="3"><path d="M330 150 Q330 100 410 100 L560 100 Q620 100 620 150 Q620 200 560 200 L430 200 L390 236 L400 200 Q330 200 330 150Z"/></g>
+<text x="475" y="146" text-anchor="middle" font-size="24" font-weight="900" fill="#111">ISSO AQUI É</text><text x="475" y="176" text-anchor="middle" font-size="24" font-weight="900" fill="#b51e24">O VAZIO?!</text>
+${TAG(470,260,'DEADPOOL','#ff4f6a')}${TAG(820,260,'WOLVERINE','#f0c419')}`;
+frame('c4','#4a321e',s,`<div class="yr"><small>LUGAR</small>VAZIO</div><div class="lt"><b>DEADPOOL &amp; WOLVERINE (2024)</b><span>"Os dois acabam sendo enviados ao Vazio, para onde a TVA manda realidades removidas."</span></div>`);})();
+
+document.getElementById('root').innerHTML=H;
+</script></body></html>
