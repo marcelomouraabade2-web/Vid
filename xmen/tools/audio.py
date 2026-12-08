@@ -26,7 +26,7 @@ from scipy.signal import oaconvolve
 voice = hp(voice, 80, 3)
 voice = voice + .28 * bp(voice, 110, 260) - .18 * bp(voice, 320, 520) + .30 * bp(voice, 2500, 5000) + .12 * hp(voice, 8500)  # corpo, menos "caixa", presença, ar
 # de-esser: abaixa sibilância (5–9 kHz) só quando ela passa do limite
-sib = bp(voice, 5000, 9000); se = np.sqrt(lp(sib ** 2, 40) + 1e-10); thr = np.percentile(se[se > 1e-4], 90) if np.any(se > 1e-4) else 1
+sib = bp(voice, 5000, 9000); se = np.sqrt(np.maximum(lp(sib ** 2, 40), 0) + 1e-10); thr = np.percentile(se[se > 1e-4], 90) if np.any(se > 1e-4) else 1
 voice = voice - sib * np.clip(1 - thr / np.maximum(se, 1e-9), 0, .6); del sib, se
 # compressão suave (nivela o volume entre frases)
 env = np.sqrt(np.maximum(lp(voice ** 2, 8), 0) + 1e-9); gain = np.minimum(1, (0.12 / np.maximum(env, 1e-4)) ** .4); voice = voice * gain; del env, gain
