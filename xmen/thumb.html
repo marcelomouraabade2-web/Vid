@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Anton';src:url(../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:'Bangers';src:url(../node_modules/@fontsource/bangers/files/bangers-latin-400-normal.woff2)}
+@font-face{font-family:'Bebas';src:url(../node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2)}
+body{margin:0}</style></head><body><canvas id="c" width="1280" height="720"></canvas><script>
+const c=document.getElementById('c'),x=c.getContext('2d');const W=1280,H=720;
+const L=n=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src='assets/img/'+n+'.jpg'});
+(async()=>{const [wol,jean,sent,team,perf]=await Promise.all(['origens','confronto','dofp','xmen2000','perfil'].map(L));
+for(const f of['Anton','Bangers','Bebas'])await document.fonts.load('60px '+f,'ÃÊÇ');
+x.fillStyle='#0b0b0e';x.fillRect(0,0,W,H);
+x.save();x.filter='grayscale(1) brightness(.35) blur(2px)';x.drawImage(team,-100,-40,1500,854);x.restore();
+// diagonal vermelha
+x.fillStyle='#E3191F';x.beginPath();x.moveTo(560,0);x.lineTo(W,0);x.lineTo(W,H);x.lineTo(430,H);x.fill();
+x.fillStyle='rgba(0,0,0,.18)';for(let i=0;i<W;i+=14)for(let j=0;j<H;j+=14){x.beginPath();x.arc(i,j,3*(j/H),0,7);x.fill();}
+// painel Wolverine
+x.save();x.translate(40,70);x.rotate(-.04);x.fillStyle='#000';x.fillRect(14,14,600,560);x.fillStyle='#fff';x.fillRect(-8,-8,616,576);
+x.beginPath();x.rect(0,0,600,560);x.clip();const s=560/627;x.drawImage(wol,-(1500*s-600)/2-20,0,1500*s,560);x.restore();
+// painel Fênix
+x.save();x.translate(400,400);x.rotate(.05);x.fillStyle='#fff';x.fillRect(-6,-6,262,262);x.beginPath();x.rect(0,0,250,250);x.clip();x.drawImage(jean,520,200,360,360,0,0,250,250);x.restore();
+const T=(s,X,Y,o)=>{x.save();x.font=o.s+'px '+o.f;x.textAlign=o.a||'left';x.textBaseline='middle';x.lineJoin='round';if(o.sh){x.fillStyle=o.sh;x.fillText(s,X+7,Y+7)}if(o.st){x.lineWidth=o.sw||10;x.strokeStyle=o.st;x.strokeText(s,X,Y)}x.fillStyle=o.fill;x.fillText(s,X,Y);x.restore()};
+const g=x.createLinearGradient(0,130,0,320);g.addColorStop(0,'#fff');g.addColorStop(.48,'#c3ccd5');g.addColorStop(.52,'#6f7a86');g.addColorStop(1,'#e4e9ee');
+x.save();x.translate(700,0);x.rotate(-.04);
+T('A HISTÓRIA COMPLETA DOS',20,70,{f:'Bebas',s:56,fill:'#fff',st:'#000',sw:8});
+T('X-MEN',10,225,{f:'Anton',s:190,fill:g,st:'#000',sw:16,sh:'#000'});
+x.fillStyle='#111';x.fillRect(10,360,330,86);T('ANTES DE',30,405,{f:'Bangers',s:70,fill:'#FFC42E'});
+T('DOUTOR DESTINO',10,505,{f:'Anton',s:84,fill:'#fff',st:'#000',sw:12,sh:'rgba(0,0,0,.6)'});
+x.restore();
+// selo
+x.save();x.translate(1150,640);x.rotate(-.1);x.fillStyle='#FFC42E';x.beginPath();for(let i=0;i<24;i++){const a=i/24*6.283,r=i%2?92:110;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.fill();x.strokeStyle='#000';x.lineWidth=5;x.stroke();
+T('14',0,-22,{f:'Anton',s:70,fill:'#111',a:'center'});T('FILMES',0,36,{f:'Bebas',s:40,fill:'#111',a:'center'});x.restore();
+// linhas do tempo
+x.lineWidth=10;x.lineCap='round';x.strokeStyle='#2E8BFF';x.beginPath();x.moveTo(720,640);x.lineTo(1010,640);x.stroke();x.strokeStyle='#FFC42E';x.beginPath();x.moveTo(800,640);x.bezierCurveTo(840,640,840,690,900,690);x.lineTo(1010,690);x.stroke();
+x.fillStyle='#fff';x.beginPath();x.arc(800,640,12,0,7);x.fill();
+window.done=true;})();
+</script></body></html>
