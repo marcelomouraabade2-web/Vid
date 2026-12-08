@@ -62,7 +62,7 @@ function frame(t) {
   // elenco
   for (const a in pool) pool[a].group.visible = false;
   const counts = {};
-  (S.cast || []).forEach((cd, ci) => {
+  (window.NO_CAST ? [] : (S.cast || [])).forEach((cd, ci) => {
     counts[cd.a] = (counts[cd.a] || 0) + 1; const A = actor(cd.a, counts[cd.a]); A.group.visible = true;
     const st = A.state; Object.assign(st, { mouth: 0, blink: 0, armL: .12, armR: .12, elbL: .15, elbR: .15, expr: 'neutral', look: 0, lookY: 0, walk: 0, walking: false, sit: !!cd.sit, eyesClosed: false, prop: null, propL: null, glowEyes: 0, lids: .32, fistL: false, fistR: false, maskHot: false, fall: 0, flip: !!cd.flip, t });
     Object.assign(st, cd.st || {}); applyKeys(st, cd.keys, u, dur);
@@ -174,7 +174,7 @@ function overlays(t, info) {
 window.grab = (t, q = .92) => {
   const info = frame(t);
   X.drawImage(renderer.domElement, 0, 0, W, H);
-  overlays(t, info);
+  if (!window.NO_OVERLAY) overlays(t, info);
   return out.toDataURL('image/jpeg', q);
 };
 window.TOTAL = TL.total;

@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bangers;src:url(../../node_modules/@fontsource/bangers/files/bangers-latin-400-normal.woff2)}
+body{margin:0}</style></head><body><canvas id=c width=1280 height=720></canvas>
+<script type=module>
+import {CAST,drawChar,defaultState,CW,CH} from './chars.js';
+await document.fonts.load('80px Bangers');
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1280,H=720;
+const bg=new Image();bg.src='../build/thumb_bg.jpg';await bg.decode();
+x.filter='blur(3px) brightness(.55) saturate(1.2)';x.drawImage(bg,-60,-40,W+120,H+80);x.filter='none';
+// brilho verde atrás de Destino
+let g=x.createRadialGradient(380,360,40,380,360,460);g.addColorStop(0,'rgba(90,255,130,.55)');g.addColorStop(.5,'rgba(40,160,70,.2)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+// raios
+x.save();x.translate(380,330);for(let i=0;i<20;i++){x.rotate(Math.PI*2/20);x.fillStyle=i%2?'rgba(140,255,170,.07)':'rgba(0,0,0,0)';x.beginPath();x.moveTo(0,0);x.lineTo(900,-80);x.lineTo(900,80);x.fill();}x.restore();
+const pc=(name,st)=>{const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;drawChar(cv.getContext('2d'),CAST[name],Object.assign(defaultState(),st));return cv;};
+const T=(s,px,py,size,fill,lw,rot=0)=>{x.save();x.translate(px,py);x.rotate(rot);x.font=size+'px Bangers';x.textAlign='center';x.lineJoin='round';x.strokeStyle='#071008';x.lineWidth=lw;x.strokeText(s,0,0);x.fillStyle=fill;x.fillText(s,0,0);x.restore();};
+// Destino em destaque (meio-corpo)
+const d=pc('doom',{expr:'angry',glowEyes:1,armR:.3,elbR:.4,fistR:true,armL:.35,elbL:.4,fistL:true});
+x.save();x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=40;x.drawImage(d,30,70,700,1400);x.restore();
+// Victor jovem com curativo (o "antes")
+const v=pc('victorScar',{expr:'angry',look:-1,flip:false});
+x.save();x.translate(1150,0);x.scale(-1,1);x.save();x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=24;x.drawImage(v,-110,372,330,660);x.restore();x.restore();
+// seta amarela do jovem até Destino
+x.save();x.strokeStyle='#ffd23a';x.lineWidth=16;x.lineCap='round';x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=10;
+x.beginPath();x.moveTo(1000,560);x.quadraticCurveTo(820,640,620,520);x.stroke();
+x.fillStyle='#ffd23a';x.beginPath();x.moveTo(588,498);x.lineTo(648,500);x.lineTo(616,556);x.closePath();x.fill();x.restore();
+T('ANTES',1080,700,40,'#ffd23a',10);T('DEPOIS',380,700,40,'#9dff8a',10);
+// textos
+T('A ORIGEM DO',925,120,86,'#ffffff',16,-.03);
+let gr=x.createLinearGradient(0,150,0,330);gr.addColorStop(0,'#9dff8a');gr.addColorStop(1,'#2fae45');
+T('DOUTOR',925,235,150,gr,22,-.03);T('DESTINO',925,375,150,gr,22,-.03);
+// selo
+x.save();x.translate(930,455);x.rotate(-.04);x.fillStyle='#c8231e';x.strokeStyle='#071008';x.lineWidth=6;x.beginPath();x.roundRect(-205,-38,410,70,12);x.fill();x.stroke();x.font='44px Bangers';x.textAlign='center';x.fillStyle='#fff';x.fillText('NAS HQs',0,18);x.restore();
+// vinheta e borda
+g=x.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=g;x.fillRect(0,0,W,H);
+window.done=1;
+</script></body></html>
