@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Capa do Short</title>
+<style>
+@font-face{font-family:'Anton';src:url(../../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:'Bangers';src:url(../../node_modules/@fontsource/bangers/files/bangers-latin-400-normal.woff2)}
+@font-face{font-family:'Bebas';src:url(../../node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2)}
+@font-face{font-family:'Sedgwick';src:url(../../node_modules/@fontsource/sedgwick-ave-display/files/sedgwick-ave-display-latin-400-normal.woff2)}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { drawChar } from './chars.js';
+const W = 1080, H = 1920, ctx = document.getElementById('c').getContext('2d');
+const C = { red: '#E3191F', yel: '#FFC42E', blue: '#2E8BFF', pur: '#A35BFF' };
+const rnd = i => { const s = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s); };
+function txt(s, x, y, o) { ctx.save(); let sz = o.s; ctx.font = `${sz}px ${o.f}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; if (o.ls) ctx.letterSpacing = o.ls + 'px';
+  if (o.max) while (ctx.measureText(s).width > o.max) { sz -= 2; ctx.font = `${sz}px ${o.f}`; }
+  if (o.shadow) { ctx.fillStyle = o.shadow; ctx.fillText(s, x + (o.sx ?? 10), y + (o.sy ?? 10)); }
+  if (o.stroke) { ctx.lineJoin = 'round'; ctx.lineWidth = o.sw; ctx.strokeStyle = o.stroke; ctx.strokeText(s, x, y); }
+  ctx.fillStyle = o.fill; ctx.fillText(s, x, y); ctx.restore(); }
+function char(id, x, y, s, o = {}) { ctx.save(); ctx.translate(x, y); ctx.scale(s * (o.flip ? -1 : 1), s); drawChar(ctx, id, { t: 1.3, ...o }); ctx.restore(); }
+await Promise.all(['Anton', 'Bangers', 'Bebas', 'Sedgwick'].map(f => document.fonts.load(`40px ${f}`, 'ÁÉÍÓÚÃÕÇ')));
+const perfil = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = '../assets/img/perfil.jpg'; });
+
+// fundo: explosão de quadrinhos vermelho → verde do Destino no alto
+ctx.fillStyle = '#7d0a12'; ctx.fillRect(0, 0, W, H);
+ctx.save(); ctx.translate(W / 2, 1150); ctx.fillStyle = '#a3121a'; for (let i = 0; i < 32; i++) { const a = i / 32 * 6.283; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * 2600, Math.sin(a) * 2600); ctx.lineTo(Math.cos(a + .098) * 2600, Math.sin(a + .098) * 2600); ctx.fill(); } ctx.restore();
+let g = ctx.createRadialGradient(W / 2, 1150, 50, W / 2, 1150, 900); g.addColorStop(0, 'rgba(255,210,80,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+g = ctx.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, 'rgba(5,30,15,.95)'); g.addColorStop(1, 'rgba(5,30,15,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 900);
+// retícula
+const hp = document.createElement('canvas'); hp.width = hp.height = 24; { const h = hp.getContext('2d'); h.fillStyle = 'rgba(0,0,0,.3)'; h.beginPath(); h.arc(6, 6, 4, 0, 7); h.arc(18, 18, 4, 0, 7); h.fill(); } ctx.fillStyle = ctx.createPattern(hp, 'repeat'); ctx.fillRect(0, 0, W, H);
+
+// Destino gigante ao fundo, olhos verdes
+ctx.save(); ctx.globalAlpha = .9; { const gg = ctx.createRadialGradient(W / 2, 1040, 20, W / 2, 1040, 520); gg.addColorStop(0, 'rgba(60,255,130,.55)'); gg.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gg; ctx.fillRect(0, 500, W, 1100); } char('doom', W / 2, 1720, 1.05, { glow: 1, energy: 'rgba(60,255,130,.9)', pose: { armL: [1.5, .5], armR: [1.5, .5] } }); ctx.restore();
+g = ctx.createLinearGradient(0, 1150, 0, 1500); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(60,5,10,.7)'); ctx.fillStyle = g; ctx.fillRect(0, 1150, W, 350);
+
+// linha de heróis
+char('magneto', 175, 1770, .56, { flip: true, energy: 'rgba(200,110,255,.9)', pose: { armL: [.3, .2], armR: [2.3, .3] }, mouth: 'frown' });
+char('cyclops', 905, 1770, .56, { glow: 1, pose: { armL: [.4, .2], armR: [2.8, .1] }, mouth: 'shout' });
+char('deadpool', 320, 1880, .58, { pose: { armL: [.3, .2], armR: [2.6, .5] }, squint: .3 });
+char('xavier', 770, 1880, .54, { pose: {}, mouth: 'smile' });
+// Wolverine no centro com garras
+ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(W / 2, 1890, 230, 36, 0, 0, 7); ctx.fill(); ctx.restore();
+char('logan', W / 2, 1890, .8, { claws: 1, mouth: 'shout', pose: { armL: [2.35, .15], armR: [2.35, .15], crouch: .3, spread: 60 } });
+// brilhos nas garras
+for (const [x, y] of [[245, 1235], [835, 1235]]) { ctx.save(); ctx.translate(x, y); ctx.fillStyle = '#fff'; ctx.shadowColor = '#fff'; ctx.shadowBlur = 25; ctx.beginPath(); for (let k = 0; k < 8; k++) { const r = k % 2 ? 9 : 44, a = k / 8 * 6.283; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.fill(); ctx.restore(); }
+
+// selo do canal (topo)
+ctx.save(); ctx.beginPath(); ctx.arc(110, 120, 62, 0, 7); ctx.clip(); ctx.drawImage(perfil, 48, 58, 124, 124); ctx.restore(); ctx.lineWidth = 7; ctx.strokeStyle = C.red; ctx.beginPath(); ctx.arc(110, 120, 62, 0, 7); ctx.stroke();
+txt('EU TÔ DESOCUPADO', 470, 120, { f: 'Sedgwick', s: 64, fill: C.red, stroke: '#fff', sw: 10, shadow: '#000', sx: 5, sy: 5 });
+
+// TÍTULO (faixa central segura)
+ctx.save(); ctx.translate(W / 2, 360); ctx.rotate(-.05);
+txt('X-MEN', 0, 0, { f: 'Anton', s: 300, fill: (() => { const m = ctx.createLinearGradient(0, -150, 0, 150); m.addColorStop(0, '#fff'); m.addColorStop(.45, '#c3ccd5'); m.addColorStop(.5, '#6f7a86'); m.addColorStop(.62, '#e5eaef'); m.addColorStop(1, '#8d98a3'); return m; })(), stroke: '#000', sw: 22, shadow: C.red, sx: 16, sy: 16, ls: 6 });
+ctx.restore();
+ctx.save(); ctx.translate(W / 2, 570); ctx.rotate(-.05);
+ctx.fillStyle = '#000'; ctx.fillRect(-430 + 12, -78 + 12, 860, 156); ctx.fillStyle = C.yel; ctx.fillRect(-430, -78, 860, 156); ctx.lineWidth = 8; ctx.strokeStyle = '#000'; ctx.strokeRect(-430, -78, 860, 156);
+txt('EM 1 MINUTO', 0, 6, { f: 'Bangers', s: 130, fill: '#111', ls: 6, max: 800 }); ctx.restore();
+// selo 14 filmes
+ctx.save(); ctx.translate(900, 900); ctx.rotate(.12); ctx.beginPath(); for (let k = 0; k < 24; k++) { const r = k % 2 ? 96 : 128, a = k / 24 * 6.283; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = '#000'; ctx.stroke();
+txt('14', 0, -18, { f: 'Anton', s: 100, fill: C.red }); txt('FILMES', 0, 52, { f: 'Bangers', s: 40, fill: '#111', ls: 2 }); ctx.restore();
+// linhas do tempo
+[].forEach(([c, y], i) => { ctx.lineCap = 'round'; ctx.lineWidth = 22; ctx.strokeStyle = '#000'; ctx.beginPath(); ctx.moveTo(90, y); ctx.lineTo(620 - i * 60, y); ctx.stroke(); ctx.lineWidth = 12; ctx.strokeStyle = c; ctx.stroke(); });
+ctx.save(); ctx.translate(W / 2, 735); ctx.rotate(-.05); ctx.fillStyle = 'rgba(0,0,0,.85)'; ctx.fillRect(-470, -55, 940, 110); txt('ANTES DE DOUTOR DESTINO', 0, 4, { f: 'Anton', s: 84, fill: '#3dff88', max: 900 }); ctx.restore();
+window.done = true;
+</script></body></html>
