@@ -111,34 +111,85 @@ function bigLines(ctx, lines, t, b, o = {}) { // texto de impacto centralizado
 // ───────── blocos
 const R = {};
 R.intro = (ctx, b, t) => {
+  // Vinheta "Eu Tô Desocupado" — batidas sincronizadas com o SFX (0 whoosh · .6 impacto · 1.2 riser · 2.75 impacto · 3.0 carimbo · 3.6 ding · 5.7 saída)
   const lt = t - b.start;
-  ctx.fillStyle = '#050506'; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.globalAlpha = .22 * lin(lt, .2, 1.2); const z = 1 + lt * .03; ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.drawImage(MANGA, -1200, -750); ctx.restore();
-  const g = ctx.createRadialGradient(W / 2, H / 2, 100, W / 2, H / 2, 1000); g.addColorStop(0, `rgba(227,25,31,${.45 * lin(lt, .4, 1.2)})`); g.addColorStop(1, 'rgba(0,0,0,.9)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  // corte de pincel vermelho
-  ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-.18); brush(ctx, -1100, -60, 2200, 120, C.red, eo(lin(lt, 0, .45)) * (1 - lin(lt, .9, 1.2)), 3); ctx.restore();
-  speed(ctx, lt, .9 * lin(lt, .5, 1));
-  // avatar: entra no centro e desliza para a esquerda
-  const pIn = eob(lin(lt, .55, 1.25)), pMove = eio(lin(lt, 2.2, 3.0));
-  const cx = mix(W / 2, 560, pMove), cy = H / 2, r = 300 * pIn;
-  if (r > 1) {
-    ctx.save(); ctx.translate(cx, cy);
-    // onda de choque
-    const sw = lin(lt, .7, 1.6); if (sw > 0 && sw < 1) { ctx.strokeStyle = `rgba(255,255,255,${1 - sw})`; ctx.lineWidth = 14 * (1 - sw); ctx.beginPath(); ctx.arc(0, 0, 300 + sw * 700, 0, 7); ctx.stroke(); }
-    ctx.rotate(lt * 1.4); ctx.strokeStyle = C.red; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(0, 0, r + 26, 0, 2.2); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, r + 26, 3.14, 5.3); ctx.stroke();
-    ctx.rotate(-lt * 2.6); ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, r + 46, .5, 1.6); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, r + 46, 3.7, 4.6); ctx.stroke();
-    ctx.restore();
-    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.clip(); ctx.drawImage(IMG.perfil, cx - r * 1.02, cy - r * 1.02, r * 2.04, r * 2.04); ctx.restore();
-    ctx.strokeStyle = C.red; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
+  const shake = (k, t0, d = .35) => { const q = lin(lt, t0, t0 + d); return q > 0 && q < 1 ? k * (1 - q) * (1 - q) : 0; };
+  const sh = shake(26, .6) + shake(34, 2.75) + shake(46, 3.0, .45);
+  ctx.save(); ctx.translate(Math.sin(lt * 91) * sh, Math.cos(lt * 77) * sh * .7);
+  ctx.fillStyle = '#060607'; ctx.fillRect(-60, -60, W + 120, H + 120);
+  // 1) três painéis de quadrinhos rasgam a tela em diagonal
+  const PAN = ['confronto', 'dofp', 'logan'];
+  const panOut = eio(lin(lt, 2.45, 2.85));
+  PAN.forEach((n, i) => {
+    const p = eo(lin(lt, .05 + i * .14, .5 + i * .14)); if (p <= 0) return;
+    const pw = W / 3 + 40, x0 = i * W / 3 - 20, dir = i % 2 ? -1 : 1;
+    ctx.save(); ctx.translate(0, dir * (1 - p) * H * 1.2 + dir * panOut * H * 1.1);
+    ctx.beginPath(); ctx.moveTo(x0 + 90, -40); ctx.lineTo(x0 + pw + 90, -40); ctx.lineTo(x0 + pw - 90, H + 40); ctx.lineTo(x0 - 90, H + 40); ctx.closePath();
+    ctx.save(); ctx.clip(); drawCover(ctx, GRAYI[n], x0 - 100, 0, pw + 200, H, .5, .4, 1.08 + lt * .02);
+    ctx.fillStyle = 'rgba(160,10,16,.55)'; ctx.globalCompositeOperation = 'multiply'; ctx.fillRect(x0 - 100, 0, pw + 200, H); ctx.globalCompositeOperation = 'source-over';
+    halftone(ctx, .5, x0 - 100, 0, pw + 200, H); ctx.restore();
+    ctx.lineWidth = 16; ctx.strokeStyle = '#000'; ctx.stroke(); ctx.restore();
+  });
+  // 2) fundo vermelho de impacto com linhas de velocidade
+  const bgA = lin(lt, 2.5, 2.8);
+  if (bgA > 0) {
+    ctx.save(); ctx.globalAlpha = bgA;
+    const g = ctx.createRadialGradient(W * .3, H / 2, 60, W / 2, H / 2, 1300); g.addColorStop(0, '#d0141b'); g.addColorStop(.55, '#6e070b'); g.addColorStop(1, '#140203'); ctx.fillStyle = g; ctx.fillRect(-60, -60, W + 120, H + 120);
+    ctx.globalAlpha = bgA * .18; ctx.drawImage(MANGA, -300 - lt * 20, -200); ctx.globalAlpha = bgA;
+    halftone(ctx, .35, 0, 0, W, H); speed(ctx, lt, .8); ctx.restore();
   }
-  // nome do canal
-  const a1 = lin(lt, 2.7, 3.05), a2 = lin(lt, 2.95, 3.35), a3 = lin(lt, 3.5, 4.0);
-  if (a1 > 0) { ctx.save(); ctx.translate(1290, 360); ctx.rotate(-.05); const s = mix(2, 1, eo(a1)); ctx.scale(s, s); ctx.globalAlpha = cl(a1 * 3); txt(ctx, 'EU TÔ', 0, 0, { f: 'Marker', s: 150, stroke: '#000', sw: 16, shadow: C.red, sx: 8, sy: 8 }); ctx.restore(); }
-  if (a2 > 0) { ctx.save(); ctx.translate(1290, 540); ctx.rotate(-.05); const s = mix(2, 1, eo(a2)); ctx.scale(s, s); ctx.globalAlpha = cl(a2 * 3); txt(ctx, 'DESOCUPADO', 0, 0, { f: 'Marker', s: 150, fill: C.red, stroke: '#fff', sw: 14, shadow: '#000', sx: 10, sy: 10, max: 1000 }); ctx.restore(); }
-  if (a3 > 0) { ctx.save(); ctx.translate(1290, 680); ctx.rotate(-.05); brush(ctx, -460, -40, 920, 70, '#fff', eo(a3), 9); ctx.restore(); ctx.globalAlpha = lin(lt, 3.8, 4.3); txt(ctx, 'FILMES  ·  SÉRIES  ·  ANIMES  ·  GAMES', 1290, 790, { f: 'Bebas', s: 58, ls: 6, fill: '#ddd' }); txt(ctx, 'APRESENTA', 1290, 880, { f: 'Bebas', s: 44, ls: 14, fill: C.red }); ctx.globalAlpha = 1; }
-  sparks(ctx, lt, 60, 'rgba(255,90,60,1)', 4, cx, cy, .8);
-  // saída com flash
-  const fo = lin(lt, 5.7, 6.4); if (fo > 0) { ctx.fillStyle = `rgba(255,255,255,${Math.sin(fo * Math.PI)})`; ctx.fillRect(0, 0, W, H); }
+  // pincelada vermelha que corta a tela no impacto
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-.16); brush(ctx, -1200, -85, 2400, 170, C.red, eo(lin(lt, .5, .8)) * (1 - lin(lt, 2.4, 2.7)), 3); ctx.restore();
+  // 3) avatar (só o personagem: recorte acima do logo da foto)
+  const pIn = eob(lin(lt, .62, 1.15)), pMove = eio(lin(lt, 2.55, 3.0));
+  const cx = mix(W / 2, 430, pMove), cy = mix(H / 2, H / 2 - 20, pMove), r = mix(250, 270, pMove) * pIn;
+  if (r > 1) {
+    const sw = lin(lt, .65, 1.5); if (sw > 0 && sw < 1) { ctx.strokeStyle = `rgba(255,255,255,${1 - sw})`; ctx.lineWidth = 18 * (1 - sw); ctx.beginPath(); ctx.arc(cx, cy, r + sw * 800, 0, 7); ctx.stroke(); }
+    ctx.save(); ctx.translate(cx, cy);
+    ctx.rotate(lt * 1.2); ctx.strokeStyle = C.red; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(0, 0, r + 30, 0, 2.3); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, r + 30, 3.14, 5.4); ctx.stroke();
+    ctx.rotate(-lt * 2.4); ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 0, r + 52, .4, 1.7); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, r + 52, 3.6, 4.7); ctx.stroke();
+    ctx.restore();
+    ctx.save(); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(cx + 14, cy + 16, r + 8, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.clip();
+    drawCover(ctx, IMG.perfil, cx - r, cy - r, 2 * r, 2 * r, .5, .3, 1.9); ctx.restore();
+    ctx.lineWidth = 12; ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy, r + 6, 0, 7); ctx.stroke();
+    ctx.lineWidth = 8; ctx.strokeStyle = C.red; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
+  }
+  // 4) logotipo com fonte de pincel (como o do canal)
+  const LX = 1300;
+  const slam = (s, y, t0, o) => { const q = lin(lt, t0, t0 + .22); if (q <= 0) return; ctx.save(); ctx.translate(LX, y); ctx.rotate(-.06); const sc = mix(2.6, 1, eo(q)); ctx.scale(sc, sc); ctx.globalAlpha = cl(q * 4);
+    ctx.font = font('Knewave', o.s); const s0 = fit(ctx, s, o.max || 1150, o.s, 'Knewave');
+    txt(ctx, s, 0, 0, { f: 'Knewave', s: s0, fill: null, stroke: '#000', sw: o.sw + 18, shadow: null });
+    txt(ctx, s, 0, 0, { f: 'Knewave', s: s0, fill: o.fill, stroke: o.stroke, sw: o.sw, shadow: o.shadow, sx: 12, sy: 12 }); ctx.restore(); };
+  slam('EU TÔ', 330, 2.72, { s: 170, fill: '#fff', stroke: '#000', sw: 14, shadow: '#000' });
+  slam('DESOCUPADO', 530, 2.98, { s: 200, fill: C.red, stroke: '#fff', sw: 16, shadow: '#000', max: 980 });
+  // coroa (rabisco amarelo, como na logo)
+  const cr = eob(lin(lt, 3.55, 3.85));
+  if (cr > 0) { ctx.save(); ctx.translate(LX + 330, 240); ctx.rotate(.18 + Math.sin(lt * 5) * .03); ctx.scale(cr, cr);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-70, 40); ctx.lineTo(-80, -30); ctx.lineTo(-35, 5); ctx.lineTo(0, -50); ctx.lineTo(35, 5); ctx.lineTo(80, -30); ctx.lineTo(70, 40); ctx.closePath();
+    ctx.lineWidth = 22; ctx.strokeStyle = '#000'; ctx.stroke(); ctx.lineWidth = 11; ctx.strokeStyle = C.yel; ctx.stroke();
+    ctx.lineWidth = 7; [[-105, -55, -125, -75], [105, -55, 125, -75], [0, -80, 0, -105]].forEach(([a, b2, c, d]) => { ctx.beginPath(); ctx.moveTo(a, b2); ctx.lineTo(c, d); ctx.strokeStyle = '#000'; ctx.lineWidth = 14; ctx.stroke(); ctx.strokeStyle = C.yel; ctx.lineWidth = 7; ctx.stroke(); });
+    ctx.restore(); }
+  // pincelada branca sob o nome + slogan
+  const u = lin(lt, 3.5, 3.95);
+  if (u > 0) { ctx.save(); ctx.translate(LX, 680); ctx.rotate(-.06); brush(ctx, -480, -38, 960, 66, '#fff', eo(u), 9); ctx.restore(); }
+  const tg = lin(lt, 3.85, 4.3);
+  if (tg > 0) {
+    ctx.globalAlpha = tg; const tags = ['FILMES', 'SÉRIES', 'ANIMES', 'GAMES'];
+    tags.forEach((s, i) => { const q = eob(lin(lt, 3.85 + i * .1, 4.2 + i * .1)); if (q <= 0) return; ctx.save(); ctx.translate(LX - 375 + i * 250, 800); ctx.scale(q, q); ctx.rotate(-.04);
+      rr(ctx, -112, -38, 224, 76, 10); ctx.fillStyle = '#000'; ctx.fill(); rr(ctx, -118, -44, 224, 76, 10); ctx.fillStyle = i % 2 ? '#fff' : C.yel; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#000'; ctx.stroke();
+      txt(ctx, s, -6, -2, { f: 'Bebas', s: 52, ls: 3, fill: '#111' }); ctx.restore(); });
+    const ap = lin(lt, 4.4, 4.8); ctx.globalAlpha = ap; txt(ctx, 'APRESENTA', LX, 912 + 12 * (1 - ap), { f: 'Bebas', s: 50, ls: 22, fill: '#fff', stroke: '#000', sw: 6 });
+    ctx.globalAlpha = 1;
+  }
+  sparks(ctx, lt, 70, 'rgba(255,200,80,1)', 4, cx, cy, .9);
+  ctx.restore();
+  // flashes de impacto
+  [[.6, .5], [2.75, .45], [3.0, .7]].forEach(([t0, a]) => { const q = lin(lt, t0, t0 + .18); if (q > 0 && q < 1) { ctx.fillStyle = `rgba(255,255,255,${a * (1 - q)})`; ctx.fillRect(0, 0, W, H); } });
+  vign(ctx, .55);
+  // saída: cortina de tinta vermelha + flash
+  const fo = lin(lt, 5.65, 6.25);
+  if (fo > 0) { ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-.16); for (let i = 0; i < 9; i++) brush(ctx, i % 2 ? -1700 : -1500, -1000 + i * 230, 3200, 300, i % 2 ? C.red2 : C.red, eio(lin(lt, 5.62 + i * .04, 6.0 + i * .04)), 50 + i); ctx.restore(); }
+  const fl = lin(lt, 6.05, 6.4); if (fl > 0) { ctx.fillStyle = `rgba(255,255,255,${Math.sin(fl * Math.PI)})`; ctx.fillRect(0, 0, W, H); }
 };
 R.title = (ctx, b, t) => {
   const lt = t - b.start; bgDark(ctx, t, { manga: .16, glow: 'rgba(227,25,31,.45)' }); speed(ctx, t, .7);
@@ -388,7 +439,7 @@ R.outro = (ctx, b, t) => {
   const p = eob(lin(lt, .1, .7)); const r = 170 * p;
   if (r > 1) { ctx.save(); ctx.translate(W / 2, 300); ctx.rotate(t); ctx.strokeStyle = C.red; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(0, 0, r + 20, 0, 2.4); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, r + 20, 3.14, 5.5); ctx.stroke(); ctx.restore();
     ctx.save(); ctx.beginPath(); ctx.arc(W / 2, 300, r, 0, 7); ctx.clip(); ctx.drawImage(IMG.perfil, W / 2 - r, 300 - r, r * 2, r * 2); ctx.restore(); ctx.strokeStyle = C.red; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(W / 2, 300, r, 0, 7); ctx.stroke(); }
-  const q = lin(lt, .5, .9); ctx.globalAlpha = q; txt(ctx, 'EU TÔ DESOCUPADO', W / 2, 545, { f: 'Marker', s: 76, fill: '#fff', stroke: '#000', sw: 10, shadow: C.red, sx: 5, sy: 5 }); ctx.globalAlpha = 1;
+  const q = lin(lt, .5, .9); ctx.globalAlpha = q; txt(ctx, 'EU TÔ DESOCUPADO', W / 2, 545, { f: 'Knewave', s: 76, fill: '#fff', stroke: '#000', sw: 10, shadow: C.red, sx: 5, sy: 5 }); ctx.globalAlpha = 1;
   // botões
   const btn = (x, label, col, rt, icon) => { const k = eob(lin(lt, rt, rt + .4)); if (k <= 0) return; ctx.save(); ctx.translate(x, 700); ctx.scale(k, k); const press = Math.sin(cl((lt - rt - 1) / .25) * Math.PI) * .08; ctx.scale(1 - press, 1 - press); rr(ctx, -210, -60, 420, 120, 60); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = '#000'; ctx.lineWidth = 6; ctx.stroke(); txt(ctx, icon + ' ' + label, 0, 4, { f: 'Bangers', s: 58, fill: '#fff', ls: 2 }); ctx.restore(); };
   btn(W / 2 - 480, 'COMENTA', '#2a2a32', .9, '💬'); btn(W / 2, 'LIKE', '#2a2a32', 1.2, '👍'); btn(W / 2 + 480, 'INSCREVA-SE', C.red, 1.5, '🔔');
@@ -692,7 +743,7 @@ window.draw = draw;
 window.grab = (t, f, q = .92) => { draw(t); return cv.toDataURL('image/jpeg', q); };
 (async () => {
   await Promise.all(NAMES.map(load));
-  await Promise.all(['Anton', 'Bangers', 'Marker', 'Bebas'].map(f => document.fonts.load(`40px ${f}`, 'ÁÉÍÓÚÃÕÇ áéíóúãõç')));
+  await Promise.all(['Anton', 'Bangers', 'Marker', 'Bebas', 'Knewave'].map(f => document.fonts.load(`40px ${f}`, 'ÁÉÍÓÚÃÕÇ áéíóúãõç')));
   await document.fonts.load('800 40px Inter'); await document.fonts.load('40px Inter');
   prep(); draw(0); window.ready = true;
 })();
