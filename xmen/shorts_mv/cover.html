@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Capa do Short</title>
+<style>
+@font-face{font-family:'Anton';src:url(../../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:'Bangers';src:url(../../node_modules/@fontsource/bangers/files/bangers-latin-400-normal.woff2)}
+@font-face{font-family:'Bebas';src:url(../../node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2)}
+@font-face{font-family:'Sedgwick';src:url(../../node_modules/@fontsource/sedgwick-ave-display/files/sedgwick-ave-display-latin-400-normal.woff2)}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { drawChar, emblem4 } from '../shorts/chars.js';
+const W = 1080, H = 1920, ctx = document.getElementById('c').getContext('2d');
+const C = { red: '#E3191F', yel: '#FFC42E', blue: '#2E8BFF', pur: '#A35BFF' };
+const rnd = i => { const s = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s); };
+function txt(s, x, y, o) { ctx.save(); let sz = o.s; ctx.font = `${sz}px ${o.f}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; if (o.ls) ctx.letterSpacing = o.ls + 'px';
+  if (o.max) while (ctx.measureText(s).width > o.max) { sz -= 2; ctx.font = `${sz}px ${o.f}`; }
+  if (o.shadow) { ctx.fillStyle = o.shadow; ctx.fillText(s, x + (o.sx ?? 10), y + (o.sy ?? 10)); }
+  if (o.stroke) { ctx.lineJoin = 'round'; ctx.lineWidth = o.sw; ctx.strokeStyle = o.stroke; ctx.strokeText(s, x, y); }
+  ctx.fillStyle = o.fill; ctx.fillText(s, x, y); ctx.restore(); }
+function char(id, x, y, s, o = {}) { ctx.save(); ctx.translate(x, y); ctx.scale(s * (o.flip ? -1 : 1), s); drawChar(ctx, id, { t: 1.3, ...o }); ctx.restore(); }
+await Promise.all(['Anton', 'Bangers', 'Bebas', 'Sedgwick'].map(f => document.fonts.load(`40px ${f}`, 'ÁÉÍÓÚÃÕÇ')));
+const perfil = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = '../assets/img/perfil.jpg'; });
+
+function planet(x, y, r, c1, c2, label, ring) { ctx.save(); ctx.translate(x, y); ctx.save(); ctx.shadowColor = c1; ctx.shadowBlur = 50; const g = ctx.createRadialGradient(-r * .3, -r * .3, 6, 0, 0, r); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.restore(); ctx.lineWidth = 9; ctx.strokeStyle = '#000'; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke();
+  if (ring) { ctx.save(); ctx.rotate(-.3); ctx.lineWidth = 14; ctx.strokeStyle = ring; ctx.beginPath(); ctx.ellipse(0, 0, r * 1.55, r * .33, 0, .15, Math.PI - .15); ctx.stroke(); ctx.restore(); }
+  ctx.save(); ctx.strokeStyle = 'rgba(255,240,200,.9)'; ctx.lineWidth = 5; ctx.shadowColor = '#ffb347'; ctx.shadowBlur = 16; for (let i = 0; i < 5; i++) { const a = rnd(i + x) * 6.283; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r * .2, Math.sin(a) * r * .2); ctx.lineTo(Math.cos(a + .3) * r * .95, Math.sin(a) * r * .95); ctx.stroke(); } ctx.restore();
+  txt(label, 0, 4, { f: 'Anton', s: label.length > 3 ? r * .48 : r * .62, fill: '#fff', stroke: '#000', sw: 10 }); ctx.restore(); }
+ctx.fillStyle = '#0a0618'; ctx.fillRect(0, 0, W, H);
+ctx.save(); ctx.translate(W / 2, 1050); ctx.fillStyle = '#140c2c'; for (let i = 0; i < 32; i++) { const a = i / 32 * 6.283; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * 2600, Math.sin(a) * 2600); ctx.lineTo(Math.cos(a + .098) * 2600, Math.sin(a + .098) * 2600); ctx.fill(); } ctx.restore();
+for (let i = 0; i < 120; i++) { ctx.fillStyle = `rgba(255,255,255,${.6 * rnd(i + 3)})`; ctx.fillRect(rnd(i) * W, rnd(i + 50) * H, 4, 4); }
+let g = ctx.createRadialGradient(W / 2, 1050, 30, W / 2, 1050, 700); g.addColorStop(0, 'rgba(60,255,130,.5)'); g.addColorStop(.5, 'rgba(163,91,255,.25)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+// raios
+ctx.save(); ctx.strokeStyle = 'rgba(200,255,220,.9)'; ctx.shadowColor = '#3dff88'; ctx.shadowBlur = 30; ctx.lineWidth = 7; for (let k = 0; k < 3; k++) { ctx.beginPath(); let x = 300 + k * 240, y = 760; ctx.moveTo(x, y); while (y < 1250) { x += (rnd(x + y + k) - .5) * 140; y += 55; ctx.lineTo(x, y); } ctx.stroke(); } ctx.restore();
+char('doom', W / 2, 1640, 1.0, { glow: 1, energy: 'rgba(60,255,130,.9)', pose: { armL: [1.5, .5], armR: [1.5, .5] } });
+planet(200, 960, 150, '#7fc0ff', '#1d3d8f', '616');
+planet(880, 960, 150, '#9fe3d0', '#1d6b74', '828', '#ffb347');
+planet(W / 2, 1290, 120, '#ffd23f', '#8a5a0a', '10005');
+g = ctx.createLinearGradient(0, 1400, 0, 1700); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,6,24,.8)'); ctx.fillStyle = g; ctx.fillRect(0, 1400, W, 300);
+char('spidey', 120, 1900, .5, { pose: { armL: [.3, .2], armR: [2.6, .3] } });
+char('strange', 320, 1910, .52, { energy: 'rgba(255,170,40,.9)', pose: { armL: [1.6, .5], armR: [1.6, .5] }, mouth: 'frown' });
+char('reed', 540, 1910, .52, { pose: { armL: [.3, .2], armR: [2.4, .2], stretchR: 1.4 }, mouth: 'smile' });
+char('logan', 760, 1910, .52, { claws: 1, mouth: 'shout', pose: { armL: [2.3, .2], armR: [2.3, .2] } });
+char('deadpool', 960, 1900, .5, { pose: { armL: [.3, .2], armR: [2.6, .5] }, squint: .3 });
+// selo do canal
+ctx.save(); ctx.beginPath(); ctx.arc(110, 120, 62, 0, 7); ctx.clip(); ctx.drawImage(perfil, 48, 58, 124, 124); ctx.restore(); ctx.lineWidth = 7; ctx.strokeStyle = C.red; ctx.beginPath(); ctx.arc(110, 120, 62, 0, 7); ctx.stroke();
+txt('EU TÔ DESOCUPADO', 470, 120, { f: 'Sedgwick', s: 64, fill: C.red, stroke: '#fff', sw: 10, shadow: '#000', sx: 5, sy: 5 });
+ctx.save(); ctx.translate(W / 2, 360); ctx.rotate(-.05);
+txt('MULTIVERSO', 0, -40, { f: 'Anton', s: 200, fill: '#fff', stroke: '#000', sw: 20, shadow: '#a35bff', sx: 14, sy: 14, ls: 4, max: 990 });
+txt('MARVEL', 0, 150, { f: 'Anton', s: 190, fill: C.yel, stroke: '#000', sw: 18, shadow: C.red, sx: 12, sy: 12, ls: 8, max: 980 });
+ctx.restore();
+ctx.save(); ctx.translate(W / 2, 650); ctx.rotate(-.05); ctx.fillStyle = '#000'; ctx.fillRect(-430 + 12, -70 + 12, 860, 140); ctx.fillStyle = '#3dff88'; ctx.fillRect(-430, -70, 860, 140); ctx.lineWidth = 8; ctx.strokeStyle = '#000'; ctx.strokeRect(-430, -70, 860, 140);
+txt('EXPLICADO EM 1 MINUTO', 0, 6, { f: 'Bangers', s: 96, fill: '#111', ls: 3, max: 810 }); ctx.restore();
+window.done = true;
+</script></body></html>
