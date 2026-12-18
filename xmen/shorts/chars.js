@@ -188,6 +188,39 @@ const HEADS = {
     ctx.beginPath(); ctx.moveTo(-70, -20); ctx.quadraticCurveTo(-60, -84, 0, -86); ctx.quadraticCurveTo(60, -84, 70, -20); ctx.quadraticCurveTo(20, -66, -70, -20); blob(ctx, '#e0362e', 5);
     eyes(ctx, t, o, { col: '#ffd21a', pupil: INK, w: 16, h: 13, angry: .5 }); mouth(ctx, 'smirk', 42, 18);
   },
+  thor(ctx, t, o) {
+    ctx.beginPath(); ctx.moveTo(-90, 110); ctx.quadraticCurveTo(-110, -60, -30, -100); ctx.quadraticCurveTo(0, -112, 30, -100); ctx.quadraticCurveTo(110, -60, 90, 110); ctx.quadraticCurveTo(60, 70, 50, 20); ctx.lineTo(-50, 20); ctx.quadraticCurveTo(-60, 70, -90, 110); ctx.closePath(); blob(ctx, cel(ctx, '#e3b04b', -100, 100));
+    ears(ctx, o.skin); face(ctx, o.skin);
+    ctx.fillStyle = '#c48f2c'; ctx.beginPath(); ctx.moveTo(-64, 0); ctx.quadraticCurveTo(-60, 88, 0, 96); ctx.quadraticCurveTo(60, 88, 64, 0); ctx.quadraticCurveTo(50, 50, 30, 30); ctx.quadraticCurveTo(0, 22, -30, 30); ctx.quadraticCurveTo(-50, 50, -64, 0); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-70, -24); ctx.quadraticCurveTo(-64, -94, 0, -96); ctx.quadraticCurveTo(64, -94, 70, -24); ctx.quadraticCurveTo(30, -64, 0, -60); ctx.quadraticCurveTo(-30, -64, -70, -24); blob(ctx, '#e3b04b', 5);
+    eyes(ctx, t, o, { angry: o.angry ?? .3, look: o.look || 0, pupil: '#2a6fd1', brow: '#a8781e' }); if (o.mouth === 'shout') mouth(ctx, 'shout', 52, 20); else { ctx.beginPath(); ctx.moveTo(-18, 52); ctx.lineTo(18, 52); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); }
+  },
+  cap(ctx, t, o) {
+    face(ctx, o.skin);
+    ctx.beginPath(); ctx.moveTo(-74, 20); ctx.quadraticCurveTo(-80, -100, 0, -104); ctx.quadraticCurveTo(80, -100, 74, 20); ctx.lineTo(56, 18); ctx.lineTo(54, -16); ctx.quadraticCurveTo(0, -30, -54, -16); ctx.lineTo(-56, 18); ctx.closePath(); blob(ctx, cel(ctx, '#2a4b9a', -80, 80));
+    ctx.fillStyle = '#fff'; ctx.font = '62px Anton, Impact'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('A', 0, -60); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.strokeText('A', 0, -60);
+    for (const s of [-1, 1]) { ctx.save(); ctx.translate(s * 78, -40); ctx.scale(s, 1); ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(34, -34); ctx.lineTo(30, -4); ctx.lineTo(0, 14); ctx.closePath(); blob(ctx, '#f2f2f2', 5); ctx.restore(); }
+    eyes(ctx, t, o, { y: 8, angry: o.angry ?? .2, look: o.look || 0, pupil: '#2a6fd1', brow: '#8a6a3a' }); mouth(ctx, o.mouth || 'flat', 50, 20);
+  },
+  antman(ctx, t, o) {
+    ctx.beginPath(); ctx.ellipse(0, -6, 84, 94, 0, 0, 7); blob(ctx, cel(ctx, '#b81d24', -84, 84));
+    ctx.beginPath(); ctx.moveTo(-60, -40); ctx.quadraticCurveTo(0, -64, 60, -40); ctx.lineTo(56, 50); ctx.quadraticCurveTo(0, 74, -56, 50); ctx.closePath(); blob(ctx, cel(ctx, '#3a3f47', -60, 60), 5);
+    ctx.save(); ctx.shadowColor = '#ff4040'; ctx.shadowBlur = 18; ctx.fillStyle = '#ff5a5a'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * 28, -10, 22, 16, 0, 0, 7); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); } ctx.restore();
+    ctx.fillStyle = '#9aa5ae'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.rect(s * 28 - 6, 26, 12, 30); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke(); }
+    for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * 40, -92); ctx.quadraticCurveTo(s * 60, -150, s * 90, -160); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); }
+  },
+  tony(ctx, t, o) {
+    ears(ctx, o.skin); face(ctx, o.skin);
+    ctx.beginPath(); ctx.moveTo(-72, -14); ctx.quadraticCurveTo(-80, -104, 0, -104); ctx.quadraticCurveTo(80, -104, 72, -14); ctx.quadraticCurveTo(50, -60, 20, -62); ctx.quadraticCurveTo(-10, -80, -40, -62); ctx.quadraticCurveTo(-60, -50, -72, -14); blob(ctx, '#2a1d16', 5);
+    ctx.fillStyle = '#2a1d16'; ctx.beginPath(); ctx.moveTo(-18, 52); ctx.quadraticCurveTo(0, 92, 18, 52); ctx.quadraticCurveTo(0, 60, -18, 52); ctx.fill(); ctx.fillRect(-26, 30, 52, 6);
+    if (o.scars) { ctx.save(); ctx.strokeStyle = '#9b2c2c'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-56, -40); ctx.lineTo(-20, 20); ctx.moveTo(40, -50); ctx.lineTo(54, 10); ctx.moveTo(10, 60); ctx.lineTo(44, 40); ctx.stroke(); ctx.fillStyle = 'rgba(150,40,40,.25)'; ctx.beginPath(); ctx.ellipse(-36, -6, 26, 40, .4, 0, 7); ctx.fill(); ctx.restore(); }
+    eyes(ctx, t, o, { angry: o.angry ?? .2, look: o.look || 0, pupil: '#4a2a14', brow: '#2a1d16' }); mouth(ctx, o.mouth || 'smirk', 44, 16);
+  },
+  redhulk(ctx, t, o) {
+    ears(ctx, o.skin); ctx.beginPath(); ctx.ellipse(0, 6, 82, 88, 0, 0, 7); blob(ctx, cel(ctx, o.skin, -82, 82));
+    ctx.beginPath(); ctx.moveTo(-74, -20); ctx.quadraticCurveTo(-70, -104, 0, -100); ctx.quadraticCurveTo(70, -104, 74, -20); ctx.quadraticCurveTo(30, -70, 0, -60); ctx.quadraticCurveTo(-30, -70, -74, -20); blob(ctx, '#1a1a1a', 5);
+    eyes(ctx, t, o, { col: '#ffe14a', pupil: null, angry: 1, w: 16, h: 12, lidCol: o.skin }); mouth(ctx, 'grin', 52, 30);
+  },
   gambit(ctx, t, o) {
     ctx.beginPath(); ctx.moveTo(-96, 60); ctx.quadraticCurveTo(-110, -90, 0, -110); ctx.quadraticCurveTo(110, -90, 96, 60); ctx.lineTo(64, 40); ctx.lineTo(64, -30); ctx.quadraticCurveTo(0, -70, -64, -30); ctx.lineTo(-64, 40); ctx.closePath(); blob(ctx, cel(ctx, '#b0277a', -100, 100));
     face(ctx, o.skin);
@@ -216,6 +249,12 @@ const LOOK = {
   noturno: { skin: '#26336b', suit: '#3a1420', suit2: '#121212', gloves: '#26336b', boots: '#121212', belt: '#121212', tail: true },
   mistica: { skin: '#2f6fd1', suit: '#2f6fd1', suit2: '#24539e', gloves: '#2f6fd1', boots: '#2f6fd1', belt: '#f5f5f5' },
   gambit: { skin: '#efc6a3', suit: '#b0277a', suit2: '#3a2a20', gloves: '#3a2a20', boots: '#3a2a20', belt: '#3a2a20', coat: '#7a4a24' },
+  thor: { skin: '#f0c4a0', suit: '#3a3f4a', suit2: '#1f232b', gloves: '#3a3f4a', boots: '#2a2e36', belt: '#9aa5ae', cape: '#b3141c' },
+  cap: { skin: '#f0c4a0', suit: '#2a4b9a', suit2: '#c4161c', gloves: '#8a3a1e', boots: '#8a3a1e', belt: '#5a3a1e' },
+  antman: { skin: '#b81d24', suit: '#b81d24', suit2: '#1a1a1a', gloves: '#1a1a1a', boots: '#1a1a1a', belt: '#9aa5ae' },
+  tony: { skin: '#e9b993', suit: '#2a2f3a', suit2: '#1a1d24', gloves: '#e9b993', boots: '#151515', belt: '#151515' },
+  doomface: { skin: '#d9a888', suit: '#8c97a0', suit2: '#5c666e', gloves: '#8c97a0', boots: '#8c97a0', belt: '#d4a017', cape: '#1f6b34', tunic: '#1f6b34', head: 'tony', scars: true, hood: true },
+  redhulk: { skin: '#d23a2a', suit: '#d23a2a', suit2: null, gloves: '#d23a2a', boots: '#2a2a2a', belt: '#2a2a2a', bulk: 1.5 },
 };
 export const NAMES = Object.keys(LOOK);
 
@@ -257,7 +296,7 @@ export function drawChar(ctx, id, o = {}) {
   if (L.straps) { ctx.save(); ctx.lineWidth = 16; ctx.strokeStyle = L.belt; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * (sw - 20), shY + 6); ctx.lineTo(-s * 20, hipY - 40); ctx.stroke(); } ctx.restore(); }
   if (L.belt && !L.seated) { ctx.beginPath(); ctx.roundRect(-ww - 4, hipY - 18, ww * 2 + 8, 30, 6); blob(ctx, L.belt, 6); if (id === 'logan' || id === 'cyclops') { ctx.save(); ctx.translate(0, hipY - 3); ell(ctx, 0, 0, 24, 24, id === 'logan' ? '#f2c21b' : '#1d3d8f', 5); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(-11, -11); ctx.lineTo(11, 11); ctx.moveTo(11, -11); ctx.lineTo(-11, 11); ctx.stroke(); ctx.restore(); } if (L.katanas) for (const s of [-1, 1]) { ctx.beginPath(); ctx.roundRect(s * 40 - 16, hipY - 22, 32, 38, 6); blob(ctx, '#2a2a2a', 5); } }
   // pescoço + cabeça
-  ctx.beginPath(); ctx.roundRect(-28, headY + 60, 56, shY - headY - 40, 10); blob(ctx, L.seated || id === 'xavier' ? L.skin : (id === 'doom' ? '#5c666e' : (['deadpool', 'mistica', 'fera', 'noturno', 'thing', 'reed', 'sue', 'johnny', 'spidey', 'loki', 'strange'].includes(id) ? L.skin : L.suit)), 6);
+  ctx.beginPath(); ctx.roundRect(-28, headY + 60, 56, shY - headY - 40, 10); blob(ctx, L.seated || id === 'xavier' ? L.skin : (id === 'doom' ? '#5c666e' : (['deadpool', 'mistica', 'fera', 'noturno', 'thing', 'reed', 'sue', 'johnny', 'spidey', 'loki', 'strange', 'thor', 'tony', 'redhulk', 'doomface'].includes(id) ? L.skin : L.suit)), 6);
   if (id === 'xavier') { ctx.beginPath(); ctx.moveTo(-34, shY - 6); ctx.lineTo(0, shY + 70); ctx.lineTo(34, shY - 6); ctx.closePath(); blob(ctx, '#f5f5f5', 5); ctx.beginPath(); ctx.moveTo(-8, shY + 4); ctx.lineTo(8, shY + 4); ctx.lineTo(4, shY + 60); ctx.lineTo(-4, shY + 60); ctx.closePath(); blob(ctx, '#8c1c22', 4); }
   ctx.save(); ctx.translate(0, headY); const hs = L.headScale || 1.32; ctx.scale(hs, hs); if (P.tilt) ctx.rotate(P.tilt);
   (HEADS[L.head || id] || HEADS.xavier)(ctx, t, L); ctx.restore();
