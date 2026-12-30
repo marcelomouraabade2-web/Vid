@@ -502,11 +502,24 @@ PAG.literatura = async () => {
   reveal(app);
 };
 
+const LINKS_EQ = [['instagram', 'Instagram'], ['linkedin', 'LinkedIn'], ['lattes', 'Currículo Lattes'], ['site', 'Site']];
+const urlSegura = u => /^https:\/\/[^\s"'<>]+$/i.test(String(u || '').trim()) ? String(u).trim() : '';
+const fotoSegura = u => urlSegura(u) || (/^blob:https?:\/\/[^\s"'<>]+$/i.test(String(u || '')) ? String(u) : '');
+const pessoaHTML = p => {
+  const foto = fotoSegura(p.foto_url);
+  const links = LINKS_EQ.map(([k, t]) => urlSegura(p[k]) ? `<a href="${esc(urlSegura(p[k]))}" target="_blank" rel="noopener">${t}</a>` : '').filter(Boolean).join('');
+  const linha = [p.formacao, p.instituicao].filter(Boolean).map(esc).join(' · ');
+  return `<article class="pessoa">${foto ? `<img class="pfoto" src="${esc(foto)}" alt="Foto de ${esc(p.nome)}" loading="lazy">` : `<span class="pav">${esc(iniciais(p.nome))}</span>`}
+    <div><b class="pnome">${esc(p.nome)}</b>${p.papel ? `<small class="ppapel">${esc(p.papel)}</small>` : ''}${linha ? `<small class="pform">${linha}</small>` : ''}${p.registro ? `<small class="pform">${esc(p.registro)}</small>` : ''}
+    ${p.bio ? `<p>${esc(p.bio).replace(/\n/g, '<br>')}</p>` : ''}${links ? `<div class="plinks">${links}</div>` : ''}</div></article>`;
+};
 PAG.sobre = async () => {
   setTint('#eef2f5'); const so = C.sobre || {};
+  let eq = await api.equipe().catch(() => null);
+  if (!eq || !eq.length) eq = (so.equipe || []);
   app.innerHTML = `<div class="wrap page sobre">${migalha([['Início', '#'], ['Quem faz']])}
     ${cabeca('quem faz', `Quem faz o ${esc(C.siteName || 'site')}`, esc(so.texto || ''), ['steth', 'micro', 'chart'], '#e6ecf1', '#9fb3c4')}
-    ${(so.equipe || []).length ? `<div class="equipe">${so.equipe.map(p => `<div class="pessoa"><span class="pav" style="--cc:#dfe7ee">${esc(iniciais(p.nome))}</span><div><b>${esc(p.nome)}</b><small>${esc(p.papel || '')}</small><p>${esc(p.bio || '')}</p></div></div>`).join('')}</div>` : ''}
+    ${eq.length ? `<h2 class="sec">${eq.length === 1 ? 'Responsável' : 'Equipe'}</h2><div class="equipe">${eq.map(pessoaHTML).join('')}</div>` : ''}
     <h2 class="sec">Como o conteúdo é produzido</h2>
     <div class="passos"><div class="passo"><b>Fontes</b><p>Cada resumo traz a seção de referências, com os livros e as diretrizes consultadas.</p></div>
       <div class="passo"><b>Atualização</b><p>Os materiais informam a data da última atualização${so.revisao ? ' e da revisão' : ''}. Diretrizes mudam, e o acervo acompanha.</p></div>
@@ -515,6 +528,48 @@ PAG.sobre = async () => {
     <aside class="aviso">${AVISO_EDU}</aside>
     <p style="text-align:center;margin-top:24px"><a class="btn" href="#contato">Entrar em contato</a></p></div>`;
 };
+
+// painel: cadastro de quem faz o site (foto + informações)
+async function adminEquipe(editId) {
+  const l = await api.equipe().catch(e => { $('#adm').innerHTML = `<div class="msg err">${esc(traduz(e))} · Rode o fase4.sql no Supabase.</div>`; return null; }); if (!l) return;
+  const x = l.find(y => String(y.id) === String(editId)) || {};
+  const campo = (id, rot, ph = '', tipo = 'text') => `<div><label for="eq_${id}">${rot}</label><input id="eq_${id}" type="${tipo}" value="${esc(x[id] ?? '')}" placeholder="${esc(ph)}"></div>`;
+  $('#adm').innerHTML = `<div class="panel"><h2>${x.id ? 'Editar pessoa' : 'Adicionar pessoa'}</h2>
+    <p class="dica-p">Aparece na página <a href="#sobre">Quem faz</a>. Use só informações verdadeiras e com autorização da pessoa.</p>
+    <form id="eqf"><div class="eqfoto"><span id="eqprev">${fotoSegura(x.foto_url) ? `<img src="${esc(x.foto_url)}" alt="">` : `<span class="pav">${esc(iniciais(x.nome || '?'))}</span>`}</span>
+      <div><button class="btn sm" type="button" id="eqimg">📷 ${x.foto_url ? 'Trocar foto' : 'Enviar foto'}</button><input type="file" id="eqimgf" accept="image/*" hidden>
+      ${x.foto_url ? '<button class="btn sm ghost" type="button" id="eqsem">Remover foto</button>' : ''}<small>Foto quadrada, de rosto, até 5 MB.</small></div></div>
+      <input type="hidden" id="eq_foto_url" value="${esc(x.foto_url || '')}">
+      <div class="row">${campo('nome', 'Nome *', 'Ex.: Ana Souza')}${campo('papel', 'Função no site', 'Ex.: Fundador e autor dos resumos')}</div>
+      <div class="row">${campo('formacao', 'Formação', 'Ex.: Estudante de Medicina (8º período)')}${campo('instituicao', 'Instituição', 'Ex.: Universidade X')}</div>
+      <div class="row">${campo('registro', 'Registro profissional (se houver)', 'Ex.: CRM-ES 00000')}${campo('ordem', 'Ordem na página', '1', 'number')}</div>
+      <label for="eq_bio">Sobre a pessoa</label><textarea id="eq_bio" rows="4" placeholder="Duas ou três linhas: trajetória, áreas de interesse, o que faz no site.">${esc(x.bio || '')}</textarea>
+      <div class="row">${campo('instagram', 'Instagram (link)', 'https://instagram.com/...')}${campo('linkedin', 'LinkedIn (link)', 'https://linkedin.com/in/...')}</div>
+      <div class="row">${campo('lattes', 'Currículo Lattes (link)', 'https://lattes.cnpq.br/...')}${campo('site', 'Site (link)', 'https://...')}</div>
+      <div class="dk-fbt"><button class="btn pri" type="submit">${x.id ? 'Salvar alterações' : 'Adicionar'}</button>${x.id ? '<button class="btn" type="button" id="eqcanc">Cancelar</button>' : ''}</div><div id="eqm"></div></form></div>
+    <div class="panel"><h2>Na página (${l.length})</h2><div class="list">${l.map(p => `<div class="li"><span class="eqmini">${fotoSegura(p.foto_url) ? `<img src="${esc(p.foto_url)}" alt="">` : esc(iniciais(p.nome))}</span><span class="t"><b>${esc(p.nome)}</b><small>${esc(p.papel || '')}</small></span>
+      <button class="btn sm" type="button" data-eqe="${esc(p.id)}">Editar</button><button class="btn sm danger" type="button" data-eqx="${esc(p.id)}">Remover</button></div>`).join('') || '<div class="empty">Ninguém cadastrado ainda. Enquanto isso, a página mostra só o texto de apresentação.</div>'}</div></div>`;
+  const prev = () => { const u = $('#eq_foto_url').value; $('#eqprev').innerHTML = u ? `<img src="${esc(u)}" alt="">` : `<span class="pav">${esc(iniciais($('#eq_nome').value || '?'))}</span>`; };
+  $('#eqimg').onclick = () => $('#eqimgf').click();
+  $('#eqimgf').onchange = async () => { const f = $('#eqimgf').files[0]; if (!f) return;
+    if (!/^image\//.test(f.type) || f.size > 5 * 1024 * 1024) { toast('<div><b>Use uma imagem de até 5 MB</b></div>'); return; }
+    $('#eqimg').disabled = true; $('#eqimg').textContent = 'Enviando…';
+    try { $('#eq_foto_url').value = await api.uploadImagem(f); prev(); SND('success'); } catch (err) { toast(`<div><b>Não deu para enviar</b><small>${esc(traduz(err))}</small></div>`, 4000); }
+    finally { $('#eqimg').disabled = false; $('#eqimg').textContent = '📷 Trocar foto'; } };
+  $('#eqsem')?.addEventListener('click', () => { $('#eq_foto_url').value = ''; prev(); });
+  $('#eqcanc')?.addEventListener('click', () => adminEquipe());
+  $('#adm').querySelectorAll('[data-eqe]').forEach(b => b.onclick = () => { adminEquipe(b.dataset.eqe); scrollTo({ top: 0, behavior: 'smooth' }); });
+  $('#adm').querySelectorAll('[data-eqx]').forEach(b => b.onclick = async () => { if (!confirm('Remover esta pessoa da página?')) return; await api.deleteEquipe(b.dataset.eqx).catch(() => { }); SND('pop'); adminEquipe(); });
+  $('#eqf').onsubmit = async e => { e.preventDefault(); const v = k => $('#eq_' + k).value.trim(); const m = $('#eqm');
+    if (!v('nome')) { m.className = 'msg err'; m.textContent = 'Informe o nome.'; return; }
+    const ruim = LINKS_EQ.map(([k, t]) => v(k) && !urlSegura(v(k)) ? t : '').filter(Boolean);
+    if (ruim.length) { m.className = 'msg err'; m.textContent = `O link de ${ruim.join(', ')} precisa começar com https://`; return; }
+    const d = { nome: v('nome'), papel: v('papel'), formacao: v('formacao'), instituicao: v('instituicao'), registro: v('registro'), bio: v('bio'), foto_url: v('foto_url') || null, ordem: +v('ordem') || 0 };
+    LINKS_EQ.forEach(([k]) => d[k] = v(k) || null); if (x.id) d.id = x.id;
+    try { await api.saveEquipe(d); SND('success'); toast('<div><b>Salvo ✅</b><small>Já aparece em Quem faz.</small></div>', 2000); adminEquipe(); }
+    catch (err) { m.className = 'msg err'; m.textContent = traduz(err); } };
+}
+window.adminEquipe = adminEquipe;
 
 PAG.contato = async () => {
   setTint('#dcf3ff'); const em = C.email || EMP.email;

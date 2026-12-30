@@ -112,3 +112,4 @@ grant execute on function public.is_admin(), public.is_member() to anon, authent
 
 -- Atualizações posteriores (questões, trilhas, selos, progresso do aluno): rode também o fase2.sql.
 -- Fase 3 (casos clínicos, glossário, agendamento, reportar erro, questão do dia, indicação, imagens): rode também o fase3.sql.
+-- Fase 4 (página Quem faz com fotos): rode também o fase4.sql.

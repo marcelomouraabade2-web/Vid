@@ -18,6 +18,13 @@ O aluno paga, manda o comprovante no WhatsApp e você libera o e-mail dele no Pa
 
 
 ══════════════════════════════════════════════
+FASE 4: QUEM FAZ COM FOTOS
+══════════════════════════════════════════════
+Rode o fase4.sql no Supabase. Depois: Painel → aba "👥 Quem faz" →
+envie a foto, preencha nome, função, formação, instituição, registro
+(se houver), texto e links. Aparece em #sobre, na ordem escolhida.
+
+══════════════════════════════════════════════
 FASE 3: CASOS CLÍNICOS, GLOSSÁRIO, ESTUDO E VENDAS
 ══════════════════════════════════════════════
 ANTES de publicar esta versão: Supabase → SQL Editor → New query → cole o

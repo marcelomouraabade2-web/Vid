@@ -134,6 +134,9 @@ if (!DEMO) {
     members: async () => must(await sb.from('members').select('*').order('created_at', { ascending: false })),
     saveMember: async m => must(await sb.from('members').upsert(m)),
     deleteMember: async email => must(await sb.from('members').delete().eq('email', email)),
+    equipe: async () => must(await sb.from('equipe').select('*').order('ordem', { ascending: true }).order('created_at', { ascending: true })),
+    saveEquipe: async x => { const { id, created_at, ...r } = x; return must(id ? await sb.from('equipe').update(r).eq('id', id) : await sb.from('equipe').insert(r)); },
+    deleteEquipe: async id => must(await sb.from('equipe').delete().eq('id', id)),
     fileUrl: async path => must(await sb.storage.from('materiais').createSignedUrl(path, 3600)).signedUrl,
     signIn: async (email, password) => must(await sb.auth.signInWithPassword({ email, password })),
     signUp: async (email, password, meta) => must(await sb.auth.signUp({ email, password, options: { data: meta || {}, emailRedirectTo: location.origin + location.pathname } })),
@@ -182,7 +185,7 @@ if (!DEMO) {
     { id: 'p1', email: 'ana.souza@exemplo.com', nome: 'Ana Souza', faculdade: 'Faculdade de Medicina Exemplo', ingresso: '2024.1', formatura: '2029.2', telefone: '(27) 98888-1111', created_at: now - 864e5 },
     { id: 'p2', email: 'joao.lima@exemplo.com', nome: 'João Lima', faculdade: 'Universidade Federal Exemplo', ingresso: '2023.2', formatura: '2029.1', telefone: '(21) 97777-2222', created_at: now - 2 * 864e5 }
   ];
-  let logged = false; const subs = []; let reps = [], avs = [], qd = {};
+  let logged = false; const subs = []; let reps = [], avs = [], qd = {}, eqp = [];
   const fire = () => subs.forEach(f => f());
   api = {
     onAuth: cb => subs.push(cb),
@@ -204,6 +207,9 @@ if (!DEMO) {
     members: async () => mem,
     saveMember: async m => { mem = [m, ...mem.filter(x => x.email !== m.email)]; },
     deleteMember: async email => { mem = mem.filter(x => x.email !== email); },
+    equipe: async () => [...eqp].sort((a, b) => (a.ordem || 0) - (b.ordem || 0)),
+    saveEquipe: async x => { if (x.id) eqp = eqp.map(y => y.id === x.id ? { ...y, ...x } : y); else eqp.push({ ...x, id: 'e' + Date.now(), created_at: new Date().toISOString() }); },
+    deleteEquipe: async id => { eqp = eqp.filter(x => x.id !== id); },
     fileUrl: async () => '',
     signIn: async () => { logged = true; fire(); }, signUp: async () => { logged = true; fire(); },
     profile: async () => logged ? profs[0] : null,
@@ -631,9 +637,9 @@ const errBox = e => `<div class="wrap page"><div class="msg err">Não foi possí
 async function admin(tab = 'materiais') {
   if (!S.admin) { app.innerHTML = `<div class="wrap page"><div class="wall"><h2>Área do administrador</h2><p>Entre com o e-mail de administrador.</p><a class="btn dark" href="#entrar">Entrar</a></div></div>`; return; }
   app.innerHTML = `<div class="wrap page"><h1 style="margin:0;font-size:36px;line-height:1.1">Painel</h1>
-    <div class="tabs"><a class="btn sm ${tab === 'materiais' ? 'dark' : ''}" href="#admin">Materiais</a><a class="btn sm ${tab === 'alunos' ? 'dark' : ''}" href="#alunos">Alunos</a><a class="btn sm ${tab === 'numeros' ? 'dark' : ''}" href="#numeros">📊 Números</a><a class="btn sm ${tab === 'reportes' ? 'dark' : ''}" href="#reportes">🚩 Erros reportados</a></div>
+    <div class="tabs"><a class="btn sm ${tab === 'materiais' ? 'dark' : ''}" href="#admin">Materiais</a><a class="btn sm ${tab === 'alunos' ? 'dark' : ''}" href="#alunos">Alunos</a><a class="btn sm ${tab === 'equipe' ? 'dark' : ''}" href="#equipe">👥 Quem faz</a><a class="btn sm ${tab === 'numeros' ? 'dark' : ''}" href="#numeros">📊 Números</a><a class="btn sm ${tab === 'reportes' ? 'dark' : ''}" href="#reportes">🚩 Erros reportados</a></div>
     <div id="adm"></div></div>`;
-  tab === 'alunos' ? adminMembers() : tab === 'numeros' ? adminNumeros() : tab === 'reportes' ? adminReportes() : adminMaterials();
+  tab === 'alunos' ? adminMembers() : tab === 'equipe' ? adminEquipe() : tab === 'numeros' ? adminNumeros() : tab === 'reportes' ? adminReportes() : adminMaterials();
 }
 async function adminMaterials(edit) {
   const all = await api.allMaterials().catch(e => { $('#adm').innerHTML = `<div class="msg err">${esc(traduz(e))}</div>`; return null; });
@@ -821,6 +827,7 @@ async function route() {
   if (h === 'admin') return admin('materiais');
   if (h === 'alunos') return admin('alunos');
   if (h === 'numeros') return admin('numeros');
+  if (h === 'equipe') return admin('equipe');
   if (h === 'reportes') return admin('reportes');
   if (h && h !== 'lista' && !/access_token|type=|error/.test(h)) return pagina404();
   await home();
