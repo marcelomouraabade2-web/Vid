@@ -34,8 +34,8 @@ const SK = {
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const THEMES = [
   // abas grandes
-  { m: /^internato/, sk: ['mask', 'steth', 'baby', 'pregnant', 'syringe'], bg: '#fff1b8', tag: 'Plantão, rodízio e muita prática 🏥' },
-  { m: /^ciclo clinic/, sk: ['steth', 'heart', 'lungs', 'thermo', 'scalpel'], bg: '#ffe4ef', tag: 'Hora de juntar a teoria com o paciente 🩺' },
+  { m: /^internato/, sk: ['mask', 'steth', 'baby', 'pregnant', 'syringe'], bg: '#dcf3ff', tag: 'Plantão, rodízio e muita prática 🏥' },
+  { m: /^ciclo clinic/, sk: ['steth', 'heart', 'lungs', 'thermo', 'scalpel'], bg: '#fff1b8', tag: 'Hora de juntar a teoria com o paciente 🩺' },
   { m: /^ciclo basic/, sk: ['micro', 'dna', 'cell', 'pill'], bg: '#efffcc', tag: 'A base que faz todo o resto fazer sentido 🔬' },
   // disciplinas
   { m: /ginec|obstet|mastolog|materno/, sk: ['pregnant', 'uterus', 'ultrasound', 'flower'], bg: '#ffd6ea', tag: 'Do pré-natal ao parto, com todo cuidado 🤰' },
