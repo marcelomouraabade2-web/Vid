@@ -12,40 +12,25 @@ window.CONFIG = {
   // Edite à vontade. Só aparecem no site as abas/disciplinas que já têm material.
   // No painel você também pode digitar uma disciplina nova na hora de postar.
   areas: {
-    'Ciclo Básico': [
-      'Anatomia Humana', 'Neuroanatomia', 'Histologia', 'Embriologia',
-      'Biologia Celular e Molecular', 'Bioquímica', 'Biofísica', 'Fisiologia', 'Genética',
-      'Imunologia', 'Microbiologia', 'Parasitologia', 'Patologia Geral', 'Farmacologia',
-      'Saúde Coletiva', 'Atenção Primária à Saúde', 'Epidemiologia', 'Bioestatística',
-      'Metodologia Científica', 'Psicologia Médica', 'Antropologia e Sociologia em Saúde',
-      'Bioética e Ética Médica', 'Habilidades Médicas', 'Primeiros Socorros e Suporte Básico de Vida'
-    ],
-    'Ciclo Clínico': [
-      // base clínica
-      'Semiologia e Propedêutica', 'Patologia Especial', 'Farmacologia Clínica',
-      'Medicina Laboratorial', 'Diagnóstico por Imagem',
-      // clínica médica e especialidades
-      'Cardiologia', 'Pneumologia', 'Gastroenterologia', 'Hepatologia', 'Nefrologia',
-      'Endocrinologia e Metabologia', 'Hematologia', 'Oncologia', 'Reumatologia',
-      'Infectologia', 'Dermatologia', 'Neurologia', 'Psiquiatria', 'Geriatria',
-      'Alergia e Imunologia Clínica', 'Nutrologia', 'Cuidados Paliativos', 'Genética Médica',
-      // saúde da criança e da mulher
-      'Pediatria', 'Neonatologia', 'Ginecologia', 'Obstetrícia', 'Mastologia',
-      // cirurgia e especialidades cirúrgicas
-      'Técnica Cirúrgica', 'Anestesiologia', 'Cirurgia Geral', 'Cirurgia do Aparelho Digestivo',
-      'Coloproctologia', 'Cirurgia Vascular', 'Cirurgia Torácica', 'Cirurgia Cardiovascular',
-      'Cirurgia de Cabeça e Pescoço', 'Cirurgia Plástica e Queimados', 'Cirurgia Pediátrica',
-      'Neurocirurgia', 'Urologia', 'Ortopedia e Traumatologia', 'Otorrinolaringologia', 'Oftalmologia',
-      // urgência, comunidade e medicina social
-      'Urgência e Emergência', 'Medicina Intensiva', 'Medicina de Família e Comunidade',
-      'Medicina do Trabalho', 'Medicina Legal e Deontologia', 'Medicina Baseada em Evidências'
-    ],
-    'Internato': [
-      'Clínica Médica', 'Cirurgia Geral', 'Pediatria', 'Ginecologia e Obstetrícia',
-      'Medicina de Família e Comunidade', 'Saúde Coletiva', 'Saúde Mental',
-      'Urgência e Emergência', 'Medicina Intensiva (UTI)', 'Ortopedia e Traumatologia',
-      'Estágio Eletivo', 'Prescrição e Condutas de Plantão', 'Preparação para Residência'
-    ]
+    'Ciclo Básico': {
+      'Morfologia': ['Anatomia Humana', 'Neuroanatomia', 'Histologia', 'Embriologia'],
+      'Funcional e molecular': ['Biologia Celular e Molecular', 'Bioquímica', 'Biofísica', 'Fisiologia', 'Genética'],
+      'Agressão e defesa': ['Imunologia', 'Microbiologia', 'Parasitologia', 'Patologia Geral', 'Farmacologia'],
+      'Saúde coletiva e pesquisa': ['Saúde Coletiva', 'Atenção Primária à Saúde', 'Epidemiologia', 'Bioestatística', 'Metodologia Científica'],
+      'Humanidades e prática': ['Psicologia Médica', 'Antropologia e Sociologia em Saúde', 'Bioética e Ética Médica', 'Habilidades Médicas', 'Primeiros Socorros e Suporte Básico de Vida']
+    },
+    'Ciclo Clínico': {
+      'Base clínica': ['Semiologia e Propedêutica', 'Patologia Especial', 'Farmacologia Clínica', 'Medicina Laboratorial', 'Diagnóstico por Imagem'],
+      'Clínica Médica': ['Cardiologia', 'Pneumologia', 'Gastroenterologia', 'Hepatologia', 'Nefrologia', 'Endocrinologia e Metabologia', 'Hematologia', 'Oncologia', 'Reumatologia', 'Infectologia', 'Dermatologia', 'Neurologia', 'Psiquiatria', 'Geriatria', 'Alergia e Imunologia Clínica', 'Nutrologia', 'Cuidados Paliativos', 'Genética Médica'],
+      'Saúde da Criança e da Mulher': ['Pediatria', 'Neonatologia', 'Ginecologia', 'Obstetrícia', 'Mastologia'],
+      'Cirurgia': ['Técnica Cirúrgica', 'Anestesiologia', 'Cirurgia Geral', 'Cirurgia do Aparelho Digestivo', 'Coloproctologia', 'Cirurgia Vascular', 'Cirurgia Torácica', 'Cirurgia Cardiovascular', 'Cirurgia de Cabeça e Pescoço', 'Cirurgia Plástica e Queimados', 'Cirurgia Pediátrica', 'Neurocirurgia', 'Urologia', 'Ortopedia e Traumatologia', 'Otorrinolaringologia', 'Oftalmologia'],
+      'Urgência, comunidade e medicina social': ['Urgência e Emergência', 'Medicina Intensiva', 'Medicina de Família e Comunidade', 'Medicina do Trabalho', 'Medicina Legal e Deontologia', 'Medicina Baseada em Evidências']
+    },
+    'Internato': {
+      'Grandes áreas': ['Clínica Médica', 'Cirurgia Geral', 'Pediatria', 'Ginecologia e Obstetrícia', 'Medicina de Família e Comunidade', 'Saúde Coletiva', 'Saúde Mental'],
+      'Plantão e cuidados críticos': ['Urgência e Emergência', 'Medicina Intensiva (UTI)', 'Ortopedia e Traumatologia', 'Prescrição e Condutas de Plantão'],
+      'Carreira': ['Estágio Eletivo', 'Preparação para Residência']
+    }
   },
 
   // IDENTIFICAÇÃO DO RESPONSÁVEL: aparece nos Termos de Uso, na Política de Privacidade e no rodapé.

@@ -18,12 +18,24 @@ const heroTitle = t => { const m = t.match(/^(.*?)(Gen\s?Z)$/i); return m ? `${e
 const PAL = ['var(--lime)', 'var(--pink)', 'var(--sky)', 'var(--lilac)', 'var(--sun)'];
 const catColor = c => { let h = 0; for (const ch of String(c || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return PAL[h % PAL.length]; };
 const SEP = ' › ';
-const AREAS = C.areas || {};
+// áreas: { 'Aba': { 'Grupo': [matérias] } } ou { 'Aba': [matérias] }
+const GRUPOS = Object.fromEntries(Object.entries(C.areas || {}).map(([a, v]) => [a, Array.isArray(v) ? { '': v } : v]));
+const AREAS = Object.fromEntries(Object.entries(GRUPOS).map(([a, g]) => [a, Object.values(g).flat()]));
+const grupoDe = (a, d) => Object.entries(GRUPOS[a] || {}).find(([, l]) => l.includes(d))?.[0] ?? 'Outras';
 const splitCat = c => { const [a, d] = String(c || '').split(SEP); return [a || '', d || '']; };
 const catLabel = c => { const [a, d] = splitCat(c); return d || a; };
 const AREA_COR = { 'Ciclo Básico': 'var(--lime)', 'Ciclo Clínico': 'var(--sun)', 'Internato': 'var(--sky)' };
 const areaColor = a => { if (AREA_COR[a]) return AREA_COR[a]; const i = Object.keys(AREAS).indexOf(a); return i >= 0 ? PAL[i % PAL.length] : catColor(a); };
-const cardSticker = i => { const [a, d] = splitCat(i.category); let t = themeOf(d); if (!t.m) t = themeOf(a); let h = 0; for (const ch of String(i.id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return STK[t.sk[h % t.sk.length]]; };
+// desenho fixo por matéria
+const DISC_STK = [[/cardio/, 'heart'], [/pneumo|toracic/, 'lungs'], [/neuro|psiq|mental|psicolog/, 'brain'], [/obstet|pre-natal/, 'pregnant'], [/ginec|mastolog/, 'uterus'],
+  [/imagem|radiolog|ultrass/, 'ultrasound'], [/neonat/, 'bottle'], [/pediat/, 'baby'], [/genet|embrio/, 'dna'], [/histolog|celular|patologia|hemato|onco/, 'cell'],
+  [/microbio|parasito|infecto|imunolog|alergia/, 'micro'], [/farmaco|prescric/, 'pill'], [/semiolog|propedeut|clinica medica|habilidades/, 'steth'],
+  [/cirurg|anestes|coloprocto|urolog|otorrino|oftalmo/, 'scalpel'], [/ortoped|trauma|socorro|queimad/, 'bandaid'], [/urgenc|emergenc|intensiv|uti|plantao/, 'syringe'],
+  [/coletiva|epidemio|bioestat|evidenc|metodolog|laborator/, 'chart'], [/familia|primaria|trabalho|preventiv/, 'shield'], [/etic|legal|deontolog|antropolog|sociolog|residencia|eletivo/, 'chat'],
+  [/anatomia|bioquim|biofis|fisiolog|nefro|gastro|hepato|endocr|reumato|dermato|geriatr|nutro|paliativ/, 'thermo']];
+const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const discStk = d => { const n = norm(d); const h = DISC_STK.find(([r]) => r.test(n)); return h ? STK[h[1]] : ''; };
+const cardSticker = i => { const [a, d] = splitCat(i.category); const fx = d && discStk(d); if (fx) return fx; let t = themeOf(d); if (!t.m) t = themeOf(a); let h = 0; for (const ch of String(i.id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return STK[t.sk[h % t.sk.length]]; };
 const iniciais = n => String(n || '?').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase() || '?';
 const semAtual = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() < 6 ? 1 : 2]; };
 const periodo = ing => { const m = String(ing || '').match(/(\d{4})\.(\d)/); if (!m) return ''; const [y, s] = semAtual(); const p = (y - +m[1]) * 2 + (s - +m[2]) + 1; return p < 1 ? 'começa em breve' : p > 12 ? 'formado(a) 🎓' : `${p}º período`; };
@@ -249,7 +261,13 @@ async function home() {
       <div class="ah-txt"><span class="ah-kick">aba</span><h3>${esc(S.area)}</h3><p>${esc(th.tag)}</p></div>
       <div class="ah-art">${th.sk.map((k, n) => `<span class="ah-s ah${n}">${STK[k]}</span>`).join('')}</div>
       <span class="confete c1"></span><span class="confete c2"></span><span class="confete c3"></span></div>`;
-    $('#discs').innerHTML = discs.length ? ['', ...discs].map(d => `<button class="chip" type="button" data-d="${esc(d)}" aria-pressed="${d === S.disc}">${d ? esc(d) : 'Tudo de ' + esc(S.area)}</button>`).join('') : '';
+    const chip = d => `<button class="chip" type="button" data-d="${esc(d)}" aria-pressed="${d === S.disc}">${d ? `<span class="cmini">${cardSticker({ id: d, category: S.area + SEP + d })}</span>${esc(d)}` : 'Tudo de ' + esc(S.area)}</button>`;
+    const ordemG = [...Object.keys(GRUPOS[S.area] || {}), 'Outras'];
+    const porG = {}; discs.forEach(d => (porG[grupoDe(S.area, d)] ||= []).push(d));
+    const gs = ordemG.filter(g => porG[g]);
+    $('#discs').innerHTML = !discs.length ? '' : chip('') + (gs.length > 1 || (gs[0] && gs[0] !== '')
+      ? gs.map(g => `<div class="cgrp"><span class="cglab">${esc(g || 'Matérias')}</span>${porG[g].map(chip).join('')}</div>`).join('')
+      : discs.map(chip).join(''));
     $('#discs').querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { S.disc = b.dataset.d; dir = 0; draw(); }));
     const list = items.filter(i => { const [a, d] = splitCat(i.category); return (S.area === 'Todas' || a === S.area) && (!S.disc || d === S.disc); }).filter(i => (!q || `${i.title} ${i.description || ''} ${i.category || ''}`.toLowerCase().includes(q)));
     $('#grid').className = 'grid';
@@ -564,8 +582,11 @@ async function adminMaterials(edit) {
     <form class="panel" id="mf" novalidate>
       <h2>${m.id ? 'Editar material' : 'Novo material'}</h2>
       <label for="mt">Título</label><input id="mt" type="text" required value="${esc(m.title)}">
-      <div class="row"><div><label for="ma">Aba (grande área)</label><input id="ma" type="text" list="areasdl" value="${esc(ma)}" placeholder="Ex.: Ciclo Clínico"><datalist id="areasdl">${areaList.map(c => `<option value="${esc(c)}">`).join('')}</datalist></div>
-      <div><label for="mc">Disciplina</label><input id="mc" type="text" list="discsdl" value="${esc(md)}" placeholder="Ex.: Cardiologia"><datalist id="discsdl"></datalist></div></div>
+      <label>1. Grande área</label><input id="ma" type="hidden" value="${esc(ma)}">
+      <div class="apick">${areaList.map(a => `<button type="button" class="apk" data-a="${esc(a)}" aria-pressed="${a === ma}" style="--cc:${areaColor(a)}"><span>${STK[themeOf(a).sk?.[0]] || STK.sparkle}</span>${esc(a)}</button>`).join('')}</div>
+      <label for="msel">2. Matéria</label><select id="msel"></select>
+      <input id="mc" type="text" value="${esc(md)}" placeholder="Digite o nome da nova matéria" hidden>
+      <div class="prevwrap"><span class="prevlab">Assim vai aparecer no site:</span><div id="mprev"></div></div>
       <div class="row">
       <div><label for="mk">Tipo</label><select id="mk">${Object.entries(KIND).map(([k, v]) => `<option value="${k}" ${k === m.kind ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></div></div>
       <label for="md">Descrição curta (aparece na vitrine)</label><input id="md" type="text" value="${esc(m.description || '')}">
@@ -598,8 +619,24 @@ async function adminMaterials(edit) {
   const ajusta = () => { const t = tipo(); $('#mbl').textContent = t[0]; $('#mbh').innerHTML = t[1]; $('#mb').placeholder = t[2]; info(); };
   ajusta(); $('#mk').addEventListener('change', ajusta); $('#mb').addEventListener('input', info);
   $('#mmod').addEventListener('click', () => { const ta = $('#mb'); if (ta.value.trim() && !confirm('Substituir o texto atual pelo modelo?')) return; ta.value = tipo()[2]; ta.focus(); info(); SND('pop'); });
-  const fillDiscs = () => { $('#discsdl').innerHTML = discsOf($('#ma').value.trim()).map(d => `<option value="${esc(d)}">`).join(''); };
-  fillDiscs(); $('#ma').addEventListener('input', fillDiscs);
+  const OUTRA = '__outra__';
+  const fillDiscs = keep => { const a = $('#ma').value, cur = keep ?? $('#mc').value; const g = GRUPOS[a] || {};
+    const extras = discsOf(a).filter(d => !(AREAS[a] || []).includes(d));
+    const opt = d => `<option value="${esc(d)}" ${d === cur ? 'selected' : ''}>${esc(d)}</option>`;
+    $('#msel').disabled = !a;
+    $('#msel').innerHTML = !a ? '<option>Escolha primeiro a grande área ↑</option>' : '<option value="">Escolha a matéria…</option>'
+      + Object.entries(g).map(([gn, l]) => gn ? `<optgroup label="${esc(gn)}">${l.map(opt).join('')}</optgroup>` : l.map(opt).join('')).join('')
+      + (extras.length ? `<optgroup label="Criadas por você">${extras.map(opt).join('')}</optgroup>` : '')
+      + `<option value="${OUTRA}">➕ Outra matéria (digitar)</option>`;
+    if (a && cur && ![...$('#msel').options].some(o => o.value === cur)) { $('#msel').value = OUTRA; }
+    $('#mc').hidden = $('#msel').value !== OUTRA; if ($('#msel').value !== OUTRA) $('#mc').value = $('#msel').value; prev(); };
+  const prev = () => { const a = $('#ma').value, d = $('#mc').value.trim(), k = $('#mk').value;
+    $('#mprev').innerHTML = !a ? '<div class="empty" style="padding:16px">Escolha a grande área e a matéria para ver o desenho.</div>'
+      : `<div class="card k-${esc(k)}" style="--cc:${areaColor(a)};max-width:320px"><span class="k">${ico(k)} ${esc((KIND[k] || KIND.resumo)[0])}${d ? ' · ' + esc(d) : ''}</span><span class="cstk">${cardSticker({ id: $('#mt').value || d || a, category: a + (d ? SEP + d : '') })}</span><h3>${esc($('#mt').value || 'Título do material')}</h3>${$('#md').value ? `<p>${esc($('#md').value)}</p>` : ''}<span class="foot"><span>${esc(a)}${d ? ' › ' + esc(grupoDe(a, d) !== 'Outras' && grupoDe(a, d) ? grupoDe(a, d) + ' › ' : '') + esc(d) : ''}</span></span></div>`; };
+  $('#adm').querySelectorAll('.apk').forEach(b => b.addEventListener('click', () => { $('#ma').value = b.dataset.a; $('#adm').querySelectorAll('.apk').forEach(x => x.setAttribute('aria-pressed', x === b)); SND('tab'); fillDiscs(''); $('#msel').focus(); }));
+  $('#msel').addEventListener('change', () => { const v = $('#msel').value; $('#mc').hidden = v !== OUTRA; $('#mc').value = v === OUTRA ? '' : v; if (v === OUTRA) $('#mc').focus(); prev(); });
+  ['#mc', '#mt', '#md'].forEach(id => $(id).addEventListener('input', prev)); $('#mk').addEventListener('change', prev);
+  fillDiscs(md);
   $('#cancel')?.addEventListener('click', () => adminMaterials());
   $('#adm').querySelectorAll('[data-e]').forEach(b => b.addEventListener('click', () => adminMaterials(all.find(x => String(x.id) === b.dataset.e))));
   $('#adm').querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', async () => {
@@ -611,6 +648,7 @@ async function adminMaterials(edit) {
     const data = { title: $('#mt').value.trim(), category: [$('#ma').value.trim(), $('#mc').value.trim()].filter(Boolean).join(SEP) || null, kind: $('#mk').value, description: $('#md').value.trim() || null, video_url: $('#mv').value.trim() || null, body: $('#mb').value || null, is_free: $('#mfree').checked, published: $('#mpub').checked };
     if (m.id) data.id = m.id;
     if (!data.title) { msg.className = 'msg err'; msg.textContent = 'Dê um título ao material.'; return; }
+    if (!$('#ma').value || !$('#mc').value.trim()) { SND('error'); msg.className = 'msg err'; msg.textContent = 'Escolha a grande área e a matéria.'; return; }
     if (data.kind === 'flashcards' && !parseCards(data.body).length) { SND('error'); msg.className = 'msg err'; msg.innerHTML = 'Nenhum cartão reconhecido. Use uma linha por cartão: <b>Pergunta :: Resposta</b>.'; return; }
     btn.disabled = true; msg.className = 'msg'; msg.textContent = $('#mf2').files[0] ? 'Enviando arquivo…' : 'Salvando…';
     try { await api.saveMaterial(data, $('#mf2').files[0]); adminMaterials(); }
