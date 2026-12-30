@@ -29,3 +29,4 @@ drop policy if exists "aluno cria os seus dados" on public.aluno_dados;
 create policy "aluno cria os seus dados" on public.aluno_dados for insert to authenticated with check (user_id = auth.uid());
 drop policy if exists "aluno atualiza os seus dados" on public.aluno_dados;
 create policy "aluno atualiza os seus dados" on public.aluno_dados for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+grant select, insert, update on public.aluno_dados to authenticated;

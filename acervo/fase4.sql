@@ -13,3 +13,5 @@ drop policy if exists "todos veem a equipe" on public.equipe;
 create policy "todos veem a equipe" on public.equipe for select using (true);
 drop policy if exists "admin gerencia equipe" on public.equipe;
 create policy "admin gerencia equipe" on public.equipe for all using (public.is_admin()) with check (public.is_admin());
+grant select on public.equipe to anon, authenticated;
+grant insert, update, delete on public.equipe to authenticated;

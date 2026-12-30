@@ -106,3 +106,9 @@ drop policy if exists "admin altera imagens" on storage.objects;
 create policy "admin altera imagens" on storage.objects for update using (bucket_id = 'imagens' and public.is_admin());
 drop policy if exists "admin apaga imagens" on storage.objects;
 create policy "admin apaga imagens" on storage.objects for delete using (bucket_id = 'imagens' and public.is_admin());
+
+-- ═════════ PARTE 6 — permissões de acesso (sem isto aparece "permission denied for table") ═════════
+grant select, insert, update, delete on public.reportes to authenticated;
+grant select, insert, delete on public.avisos to authenticated;
+grant select, insert on public.questao_dia to authenticated;
+grant select, insert, update on public.aluno_dados to authenticated;
