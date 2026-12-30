@@ -19,6 +19,7 @@ const AREAS = C.areas || {};
 const splitCat = c => { const [a, d] = String(c || '').split(SEP); return [a || '', d || '']; };
 const catLabel = c => { const [a, d] = splitCat(c); return d || a; };
 const areaColor = a => { const i = Object.keys(AREAS).indexOf(a); return i >= 0 ? PAL[i % PAL.length] : catColor(a); };
+const cardSticker = i => { const [a, d] = splitCat(i.category); let t = themeOf(d); if (!t.m) t = themeOf(a); let h = 0; for (const ch of String(i.id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return STK[t.sk[h % t.sk.length]]; };
 const fmtDate = d => d ? new Date(d).toLocaleDateString('pt-BR') : '';
 const waLink = () => C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(C.whatsMsg || '')}` : '';
 
@@ -69,7 +70,10 @@ if (!DEMO) {
     { id: 'd4', title: 'Helmintíases: nematódeos e platelmintos', category: 'Ciclo Básico › Parasitologia', kind: 'resumo', description: 'Ciclos, clínica e tratamento.', body: 'Conteúdo de exemplo.', is_free: false, published: true, created_at: now - 3 * 864e5 },
     { id: 'd5', title: 'Fisiologia cardíaca: ciclo e débito', category: 'Ciclo Básico › Fisiologia', kind: 'video', description: 'Pré-carga, pós-carga e contratilidade sem decoreba.', is_free: true, published: true, created_at: now - 4 * 864e5 },
     { id: 'd6', title: 'Bronquiolite na emergência', category: 'Pediatria › Pneumopediatria', kind: 'resumo', description: 'Quando internar, o que fazer e o que não fazer.', body: 'Conteúdo de exemplo.', is_free: false, published: true, created_at: now - 5 * 864e5 },
-    { id: 'd7', title: 'Abdome agudo: como não se perder', category: 'Cirurgia › Cirurgia Geral', kind: 'pdf', description: 'Fluxograma de abordagem.', is_free: false, published: true, created_at: now - 6 * 864e5 }
+    { id: 'd7', title: 'Abdome agudo: como não se perder', category: 'Cirurgia › Cirurgia Geral', kind: 'pdf', description: 'Fluxograma de abordagem.', is_free: false, published: true, created_at: now - 6 * 864e5 },
+    { id: 'd8', title: 'Pré-natal de baixo risco', category: 'Ginecologia e Obstetrícia › Obstetrícia', kind: 'resumo', description: 'Consultas, exames por trimestre e suplementação.', body: 'Conteúdo de exemplo.', is_free: true, published: true, created_at: now - 7 * 864e5 },
+    { id: 'd9', title: 'Sangramento uterino anormal', category: 'Ginecologia e Obstetrícia › Ginecologia', kind: 'video', description: 'PALM-COEIN sem decoreba.', is_free: false, published: true, created_at: now - 8 * 864e5 },
+    { id: 'd10', title: 'Marcos do desenvolvimento', category: 'Pediatria › Puericultura', kind: 'pdf', description: 'Do sorriso social aos primeiros passos.', is_free: false, published: true, created_at: now - 9 * 864e5 }
   ];
   let mem = [{ email: 'aluno@exemplo.com', nome: 'Aluno de exemplo', expires_at: null, created_at: now }];
   let logged = false; const subs = [];
@@ -154,18 +158,25 @@ async function home() {
   <div class="marquee" aria-hidden="true"><div>${Array(2).fill(['Cardio','Neuro','Farmaco','Semiologia','Pediatria','Parasito','Clínica Médica','Cirurgia','Imuno','GO']).flat().map(t => `<span>${t}</span><i>✦</i>`).join('')}</div></div></section>
   <section class="cat" id="lista"><div class="wrap">
     <div class="bar"><h2>Bora <mark>estudar</mark></h2><input class="search" id="q" type="search" placeholder="🔎 Busca aí: IC, AVC, antibiótico…" aria-label="Buscar" value="${esc(S.q)}"></div>
-    <div class="tabsbar" role="tablist">${areas.map(a => `<button class="atab" role="tab" type="button" data-a="${esc(a)}" aria-selected="${a === S.area}" style="--cc:${a === 'Todas' ? '#fff' : areaColor(a)}">${esc(a)}<small>${a === 'Todas' ? items.length : items.filter(i => splitCat(i.category)[0] === a).length}</small></button>`).join('')}</div>
+    <div class="tabsbar" role="tablist">${areas.map(a => `<button class="atab" role="tab" type="button" data-a="${esc(a)}" aria-selected="${a === S.area}" style="--cc:${a === 'Todas' ? '#fff' : areaColor(a)}"><span class="mini">${STK[a === 'Todas' ? 'sparkle' : themeOf(a).sk[0]]}</span>${esc(a)}<small>${a === 'Todas' ? items.length : items.filter(i => splitCat(i.category)[0] === a).length}</small></button>`).join('')}</div>
+    <div id="ahero"></div>
     <div class="chips" id="discs"></div>
     <div class="grid" id="grid"></div>
   </div></section>`;
   const draw = () => {
     const q = S.q.trim().toLowerCase();
     const discs = S.area === 'Todas' ? [] : [...new Set(items.filter(i => splitCat(i.category)[0] === S.area).map(i => splitCat(i.category)[1]).filter(Boolean))];
+    const th = themeOf(S.area);
+    $('#ahero').innerHTML = S.area === 'Todas' ? '' : `<div class="areahero" style="--bgc:${th.bg};--cc:${areaColor(S.area)}">
+      <div class="ah-txt"><span class="ah-kick">aba</span><h3>${esc(S.area)}</h3><p>${esc(th.tag)}</p></div>
+      <div class="ah-art">${th.sk.map((k, n) => `<span class="ah-s ah${n}">${STK[k]}</span>`).join('')}</div>
+      <span class="confete c1"></span><span class="confete c2"></span><span class="confete c3"></span></div>`;
     $('#discs').innerHTML = discs.length ? ['', ...discs].map(d => `<button class="chip" type="button" data-d="${esc(d)}" aria-pressed="${d === S.disc}">${d ? esc(d) : 'Tudo de ' + esc(S.area)}</button>`).join('') : '';
     $('#discs').querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { S.disc = b.dataset.d; draw(); }));
     const list = items.filter(i => { const [a, d] = splitCat(i.category); return (S.area === 'Todas' || a === S.area) && (!S.disc || d === S.disc); }).filter(i => (!q || `${i.title} ${i.description || ''} ${i.category || ''}`.toLowerCase().includes(q)));
     $('#grid').innerHTML = list.length ? list.map(i => `<a class="card" href="#m-${esc(i.id)}" style="--cc:${areaColor(splitCat(i.category)[0])}">
       <span class="k">${ico(i.kind)} ${esc((KIND[i.kind] || KIND.resumo)[0])}${i.category ? ' · ' + esc(catLabel(i.category)) : ''}</span>
+      <span class="cstk">${cardSticker(i)}</span>
       <h3>${esc(i.title)}</h3>${i.description ? `<p>${esc(i.description)}</p>` : ''}
       <span class="foot"><span>${fmtDate(i.created_at)}</span>${i.is_free ? '<span class="tag free">Grátis</span>' : (S.member ? '' : '<span class="tag lock">Alunos</span>')}</span></a>`).join('')
       : `<div class="empty">${items.length ? 'Nada encontrado com esse filtro.' : 'Nenhum material publicado ainda.'}</div>`;
@@ -202,7 +213,9 @@ async function material(id) {
       + (fileUrl && !isVid ? `<p><a class="btn dark" href="${esc(fileUrl)}" target="_blank" rel="noopener">Abrir arquivo</a></p>${/\.pdf$/i.test(m.file_path) ? `<iframe class="pdf" src="${esc(fileUrl)}" title="PDF"></iframe>` : /\.(png|jpe?g|webp|gif)$/i.test(m.file_path) ? `<img src="${esc(fileUrl)}" alt="" style="max-width:100%;border-radius:12px">` : ''}` : '')
       + (DEMO && m.file_path === undefined && m.kind !== 'resumo' ? '<div class="empty">No modo de demonstração não há arquivo nem vídeo.</div>' : '');
   }
+  const [ha] = splitCat(head.category); const hth = themeOf(ha);
   app.innerHTML = `<div class="wrap page"><a class="back" href="#">← Todos os materiais</a><article class="doc">
+    ${ha ? `<div class="docband" style="--bgc:${hth.bg}"><span>${esc(ha)}</span>${hth.sk.slice(0, 3).map(k => `<i>${STK[k]}</i>`).join('')}</div>` : ''}
     <span class="tag ${head.is_free ? 'free' : 'lock'}">${head.is_free ? 'Grátis' : 'Alunos'}</span>
     <h1>${esc(head.title)}</h1>
     <div class="meta">${esc((KIND[head.kind] || KIND.resumo)[0])}${head.category ? ' · ' + esc(splitCat(head.category).filter(Boolean).join(' · ')) : ''} · ${fmtDate(head.created_at)}</div>
