@@ -34,7 +34,8 @@ const DISC_STK = [[/cardio/, 'heart'], [/pneumo|toracic/, 'lungs'], [/neuro|psiq
   [/coletiva|epidemio|bioestat|evidenc|metodolog|laborator/, 'chart'], [/familia|primaria|trabalho|preventiv/, 'shield'], [/etic|legal|deontolog|antropolog|sociolog|residencia|eletivo/, 'chat'],
   [/anatomia|bioquim|biofis|fisiolog|nefro|gastro|hepato|endocr|reumato|dermato|geriatr|nutro|paliativ/, 'thermo']];
 const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const discStk = d => { const n = norm(d); const h = DISC_STK.find(([r]) => r.test(n)); return h ? STK[h[1]] : ''; };
+const discKey = d => { const n = norm(d); const h = DISC_STK.find(([r]) => r.test(n)); return h ? h[1] : ''; };
+const discStk = d => { const k = discKey(d); return k ? STK[k] : ''; };
 const cardSticker = i => { const [a, d] = splitCat(i.category); const fx = d && discStk(d); if (fx) return fx; let t = themeOf(d); if (!t.m) t = themeOf(a); let h = 0; for (const ch of String(i.id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return STK[t.sk[h % t.sk.length]]; };
 const iniciais = n => String(n || '?').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase() || '?';
 const semAtual = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() < 6 ? 1 : 2]; };
@@ -90,6 +91,8 @@ if (!DEMO) {
     user: async () => (await sb.auth.getUser()).data.user,
     isAdmin: async () => !!must(await sb.rpc('is_admin')),
     isMember: async () => !!must(await sb.rpc('is_member')),
+    ia: async body => { const { data, error } = await sb.functions.invoke((C.ia && C.ia.funcao) || 'consulta-ia', { body });
+      if (error) { let msg = ''; try { msg = (await error.context.json()).erro; } catch (_) { } throw new Error(msg || 'Não foi possível falar com a IA agora.'); } return data; },
     catalog: async () => must(await sb.from('catalog').select('*').order('created_at', { ascending: false })),
     material: async id => /^[0-9a-f-]{36}$/i.test(id) ? must(await sb.from('materials').select('*').eq('id', id).maybeSingle()) : null,
     allMaterials: async () => must(await sb.from('materials').select('*').order('created_at', { ascending: false })),
@@ -160,6 +163,7 @@ if (!DEMO) {
     onAuth: cb => subs.push(cb),
     user: async () => logged ? { email: 'admin@exemplo.com' } : null,
     isAdmin: async () => logged, isMember: async () => logged,
+    ia: async ({ pergunta }) => { await new Promise(r => setTimeout(r, 900)); return { resposta: `**Modo demonstração.** Aqui aparece a resposta da IA para: _${pergunta.slice(0, 80)}_\n\n## Exemplo\n- Fisiopatologia em 2 linhas\n- Conduta em tópicos\n- 💡 Macete para a prova`, restantes: 19 }; },
     catalog: async () => mats.filter(m => m.published),
     material: async id => { const m = mats.find(x => x.id === id); return m && (m.is_free || logged) ? m : null; },
     allMaterials: async () => mats,
@@ -193,6 +197,7 @@ function renderNav() {
   $('#nav').innerHTML = [
     `<button class="sndbtn" id="snd" type="button" data-snd="none" aria-label="${window.somLigado?.() ? 'Desligar sons' : 'Ligar sons'}" title="Sons do site">${window.somLigado?.() ? '🔊' : '🔇'}</button>`,
     `<a class="btn sm" href="#">Materiais</a>`,
+    iaOn() && (S.member || S.admin) ? `<a class="btn sm iabtn" href="#ia" title="Tire dúvidas com a IA" aria-label="Consulta à IA">✨<span> IA</span></a>` : '',
     S.admin ? `<a class="btn sm dark" href="#admin">Painel</a>` : '',
     S.user ? `<a class="avatar" href="#perfil" title="Meu perfil" style="--cc:${catColor(S.user.email)}"><span>${esc(iniciais(S.profile?.nome || S.user.email))}</span><b>Perfil</b></a>` : `<a class="btn sm pri" href="#entrar">Entrar</a>`
   ].join('');
@@ -332,19 +337,78 @@ async function material(id) {
       + (fileUrl && !isVid ? `<p><a class="btn dark" href="${esc(fileUrl)}" target="_blank" rel="noopener">Abrir arquivo</a></p>${/\.pdf$/i.test(m.file_path) ? `<iframe class="pdf" src="${esc(fileUrl)}" title="PDF"></iframe>` : /\.(png|jpe?g|webp|gif)$/i.test(m.file_path) ? `<img src="${esc(fileUrl)}" alt="" style="max-width:100%;border-radius:12px">` : ''}` : '')
       + (DEMO && m.file_path === undefined && /video|pdf|link/.test(m.kind) ? '<div class="empty">No modo de demonstração não há arquivo nem vídeo.</div>' : '');
   }
-  const [ha] = splitCat(head.category); const hth = themeOf(ha); setTint(hth.bg);
+  const [ha, hd] = splitCat(head.category); const hth = themeOf(ha);
+  const dt = hd ? themeOf(hd) : {}; const th = dt.m ? dt : hth; setTint(th.bg);
+  const sks = [...new Set([discKey(hd), ...(th.sk || []), ...(hth.sk || [])].filter(Boolean))].slice(0, 5);
+  const mini = sks[0] ? `--mini:url(&quot;data:image/svg+xml,${encodeURIComponent(STK[sks[0]].includes('xmlns') ? STK[sks[0]] : STK[sks[0]].replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'))}&quot;);` : '';
+  const grp = ha && hd ? grupoDe(ha, hd) : '';
   const palavras = m && m.body && m.kind !== 'flashcards' ? m.body.split(/\s+/).length : 0;
   const wm = m && S.user ? `style="--wm:url(&quot;data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='320' height='180'><text x='10' y='110' transform='rotate(-24 160 90)' font-family='sans-serif' font-size='15' fill='rgba(17,17,17,0.07)'>${S.user.email.replace(/[<>&'"]/g, '')}</text></svg>`)}&quot;)"` : '';
-  app.innerHTML = `<div class="wrap page"><a class="back" href="#">← Todos os materiais</a><article class="doc ${wm ? 'wm' : ''}" ${wm}>
-    ${ha ? `<div class="docband" style="--bgc:${hth.bg}"><span>${esc(ha)}</span>${hth.sk.slice(0, 3).map(k => `<i>${STK[k]}</i>`).join('')}</div>` : ''}
+  app.innerHTML = `<div class="wrap page matpage" style="--cc:${areaColor(ha)};--bgc:${th.bg};${mini}"><a class="back" href="#">← Todos os materiais</a>
+    ${ha ? `<div class="areahero dochero enter" style="--d:1;--bgc:${th.bg};--cc:${areaColor(ha)}">
+      <div class="ah-txt"><span class="ah-kick">${esc(ha)}${grp && grp !== 'Outras' ? ' › ' + esc(grp) : ''}</span><h3>${esc(hd || ha)}</h3><p>${esc(th.tag || '')}</p></div>
+      <div class="ah-art">${sks.map((k, n) => `<span class="ah-s ah${n}">${STK[k]}</span>`).join('')}</div>
+      <span class="confete c1"></span><span class="confete c2"></span><span class="confete c3"></span></div>` : ''}
+    <div class="deco" aria-hidden="true">${sks.slice(0, 4).map((k, n) => `<span style="--r0:${n % 2 ? 8 : -8}deg;animation-delay:-${n * 1.5}s">${STK[k]}</span>`).join('')}</div>
+    <article class="doc ${wm ? 'wm' : ''}" ${wm}>
     <span class="tag ${head.is_free ? 'free' : 'lock'}">${head.is_free ? 'Grátis' : 'Alunos'}</span>
     <h1>${esc(head.title)}</h1>
     <div class="meta">${esc((KIND[head.kind] || KIND.resumo)[0])}${head.category ? ' · ' + esc(splitCat(head.category).filter(Boolean).join(' · ')) : ''} · ${fmtDate(head.created_at)}${palavras > 150 ? ` · ⏱️ ${Math.max(1, Math.round(palavras / 200))} min de leitura` : ''}</div>
     ${head.description ? `<p style="font-size:18px;color:var(--ink2)">${esc(head.description)}</p>` : ''}
     ${body}
+    ${m && iaOn() && (S.member || S.admin) && m.kind !== 'link' ? `<a class="iacta" href="#ia-${esc(head.id)}"><span>✨</span><div><b>Ficou alguma dúvida?</b><small>Pergunte à IA sobre este material</small></div><i>→</i></a>` : ''}
     <aside class="aviso">⚕️ ${AVISO_EDU} Material protegido por direitos autorais, de uso pessoal e intransferível: não compartilhe, revenda nem republique.</aside></article></div>`;
   if (m && m.kind === 'flashcards') deck($('#deck'), parseCards(m.body), 'fc_' + m.id);
   if ($('#leitura') && palavras > 150) progressoLeitura();
+}
+
+const iaOn = () => !!(C.ia && C.ia.ativa);
+const IA_SUG = ['Me explica a fisiopatologia como se eu tivesse 5 minutos antes da prova', 'Monta 5 questões de múltipla escolha sobre isso, com gabarito comentado', 'Qual é a diferença entre os principais diagnósticos diferenciais?', 'Me dá um macete para decorar'];
+const IA_CHAT = {};
+async function consultaIA(mid) {
+  if (!iaOn()) { app.innerHTML = `<div class="wrap page"><a class="back" href="#">← Voltar</a><div class="empty"><div class="em-ico">✨</div><b>A consulta à IA chega em breve!</b><p>Estamos preparando o tutor de estudos do site.</p></div></div>`; return; }
+  if (!S.user || !(S.member || S.admin)) { app.innerHTML = `<div class="wrap page"><a class="back" href="#">← Voltar</a>${paywall()}</div>`; return; }
+  const key = mid || 'geral';
+  const hist = IA_CHAT[key] = IA_CHAT[key] || [];
+  let mat = null;
+  if (mid) mat = (await api.catalog().catch(() => [])).find(i => String(i.id) === mid) || null;
+  const [ha, hd] = mat ? splitCat(mat.category) : ['', ''];
+  const th = hd && themeOf(hd).m ? themeOf(hd) : themeOf(ha); if (mat) setTint(th.bg);
+  const stk = mat ? (discStk(hd) || cardSticker(mat)) : STK.brain || STK.steth || '';
+  app.innerHTML = `<div class="wrap page iapage" style="--cc:${mat ? areaColor(ha) : 'var(--lilac)'};--bgc:${mat ? th.bg : '#efe7ff'}">
+    <a class="back" href="${mat ? '#m-' + esc(mat.id) : '#'}">← ${mat ? 'Voltar ao material' : 'Voltar'}</a>
+    <div class="iahead enter"><span class="iastk">${stk}</span><div><span class="ah-kick">✨ Tutor IA${mat ? ' · ' + esc(catLabel(mat.category)) : ''}</span>
+      <h1>${mat ? 'Dúvidas sobre: ' + esc(mat.title) : 'Pergunte à IA'}</h1>
+      <p>${mat ? 'A IA lê este material e responde com base nele.' : 'Tire dúvidas de qualquer matéria, peça questões, resumos e macetes.'}</p></div></div>
+    <div class="iabox"><div id="iamsgs" class="iamsgs" aria-live="polite"></div>
+      <div id="iasug" class="iasug">${IA_SUG.map(t => `<button type="button" class="chip">${esc(t)}</button>`).join('')}</div>
+      <form id="iaform" class="iaform"><textarea id="iaq" rows="2" maxlength="2000" placeholder="Escreva sua dúvida…" aria-label="Sua pergunta" required></textarea>
+        <button class="btn pri" id="iago" type="submit" aria-label="Enviar">Enviar ➜</button></form>
+      <p class="iainfo" id="iainfo">Até ${esc(C.ia.limiteDia || 20)} perguntas por dia. ${hist.length ? '' : 'Enter envia · Shift+Enter quebra linha.'}</p></div>
+    <aside class="aviso">🤖 Respostas geradas por inteligência artificial podem conter erros. Confira em livros-texto, diretrizes e com seus professores. Uso exclusivamente educacional: não use para diagnóstico, tratamento ou automedicação de pessoas reais. Não digite dados de pacientes (nome, CPF, prontuário). Em emergência, ligue 192.</aside></div>`;
+  const box = $('#iamsgs'), q = $('#iaq'), go = $('#iago');
+  const bolha = (r, t) => `<div class="iam ${r === 'user' ? 'eu' : 'ia'} rv in">${r === 'user' ? `<p>${esc(t).replace(/\n/g, '<br>')}</p>` : `<span class="iaav">✨</span><div class="prose">${md(t)}</div>`}</div>`;
+  const desenha = () => { box.innerHTML = hist.map(m => bolha(m.role, m.content)).join(''); $('#iasug').hidden = hist.length > 0; };
+  desenha();
+  const enviar = async texto => {
+    texto = texto.trim(); if (!texto || go.disabled) return;
+    SND('click'); go.disabled = true; q.value = '';
+    box.insertAdjacentHTML('beforeend', bolha('user', texto) + `<div class="iam ia pensando"><span class="iaav">✨</span><div class="dots"><i></i><i></i><i></i></div></div>`);
+    $('#iasug').hidden = true; box.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    try {
+      const r = await api.ia({ pergunta: texto, historico: hist.slice(-8), material_id: mid || undefined });
+      hist.push({ role: 'user', content: texto }, { role: 'assistant', content: r.resposta + (r.cortada ? '\n\n_(resposta longa: peça "continue" para o resto)_' : '') });
+      desenha(); SND('pop');
+      if (typeof r.restantes === 'number') $('#iainfo').textContent = `Você ainda tem ${r.restantes} pergunta${r.restantes === 1 ? '' : 's'} hoje.`;
+      box.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) {
+      box.querySelector('.pensando')?.remove(); SND('error');
+      box.insertAdjacentHTML('beforeend', `<div class="msg err">${esc(e.message || e)}</div>`); q.value = texto;
+    } finally { go.disabled = false; q.focus(); }
+  };
+  $('#iaform').addEventListener('submit', e => { e.preventDefault(); enviar(q.value); });
+  q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviar(q.value); } });
+  $('#iasug').addEventListener('click', e => { const b = e.target.closest('button'); if (b) enviar(b.textContent); });
 }
 
 function progressoLeitura() {
@@ -717,6 +781,7 @@ async function route() {
   if (!h.startsWith('m-') && h !== '' && h !== 'lista') setTint('');
   app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
   if (h.startsWith('m-')) return material(h.slice(2));
+  if (h === 'ia' || h.startsWith('ia-')) return consultaIA(h.slice(3));
   if (h === 'entrar') return S.user ? perfil() : login('in');
   if (h === 'criar') return signup();
   if (h === 'perfil') return perfil();

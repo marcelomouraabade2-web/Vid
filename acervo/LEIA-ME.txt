@@ -15,3 +15,35 @@ ACERVO DE MEDICINA: COMO COLOCAR NO AR
 
 Cobrança: em config.js, coloque o link de pagamento (ex.: Mercado Pago) em payLink.
 O aluno paga, manda o comprovante no WhatsApp e você libera o e-mail dele no Painel > Alunos.
+
+
+══════════════════════════════════════════════
+CONSULTA À IA (tutor de estudos) — opcional
+══════════════════════════════════════════════
+Arquivos: pasta ia/ (consulta-ia.ts e ia.sql). NÃO vão para o Netlify.
+Custo: a IA é paga por uso na Anthropic (Claude API), separado do Claude.ai.
+
+1) Chave da IA
+   - Acesse platform.claude.com, crie a conta, coloque créditos (Billing) e
+     crie uma API key (Settings → API Keys). Ela começa com sk-ant-.
+   - Defina um limite de gasto mensal em Billing → Limits.
+   - NUNCA cole essa chave no config.js, no site, no GitHub ou em conversa.
+
+2) Banco: Supabase → SQL Editor → New query → cole o ia.sql → Run.
+
+3) Segredo: Supabase → Edge Functions → Secrets → Add new secret
+   Nome: ANTHROPIC_API_KEY   Valor: a chave sk-ant-...
+   Opcionais: IA_LIMITE_DIA (padrão 20), IA_LIMITE_ADMIN (padrão 200),
+   IA_MODELO (padrão claude-opus-5-6; mais barato: claude-haiku-5-5),
+   IA_ESFORCO (low, medium ou high; padrão low).
+
+4) Função: Edge Functions → Deploy a new function → Via Editor
+   Nome: consulta-ia → apague o exemplo → cole TODO o consulta-ia.ts → Deploy.
+   Em Details/Settings da função, desligue "Verify JWT with legacy secret"
+   (a função já confere o login sozinha).
+
+5) Site: no config.js troque  ia: { ativa: false  por  ia: { ativa: true
+   e publique a nova versão no Netlify.
+
+Pronto: aparece o botão ✨ IA no topo (só para quem tem acesso) e o atalho
+"Ficou alguma dúvida?" no fim de cada material.
