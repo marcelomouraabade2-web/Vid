@@ -1,0 +1,72 @@
+[
+ {
+  "id": "gancho",
+  "voice": "ms",
+  "text": "Caso de pediatria que aparece toda semana no ambulatório e cai muito em prova. Tente resolver antes de mim."
+ },
+ {
+  "id": "historia",
+  "voice": "ms",
+  "text": "Pedro, um ano e meio, vem para a puericultura. A mãe acha que ele está pálido e cansado. Come pouca comida, mas toma cerca de um litro e meio de leite de vaca por dia, na mamadeira."
+ },
+ {
+  "id": "exame",
+  "voice": "ms",
+  "text": "No exame: palidez cutânea e de mucosas. Sem icterícia, sem fígado ou baço aumentados, sem gânglios. Crescimento adequado."
+ },
+ {
+  "id": "lab",
+  "voice": "ms",
+  "text": "Os exames. Hemoglobina de 9. VCM de 64, baixo. RDW de 19 por cento, aumentado. Plaquetas normais. E ferritina de 6, muito baixa."
+ },
+ {
+  "id": "pergunta",
+  "voice": "ms",
+  "text": "Qual é o diagnóstico mais provável? E qual é a conduta? Pause o vídeo e pense."
+ },
+ {
+  "id": "anemia",
+  "voice": "ms",
+  "text": "Vamos por partes. Primeiro: existe anemia? Para essa faixa etária, hemoglobina abaixo de 11 já é anemia. E é microcítica, com hemácias pequenas."
+ },
+ {
+  "id": "ferro",
+  "voice": "ms",
+  "text": "O RDW alto mostra hemácias de tamanhos variados. E a ferritina baixa mostra o estoque de ferro vazio. Tudo aponta para falta de ferro."
+ },
+ {
+  "id": "causa",
+  "voice": "ms",
+  "text": "A causa está na história. O leite de vaca tem pouco ferro, atrapalha a absorção do ferro dos alimentos e, em excesso, toma o lugar da comida."
+ },
+ {
+  "id": "mentzer",
+  "voice": "ms",
+  "text": "Pegadinha: nem toda microcitose é falta de ferro. O principal diferencial é o traço talassêmico. Use o índice de Mentzer: VCM dividido pelo número de hemácias. Acima de 13 sugere ferropriva. Abaixo de 13, talassemia. No Pedro: 64 dividido por 4 dá 16."
+ },
+ {
+  "id": "diag",
+  "voice": "ms",
+  "text": "Diagnóstico: anemia ferropriva por dieta inadequada, com excesso de leite de vaca."
+ },
+ {
+  "id": "conduta",
+  "voice": "ms",
+  "text": "Conduta. Um: ferro elementar por via oral, em geral de 3 a 5 miligramas por quilo por dia, longe do leite. Dois: ajustar a dieta, com leite de vaca até cerca de meio litro por dia, carne, feijão, folhas verde-escuras e alimentos com vitamina C. Três: avisar a família que as fezes podem ficar escuras."
+ },
+ {
+  "id": "seguimento",
+  "voice": "ms",
+  "text": "Reavalie: a hemoglobina deve subir em cerca de quatro semanas. Depois de normalizar, o ferro continua por mais alguns meses para repor o estoque. Se não melhorar, pense em adesão, perda de sangue ou outro diagnóstico."
+ },
+ {
+  "id": "resumo",
+  "voice": "ms",
+  "text": "Resumindo: criança pequena, muito leite de vaca, palidez, microcitose, RDW alto e ferritina baixa. Anemia ferropriva."
+ },
+ {
+  "id": "cta",
+  "voice": "ms",
+  "text": "Esse e outros casos estão no Med por Gen Z: resumos, flashcards com revisão espaçada, questões comentadas e casos clínicos interativos, em que você escolhe a conduta. Plano mensal por cinco reais. O link está na bio."
+ }
+]
