@@ -11,6 +11,9 @@ const KIND = {
   link: ['Link', '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1 M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>']
 };
 const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${(KIND[k] || KIND.resumo)[1]}</svg>`;
+const heroTitle = t => { const m = t.match(/^(.*?)(Gen\s?Z)$/i); return m ? `${esc(m[1])}<mark>${esc(m[2])}</mark>` : esc(t); };
+const PAL = ['var(--lime)', 'var(--pink)', 'var(--sky)', 'var(--lilac)', 'var(--sun)'];
+const catColor = c => { let h = 0; for (const ch of String(c || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return PAL[h % PAL.length]; };
 const fmtDate = d => d ? new Date(d).toLocaleDateString('pt-BR') : '';
 const waLink = () => C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(C.whatsMsg || '')}` : '';
 
@@ -90,7 +93,7 @@ async function refreshAuth() {
   renderNav();
 }
 function renderNav() {
-  $('#brandName').textContent = C.siteName || 'Acervo';
+  $('#brandName').innerHTML = esc(C.siteName || 'Acervo').replace(/(Gen\s?Z)$/i, '<b>$1</b>');
   document.title = C.siteName || 'Acervo';
   $('#nav').innerHTML = [
     `<a class="btn sm" href="#">Materiais</a>`,
@@ -98,11 +101,11 @@ function renderNav() {
     S.user ? `<button class="btn sm" id="out" type="button">Sair</button>` : `<a class="btn sm pri" href="#entrar">Entrar</a>`
   ].join('');
   $('#out')?.addEventListener('click', async () => { await api.signOut(); location.hash = ''; });
-  $('#foot').innerHTML = `${esc(C.siteName || 'Acervo')} · Material de estudo. Não substitui a avaliação médica individual.`;
+  $('#foot').innerHTML = `${esc(C.siteName || 'Acervo')} · Material de estudo · não substitui livros-texto, diretrizes nem a avaliação médica individual.`;
 }
 const paywall = () => `<div class="wall">
   <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ff5d4a" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-  <h2>Conteúdo exclusivo para alunos</h2>
+  <h2>Conteúdo exclusivo da galera 💚</h2>
   <p>${S.user ? 'Sua conta ainda não tem acesso liberado.' : 'Entre na sua conta ou peça seu acesso.'}${C.price ? ` Acesso: <b>${esc(C.price)}</b>.` : ''}</p>
   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
     ${S.user ? '' : '<a class="btn dark" href="#entrar">Entrar</a>'}
@@ -120,38 +123,34 @@ async function home() {
   const count = k => items.filter(i => i.kind === k).length;
   app.innerHTML = `
   <section class="hero"><div class="wrap">
-    <div>
-      <h1>${esc(C.siteName || 'Acervo')}</h1>
+    <div class="hero-txt">
+      <span class="pill">🩺 feito por estudante, pra estudante</span>
+      <h1>${heroTitle(C.siteName || 'Acervo')}</h1>
       <p>${esc(C.tagline || '')}</p>
       <div class="cta">
-        ${S.member ? '<a class="btn pri" href="#lista">Ver materiais</a>' : `<a class="btn pri" href="#acesso">Quero acesso</a>`}
-        ${S.user ? '' : '<a class="btn" href="#entrar">Já sou aluno</a>'}
+        ${S.member ? '<a class="btn pri" href="#lista">Bora estudar →</a>' : `<a class="btn pri" href="#acesso">Quero acesso →</a>`}
+        ${S.user ? '' : '<a class="btn ghost" href="#entrar">Já sou aluno</a>'}
       </div>
-      <div class="stats"><div><b>${count('resumo')}</b><span>resumos</span></div><div><b>${count('video')}</b><span>videoaulas</span></div><div><b>${count('pdf') + count('link')}</b><span>PDFs e links</span></div></div>
+      <div class="stats"><div style="--c:var(--lime)"><b>${count('resumo')}</b><span>resumos</span></div><div style="--c:var(--pink)"><b>${count('video')}</b><span>videoaulas</span></div><div style="--c:var(--sky)"><b>${count('pdf') + count('link')}</b><span>PDFs e links</span></div></div>
     </div>
-    <svg class="art" viewBox="0 0 460 380" aria-hidden="true">
-      <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcecea"/></linearGradient></defs>
-      <ellipse cx="230" cy="350" rx="190" ry="18" fill="#0a222e"/>
-      <rect x="70" y="250" width="300" height="46" rx="8" fill="#1f7a73"/><rect x="70" y="250" width="300" height="10" rx="5" fill="#2a948b"/>
-      <rect x="90" y="206" width="270" height="46" rx="8" fill="#ff5d4a"/><rect x="90" y="206" width="270" height="10" rx="5" fill="#ff7a69"/>
-      <rect x="60" y="296" width="320" height="46" rx="8" fill="#e8b04b"/><rect x="60" y="296" width="320" height="10" rx="5" fill="#f2c56f"/>
-      <rect x="250" y="40" width="170" height="160" rx="18" fill="url(#pg)"/><rect x="250" y="40" width="170" height="36" rx="18" fill="#ffffff"/>
-      <path d="M266 132h30l12-34 20 70 16-46 10 10h52" stroke="#ff5d4a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="282" cy="58" r="6" fill="#ff5d4a"/><circle cx="302" cy="58" r="6" fill="#e8b04b"/><circle cx="322" cy="58" r="6" fill="#1f7a73"/>
-      <path d="M120 60c0 70 20 110 60 110s60-40 60-110" stroke="#c4d7de" stroke-width="10" fill="none" stroke-linecap="round"/>
-      <circle cx="120" cy="56" r="10" fill="#c4d7de"/><circle cx="240" cy="56" r="10" fill="#c4d7de"/>
-      <path d="M180 170v20" stroke="#c4d7de" stroke-width="10" stroke-linecap="round"/><circle cx="180" cy="200" r="22" fill="#9fb8c2"/><circle cx="180" cy="200" r="11" fill="#0f2e3d"/>
-    </svg>
-  </div></section>
+    <div class="art" aria-hidden="true">
+      <div class="stk s1"><svg viewBox="0 0 120 120"><path d="M60 102S14 74 14 42a24 24 0 0 1 46-10 24 24 0 0 1 46 10c0 32-46 60-46 60z" fill="#ff6fb5" stroke="#111" stroke-width="6" stroke-linejoin="round"/><path d="M30 52h16l7-14 10 28 8-18 4 4h15" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="stk s2"><svg viewBox="0 0 120 120"><g transform="rotate(-35 60 60)"><rect x="34" y="16" width="52" height="88" rx="26" fill="#fff" stroke="#111" stroke-width="6"/><path d="M34 60h52v18a26 26 0 0 1-52 0z" fill="#c8ff3d" stroke="#111" stroke-width="6" stroke-linejoin="round"/></g></svg></div>
+      <div class="stk s3"><svg viewBox="0 0 120 120"><path d="M58 20c-14-6-30 2-32 16-12 2-18 16-12 26-6 10 0 24 12 26 4 12 18 16 28 10 4 4 8 4 10 2V20z" fill="#b59bff" stroke="#111" stroke-width="6" stroke-linejoin="round"/><path d="M62 20c14-6 30 2 32 16 12 2 18 16 12 26 6 10 0 24-12 26-4 12-18 16-28 10-4 4-8 4-10 2V20z" fill="#b59bff" stroke="#111" stroke-width="6" stroke-linejoin="round"/><path d="M60 22v78M36 46c8 0 12 6 12 12M84 46c-8 0-12 6-12 12" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/></svg></div>
+      <div class="stk s4"><svg viewBox="0 0 120 120"><path d="M30 18v30a30 30 0 0 0 60 0V18" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/><circle cx="30" cy="16" r="7" fill="#111"/><circle cx="90" cy="16" r="7" fill="#111"/><path d="M60 78v10a16 16 0 0 0 32 0v-6" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/><circle cx="92" cy="74" r="13" fill="#5ad1ff" stroke="#111" stroke-width="6"/></svg></div>
+      <div class="note">resumo <s>chato</s><br>que cola na mente ✨</div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div>${Array(2).fill(['Cardio','Neuro','Farmaco','Semiologia','Pediatria','Parasito','Clínica Médica','Cirurgia','Imuno','GO']).flat().map(t => `<span>${t}</span><i>✦</i>`).join('')}</div></div></section>
   <section class="cat" id="lista"><div class="wrap">
-    <div class="bar"><h2>Materiais</h2><input class="search" id="q" type="search" placeholder="Buscar por tema" aria-label="Buscar" value="${esc(S.q)}"></div>
+    <div class="bar"><h2>Bora <mark>estudar</mark></h2><input class="search" id="q" type="search" placeholder="🔎 Busca aí: IC, AVC, antibiótico…" aria-label="Buscar" value="${esc(S.q)}"></div>
     <div class="chips">${cats.map(c => `<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c === S.filter}">${esc(c)}</button>`).join('')}</div>
     <div class="grid" id="grid"></div>
   </div></section>`;
   const draw = () => {
     const q = S.q.trim().toLowerCase();
     const list = items.filter(i => (S.filter === 'Todos' || i.category === S.filter) && (!q || `${i.title} ${i.description || ''} ${i.category || ''}`.toLowerCase().includes(q)));
-    $('#grid').innerHTML = list.length ? list.map(i => `<a class="card" href="#m-${esc(i.id)}">
+    $('#grid').innerHTML = list.length ? list.map(i => `<a class="card" href="#m-${esc(i.id)}" style="--cc:${catColor(i.category)}">
       <span class="k">${ico(i.kind)} ${esc((KIND[i.kind] || KIND.resumo)[0])}${i.category ? ' · ' + esc(i.category) : ''}</span>
       <h3>${esc(i.title)}</h3>${i.description ? `<p>${esc(i.description)}</p>` : ''}
       <span class="foot"><span>${fmtDate(i.created_at)}</span>${i.is_free ? '<span class="tag free">Grátis</span>' : (S.member ? '' : '<span class="tag lock">Alunos</span>')}</span></a>`).join('')
