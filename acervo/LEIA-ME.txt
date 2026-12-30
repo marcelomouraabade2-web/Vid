@@ -2,7 +2,7 @@ ACERVO DE MEDICINA: COMO COLOCAR NO AR
 
 1) Supabase (banco de dados, login e arquivos, gratuito)
    - Crie conta em supabase.com > New project.
-   - SQL Editor > New query: cole o conteúdo de supabase.sql e rode; depois faça o mesmo com perfil.sql.
+   - SQL Editor > New query: cole o conteúdo de supabase.sql e rode; depois faça o mesmo com perfil.sql. Antes de divulgar, preencha "empresa" no config.js (nome, CPF/CNPJ, endereço, e-mail).
      troque SEU-EMAIL@exemplo.com pelo seu e-mail e clique em Run.
    - Project Settings > API: copie a "Project URL" e a "anon public key"
      e cole em config.js (supabaseUrl e supabaseAnonKey).

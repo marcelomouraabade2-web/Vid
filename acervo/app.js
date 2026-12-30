@@ -36,6 +36,16 @@ const profileFields = (p = {}) => { const Y = new Date().getFullYear(); return `
 const readProfile = () => ({ nome: $('#pn').value.trim(), faculdade: $('#pf').value.trim(), ingresso: semVal('pi'), formatura: semVal('pg'), telefone: $('#pt').value.trim() });
 const checkProfile = p => !p.nome ? 'Preencha seu nome.' : !p.faculdade ? 'Diga onde você estuda.' : !p.ingresso ? 'Escolha o semestre e o ano de ingresso.' : !p.formatura ? 'Escolha a formatura prevista.' : p.telefone.replace(/\D/g, '').length < 10 ? 'Confira o telefone com DDD.' : '';
 const bindTel = () => $('#pt')?.addEventListener('input', e => { e.target.value = maskTel(e.target.value); });
+const SND = k => window.SFX && window.SFX[k] && window.SFX[k]();
+const primeiro = n => String(n || '').trim().split(/\s+/)[0] || '';
+const EMP = C.empresa || {};
+const fill = (v, rot) => v ? esc(v) : `<mark class="fillme">[PREENCHER: ${rot}]</mark>`;
+const confete = (n = 60) => { const box = document.createElement('div'); box.className = 'confbox'; box.setAttribute('aria-hidden', 'true'); const cores = ['#c8ff3d', '#ff6fb5', '#5ad1ff', '#b59bff', '#ffd23f'];
+  for (let i = 0; i < n; i++) { const p = document.createElement('i'); p.style.cssText = `left:${Math.random() * 100}%;background:${cores[i % 5]};--dx:${(Math.random() - .5) * 240}px;--rot:${Math.random() * 720 - 360}deg;animation-delay:${Math.random() * .35}s;animation-duration:${1.6 + Math.random() * 1.2}s;${i % 3 ? '' : 'border-radius:50%;'}`; box.appendChild(p); }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 3400); };
+const toast = (html, ms = 2600) => { document.querySelector('.toast')?.remove(); const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.innerHTML = html; document.body.appendChild(t); requestAnimationFrame(() => t.classList.add('in')); setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 400); }, ms); };
+const boasVindasDeVolta = () => { const n = primeiro(S.profile?.nome); SND('brand'); confete(36); toast(`<span class="tstk">${STK.heart}</span><div><b>Bem-vindo(a) de volta${n ? ', ' + esc(n) : ''}! 💚</b><small>${S.admin ? 'Seu painel está pronto.' : 'Bora continuar de onde parou?'}</small></div>`); };
+const AVISO_EDU = 'Conteúdo exclusivamente educacional, voltado a estudantes de medicina. Não substitui livros-texto, diretrizes, a orientação de professores e preceptores nem a avaliação médica individual. Não use para autodiagnóstico ou automedicação.';
 const fmtDate = d => d ? new Date(d).toLocaleDateString('pt-BR') : '';
 const waLink = () => C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(C.whatsMsg || '')}` : '';
 
@@ -147,11 +157,16 @@ function renderNav() {
   $('#brandName').innerHTML = esc(C.siteName || 'Acervo').replace(/(Gen\s?Z)$/i, '<b>$1</b>');
   document.title = C.siteName || 'Acervo';
   $('#nav').innerHTML = [
+    `<button class="sndbtn" id="snd" type="button" data-snd="none" aria-label="${window.somLigado?.() ? 'Desligar sons' : 'Ligar sons'}" title="Sons do site">${window.somLigado?.() ? '🔊' : '🔇'}</button>`,
     `<a class="btn sm" href="#">Materiais</a>`,
     S.admin ? `<a class="btn sm dark" href="#admin">Painel</a>` : '',
     S.user ? `<a class="avatar" href="#perfil" title="Meu perfil" style="--cc:${catColor(S.user.email)}"><span>${esc(iniciais(S.profile?.nome || S.user.email))}</span><b>Perfil</b></a>` : `<a class="btn sm pri" href="#entrar">Entrar</a>`
   ].join('');
-  $('#foot').innerHTML = `${esc(C.siteName || 'Acervo')} · Material de estudo · não substitui livros-texto, diretrizes nem a avaliação médica individual. · <a href="#privacidade">Privacidade</a>`;
+  $('#snd').onclick = () => { const v = window.alternarSom(); $('#snd').textContent = v ? '🔊' : '🔇'; $('#snd').setAttribute('aria-label', v ? 'Desligar sons' : 'Ligar sons'); };
+  document.querySelector('.brand').onclick = () => SND('brand');
+  $('#foot').innerHTML = `<div class="flinks"><a href="#termos">Termos de Uso</a><a href="#privacidade">Política de Privacidade</a>${C.whatsapp ? `<a href="https://wa.me/${esc(C.whatsapp)}" target="_blank" rel="noopener">Contato</a>` : ''}</div>
+    <p>${AVISO_EDU}</p>
+    <p>© ${new Date().getFullYear()} ${esc(C.siteName || '')}. Todos os direitos reservados. Proibida a reprodução, venda ou compartilhamento do conteúdo sem autorização (Lei 9.610/1998).${EMP.nome || EMP.documento ? ` · ${esc(EMP.nome || '')}${EMP.documento ? ' · ' + esc(EMP.documento) : ''}` : ''}</p>`;
 }
 const paywall = () => `<div class="wall">
   <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ff5d4a" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -163,6 +178,7 @@ const paywall = () => `<div class="wall">
     ${waLink() ? `<a class="btn" href="${esc(waLink())}" target="_blank" rel="noopener">${C.payLink ? 'Enviar comprovante' : 'Pedir acesso'} no WhatsApp</a>` : ''}
   </div>
   ${S.user ? `<p style="font-size:14px;color:var(--mute);margin-bottom:0">Informe o e-mail da sua conta: <b>${esc(S.user.email)}</b></p>` : ''}
+  ${C.payLink ? '<p style="font-size:13px;color:var(--ink2);margin:12px 0 0">Compra on-line: você pode desistir em até 7 dias e receber o valor de volta (art. 49 do CDC). Veja os <a href="#termos">Termos de Uso</a>.</p>' : ''}
 </div>`;
 
 // ───────── telas ─────────
@@ -201,18 +217,20 @@ async function home() {
     <div class="chips" id="discs"></div>
     <div class="grid" id="grid"></div>
   </div></section>`;
-  const draw = () => {
+  let dir = 0;
+  const draw = (anim = true) => {
     const q = S.q.trim().toLowerCase();
     const discs = S.area === 'Todas' ? [] : [...new Set(items.filter(i => splitCat(i.category)[0] === S.area).map(i => splitCat(i.category)[1]).filter(Boolean))];
     const th = themeOf(S.area);
-    $('#ahero').innerHTML = S.area === 'Todas' ? '' : `<div class="areahero" style="--bgc:${th.bg};--cc:${areaColor(S.area)}">
+    $('#ahero').innerHTML = S.area === 'Todas' ? '' : `<div class="areahero ${anim ? (dir < 0 ? 'from-l' : 'from-r') : ''}" style="--bgc:${th.bg};--cc:${areaColor(S.area)}">
       <div class="ah-txt"><span class="ah-kick">aba</span><h3>${esc(S.area)}</h3><p>${esc(th.tag)}</p></div>
       <div class="ah-art">${th.sk.map((k, n) => `<span class="ah-s ah${n}">${STK[k]}</span>`).join('')}</div>
       <span class="confete c1"></span><span class="confete c2"></span><span class="confete c3"></span></div>`;
     $('#discs').innerHTML = discs.length ? ['', ...discs].map(d => `<button class="chip" type="button" data-d="${esc(d)}" aria-pressed="${d === S.disc}">${d ? esc(d) : 'Tudo de ' + esc(S.area)}</button>`).join('') : '';
-    $('#discs').querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { S.disc = b.dataset.d; draw(); }));
+    $('#discs').querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { S.disc = b.dataset.d; dir = 0; draw(); }));
     const list = items.filter(i => { const [a, d] = splitCat(i.category); return (S.area === 'Todas' || a === S.area) && (!S.disc || d === S.disc); }).filter(i => (!q || `${i.title} ${i.description || ''} ${i.category || ''}`.toLowerCase().includes(q)));
-    $('#grid').innerHTML = list.length ? list.map(i => `<a class="card" href="#m-${esc(i.id)}" style="--cc:${areaColor(splitCat(i.category)[0])}">
+    $('#grid').className = 'grid' + (anim ? ' anim' : '');
+    $('#grid').innerHTML = list.length ? list.map((i, n) => `<a class="card" href="#m-${esc(i.id)}" style="--cc:${areaColor(splitCat(i.category)[0])};--i:${Math.min(n, 12)}">
       <span class="k">${ico(i.kind)} ${esc((KIND[i.kind] || KIND.resumo)[0])}${i.category ? ' · ' + esc(catLabel(i.category)) : ''}</span>
       <span class="cstk">${cardSticker(i)}</span>
       <h3>${esc(i.title)}</h3>${i.description ? `<p>${esc(i.description)}</p>` : ''}
@@ -220,8 +238,16 @@ async function home() {
       : `<div class="empty">${items.length ? 'Nada encontrado com esse filtro.' : 'Nenhum material publicado ainda.'}</div>`;
   };
   draw();
-  $('#q').addEventListener('input', e => { S.q = e.target.value; draw(); });
-  app.querySelectorAll('.atab').forEach(b => b.addEventListener('click', () => { S.area = b.dataset.a; S.disc = ''; app.querySelectorAll('.atab').forEach(x => x.setAttribute('aria-selected', x === b)); draw(); }));
+  $('#q').addEventListener('input', e => { S.q = e.target.value; draw(false); });
+  const tabs = [...app.querySelectorAll('.atab')];
+  const go = a => { if (a === S.area) return; dir = areas.indexOf(a) - areas.indexOf(S.area); S.area = a; S.disc = ''; SND('tab');
+    tabs.forEach(x => x.setAttribute('aria-selected', x.dataset.a === a)); tabs.find(x => x.dataset.a === a)?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); draw(); };
+  tabs.forEach(b => b.addEventListener('click', () => go(b.dataset.a)));
+  // deslizar o dedo para trocar de aba (celular)
+  let sx = 0, sy = 0; const zona = $('#lista');
+  zona.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  zona.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 50 && !e.target.closest('.tabsbar, .chips')) { const i = areas.indexOf(S.area) + (dx < 0 ? 1 : -1); if (i >= 0 && i < areas.length) go(areas[i]); } }, { passive: true });
 }
 
 function embed(url) {
@@ -252,13 +278,15 @@ async function material(id) {
       + (DEMO && m.file_path === undefined && m.kind !== 'resumo' ? '<div class="empty">No modo de demonstração não há arquivo nem vídeo.</div>' : '');
   }
   const [ha] = splitCat(head.category); const hth = themeOf(ha);
-  app.innerHTML = `<div class="wrap page"><a class="back" href="#">← Todos os materiais</a><article class="doc">
+  const wm = m && S.user ? `style="--wm:url(&quot;data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='320' height='180'><text x='10' y='110' transform='rotate(-24 160 90)' font-family='sans-serif' font-size='15' fill='rgba(17,17,17,0.07)'>${S.user.email.replace(/[<>&'"]/g, '')}</text></svg>`)}&quot;)"` : '';
+  app.innerHTML = `<div class="wrap page"><a class="back" href="#">← Todos os materiais</a><article class="doc ${wm ? 'wm' : ''}" ${wm}>
     ${ha ? `<div class="docband" style="--bgc:${hth.bg}"><span>${esc(ha)}</span>${hth.sk.slice(0, 3).map(k => `<i>${STK[k]}</i>`).join('')}</div>` : ''}
     <span class="tag ${head.is_free ? 'free' : 'lock'}">${head.is_free ? 'Grátis' : 'Alunos'}</span>
     <h1>${esc(head.title)}</h1>
     <div class="meta">${esc((KIND[head.kind] || KIND.resumo)[0])}${head.category ? ' · ' + esc(splitCat(head.category).filter(Boolean).join(' · ')) : ''} · ${fmtDate(head.created_at)}</div>
     ${head.description ? `<p style="font-size:18px;color:var(--ink2)">${esc(head.description)}</p>` : ''}
-    ${body}</article></div>`;
+    ${body}
+    <aside class="aviso">⚕️ ${AVISO_EDU} Material protegido por direitos autorais, de uso pessoal e intransferível: não compartilhe, revenda nem republique.</aside></article></div>`;
 }
 
 function access() {
@@ -276,7 +304,8 @@ function signup() {
     ${profileFields()}
     <label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required>
     <label for="pw">Senha (mínimo 6 caracteres)</label><input id="pw" type="password" autocomplete="new-password" minlength="6" required>
-    <label class="check"><input id="pc" type="checkbox"> <span>Li e aceito a <a href="#privacidade" target="_blank">Política de Privacidade</a> e autorizo o contato por e-mail e WhatsApp sobre o ${esc(C.siteName || 'site')}.</span></label>
+    <label class="check"><input id="pc" type="checkbox"> <span>Tenho 18 anos ou mais, li e aceito os <a href="#termos" target="_blank">Termos de Uso</a> e a <a href="#privacidade" target="_blank">Política de Privacidade</a>. <b>(obrigatório)</b></span></label>
+    <label class="check"><input id="pmk" type="checkbox"> <span>Quero receber novidades e avisos do ${esc(C.siteName || 'site')} por WhatsApp e e-mail. (opcional, pode cancelar quando quiser)</span></label>
     <button class="btn pri" style="width:100%;margin-top:18px" type="submit">Criar conta</button>
     <div id="m"></div>
     <p style="font-size:15px;margin-bottom:0"><a href="#entrar">Já tenho conta</a></p>
@@ -284,11 +313,28 @@ function signup() {
   bindTel();
   $('#f').addEventListener('submit', async e => {
     e.preventDefault(); const m = $('#m'); const p = readProfile(); const email = $('#em').value.trim().toLowerCase(); const pw = $('#pw').value;
-    const erro = checkProfile(p) || (!/^\S+@\S+\.\S+$/.test(email) ? 'Digite um e-mail válido.' : pw.length < 6 ? 'A senha precisa ter pelo menos 6 caracteres.' : !$('#pc').checked ? 'Para criar a conta, aceite a Política de Privacidade.' : '');
-    if (erro) { m.className = 'msg err'; m.textContent = erro; return; }
-    try { await api.signUp(email, pw, { ...p, consent: true }); m.className = 'msg'; m.textContent = 'Conta criada! 🎉 Confirme pelo link que enviamos ao seu e-mail e depois entre.'; e.submitter.disabled = true; }
-    catch (err) { m.className = 'msg err'; m.textContent = traduz(err); }
+    const erro = checkProfile(p) || (!/^\S+@\S+\.\S+$/.test(email) ? 'Digite um e-mail válido.' : pw.length < 6 ? 'A senha precisa ter pelo menos 6 caracteres.' : !$('#pc').checked ? 'Para criar a conta, confirme que tem 18 anos ou mais e aceite os Termos e a Política de Privacidade.' : '');
+    if (erro) { SND('error'); m.className = 'msg err'; m.textContent = erro; return; }
+    e.submitter.disabled = true; m.className = 'msg'; m.textContent = 'Criando sua conta…';
+    try { await api.signUp(email, pw, { ...p, consent: true, marketing: $('#pmk').checked, termos_versao: C.termosVersao || '', aceite_em: new Date().toISOString() }); boasVindas(p, email); }
+    catch (err) { e.submitter.disabled = false; SND('error'); m.className = 'msg err'; m.textContent = traduz(err); }
   });
+}
+
+function boasVindas(p, email) {
+  SND('success'); setTimeout(() => SND('brand'), 450); confete(90);
+  app.innerHTML = `<div class="wrap"><div class="box wide welcome">
+    <div class="wstk">${['baby', 'heart', 'steth', 'pill', 'brain'].map(k => `<span>${STK[k]}</span>`).join('')}</div>
+    <span class="pill">🎉 conta criada</span>
+    <h1>Bem-vindo(a) ao <mark>${esc(C.siteName || '')}</mark>, ${esc(primeiro(p.nome))}!</h1>
+    <p class="lead">Que bom ter você na galera. Falta só um passo:</p>
+    <ol class="wsteps">
+      <li><b>Abra seu e-mail</b><span>${esc(email)} · confira também o spam e as promoções</span></li>
+      <li><b>Toque no link de confirmação</b><span>que acabamos de enviar</span></li>
+      <li><b>Pronto!</b><span>você volta para cá já logado(a) e pode começar a estudar</span></li>
+    </ol>
+    <a class="btn pri" href="#entrar" style="width:100%">Já confirmei, quero entrar →</a>
+  </div></div>`;
 }
 
 async function perfil() {
@@ -322,28 +368,68 @@ async function perfil() {
   $('#out').addEventListener('click', async () => { await api.signOut(); location.hash = ''; });
   $('#pfm').addEventListener('submit', async e => {
     e.preventDefault(); const m = $('#pm'); const np = readProfile(); const erro = checkProfile(np);
-    if (erro) { m.className = 'msg err'; m.textContent = erro; return; }
-    try { await api.saveProfile(np); await refreshAuth(); perfil(); } catch (err) { m.className = 'msg err'; m.textContent = traduz(err); }
+    if (erro) { SND('error'); m.className = 'msg err'; m.textContent = erro; return; }
+    try { await api.saveProfile(np); await refreshAuth(); SND('success'); toast('<div><b>Perfil salvo ✅</b></div>', 1800); perfil(); } catch (err) { SND('error'); m.className = 'msg err'; m.textContent = traduz(err); }
   });
 }
 
 function privacidade() {
   const nome = esc(C.siteName || 'este site');
-  app.innerHTML = `<div class="wrap page"><a class="back" href="#">← Voltar</a><article class="doc prose">
+  app.innerHTML = `<div class="wrap page"><a class="back" href="#">← Voltar</a><article class="doc prose legal">
     <h1>Política de Privacidade</h1>
-    <p>Esta política explica como o ${nome} trata os seus dados pessoais.</p>
-    <h2>Quais dados coletamos</h2><ul><li>Nome, e-mail, faculdade, semestre de ingresso, formatura prevista e telefone, informados por você no cadastro.</li><li>Dados de acesso à conta (login), necessários para liberar os materiais.</li></ul>
-    <h2>Para que usamos</h2><ul><li>Criar e manter a sua conta e liberar o acesso aos materiais.</li><li>Falar com você sobre a sua conta, pagamentos e novidades do ${nome}, por e-mail ou WhatsApp.</li></ul>
-    <h2>Com quem compartilhamos</h2><p>Os dados ficam guardados em provedor de banco de dados contratado para operar o site. Não vendemos nem cedemos os seus dados a terceiros para fins de publicidade.</p>
-    <h2>Seus direitos</h2><p>Você pode ver e corrigir seus dados em <b>Perfil</b> a qualquer momento e pode pedir a exclusão da conta ou dos seus dados${C.whatsapp ? ' pelo WhatsApp de contato' : ''}.</p>
-    <h2>Segurança</h2><p>Os materiais e os dados ficam protegidos por login e regras de acesso no servidor.</p>
+    <p class="meta">Versão ${esc(C.termosVersao || '')}</p>
+    <h2>1. Quem é o responsável pelos seus dados</h2>
+    <p>O controlador dos dados é ${fill(EMP.nome, 'nome completo ou razão social')}, ${fill(EMP.documento, 'CPF ou CNPJ')}, com endereço em ${fill(EMP.endereco, 'endereço')}. Canal para assuntos de privacidade: ${fill(EMP.email, 'e-mail de contato')}.</p>
+    <h2>2. Quais dados coletamos</h2>
+    <ul><li><b>Cadastro:</b> nome, e-mail, faculdade, semestre de ingresso, formatura prevista e telefone.</li><li><b>Conta e acesso:</b> data de cadastro, aceite destes termos (data e versão), situação do acesso e registros técnicos de login.</li><li><b>Preferências no seu aparelho:</b> o site guarda no navegador a sua sessão de login e se os sons estão ligados. Não usamos cookies de publicidade.</li></ul>
+    <h2>3. Para que usamos e com qual base legal (LGPD, Lei 13.709/2018)</h2>
+    <ul><li><b>Criar a conta, liberar e controlar o acesso aos materiais:</b> execução do contrato (art. 7º, V).</li><li><b>Atendimento, avisos sobre a conta e cobrança:</b> execução do contrato e legítimo interesse (art. 7º, V e IX).</li><li><b>Novidades e divulgação por WhatsApp/e-mail:</b> somente se você marcar essa opção, com base no seu consentimento (art. 7º, I), que pode ser retirado a qualquer momento.</li><li><b>Cumprir obrigações legais e exercer direitos em processos:</b> art. 7º, II e VI.</li></ul>
+    <h2>4. Com quem compartilhamos</h2>
+    <p>Com fornecedores necessários para o site funcionar, como hospedagem, banco de dados e, se houver, plataforma de pagamento, que podem armazenar dados em servidores fora do Brasil, com salvaguardas contratuais. Não vendemos seus dados nem os cedemos para publicidade de terceiros. Podemos fornecê-los a autoridades quando a lei exigir.</p>
+    <h2>5. Por quanto tempo guardamos</h2>
+    <p>Enquanto a conta estiver ativa e, depois, pelo prazo necessário para cumprir obrigações legais e para a defesa em eventuais processos. Registros de acesso podem ser guardados pelo prazo previsto no Marco Civil da Internet (Lei 12.965/2014).</p>
+    <h2>6. Seus direitos (art. 18 da LGPD)</h2>
+    <p>Você pode confirmar se tratamos seus dados, acessá-los, corrigi-los (inclusive pela página <b>Perfil</b>), pedir anonimização, portabilidade ou eliminação, saber com quem compartilhamos e revogar o consentimento. Basta escrever para ${fill(EMP.email, 'e-mail de contato')}${C.whatsapp ? ' ou chamar no WhatsApp de contato' : ''}. Você também pode reclamar à ANPD.</p>
+    <h2>7. Segurança</h2>
+    <p>Usamos login com senha, conexão criptografada e regras de acesso no servidor. Nenhum sistema é 100% invulnerável; se houver incidente relevante, avisaremos você e a ANPD na forma da lei.</p>
+    <h2>8. Alterações</h2>
+    <p>Esta política pode ser atualizada. Mudanças relevantes serão avisadas no site ou por e-mail.</p>
+  </article></div>`;
+}
+
+function termos() {
+  const nome = esc(C.siteName || 'este site');
+  app.innerHTML = `<div class="wrap page"><a class="back" href="#">← Voltar</a><article class="doc prose legal">
+    <h1>Termos de Uso</h1>
+    <p class="meta">Versão ${esc(C.termosVersao || '')}</p>
+    <h2>1. Quem somos</h2>
+    <p>O ${nome} é oferecido por ${fill(EMP.nome, 'nome completo ou razão social')}, ${fill(EMP.documento, 'CPF ou CNPJ')}, ${fill(EMP.endereco, 'endereço')}, contato ${fill(EMP.email, 'e-mail de contato')}${C.whatsapp ? ' e WhatsApp de contato' : ''}.</p>
+    <h2>2. O que é o serviço</h2>
+    <p>Plataforma de <b>materiais de estudo</b> (resumos, videoaulas, PDFs e links) para estudantes de medicina. O conteúdo é <b>educacional</b>: não é consulta, não substitui livros-texto, diretrizes, protocolos oficiais, a orientação de professores e preceptores nem a avaliação médica individual. Não o utilize para autodiagnóstico, automedicação ou como única base para condutas com pacientes. Buscamos manter o conteúdo correto e atualizado, mas a medicina muda; confira sempre as fontes oficiais. Não garantimos aprovação em provas, residência ou concursos.</p>
+    <h2>3. Cadastro e conta</h2>
+    <p>Para se cadastrar é preciso ter 18 anos ou mais e informar dados verdadeiros. A conta é <b>pessoal e intransferível</b>: não compartilhe login e senha. Você é responsável pelo uso da sua conta.</p>
+    <h2>4. Acesso, preço e pagamento</h2>
+    <p>Parte do conteúdo é gratuita; o restante exige acesso liberado, pelo prazo contratado. Preço, prazo e forma de pagamento são informados antes da compra${C.price ? ` (atualmente: ${esc(C.price)})` : ''}. O acesso pode levar algum tempo para ser liberado após a confirmação do pagamento.</p>
+    <h2>5. Direito de arrependimento</h2>
+    <p>Como a contratação é feita pela internet, você pode desistir em até <b>7 dias</b> a contar da contratação ou da liberação do acesso e receber de volta os valores pagos (art. 49 do Código de Defesa do Consumidor). Basta pedir pelos canais de contato.</p>
+    <h2>6. Direitos autorais e uso permitido</h2>
+    <p>Todo o conteúdo (textos, resumos, vídeos, imagens, ilustrações, marca e layout) é protegido pela Lei 9.610/1998 e pertence ao ${nome} ou a seus autores. O acesso é uma <b>licença de uso pessoal, não exclusiva e intransferível</b>, só para os seus estudos. É proibido copiar, gravar a tela, baixar para redistribuir, revender, compartilhar em grupos, drives ou redes sociais ou republicar o conteúdo, no todo ou em parte. Os materiais podem exibir o seu e-mail como marca d'água para coibir vazamentos.</p>
+    <h2>7. Condutas proibidas e suspensão</h2>
+    <p>É proibido compartilhar a conta, tentar burlar o controle de acesso, usar robôs para extrair conteúdo e publicar dados de pacientes. Havendo violação, o acesso pode ser suspenso ou cancelado, depois de aviso e oportunidade de explicação, salvo em caso de violação grave, sem prejuízo das medidas legais cabíveis.</p>
+    <h2>8. Disponibilidade</h2>
+    <p>Trabalhamos para manter o site no ar, mas podem ocorrer interrupções para manutenção ou por falhas de terceiros, como hospedagem e internet. Conteúdos podem ser atualizados, reorganizados ou substituídos.</p>
+    <h2>9. Privacidade</h2>
+    <p>O tratamento de dados pessoais segue a <a href="#privacidade">Política de Privacidade</a>.</p>
+    <h2>10. Alterações e foro</h2>
+    <p>Estes termos podem ser atualizados, com aviso no site; a versão vigente fica sempre nesta página. Aplica-se a lei brasileira, inclusive o Código de Defesa do Consumidor. Fica assegurado ao consumidor o foro do seu domicílio.</p>
   </article></div>`;
 }
 
 function login(mode = 'in') {
   const t = { in: ['Entrar', 'Entrar'], up: ['Criar conta', 'Criar conta'], reset: ['Recuperar senha', 'Enviar link'] }[mode];
   app.innerHTML = `<div class="wrap"><form class="box" id="f" novalidate>
-    <h1>${t[0]}</h1>
+    ${mode === 'in' ? `<div class="wstk sm">${['heart', 'steth', 'pill'].map(k => `<span>${STK[k]}</span>`).join('')}</div><span class="pill">👋 que bom te ver de novo</span>` : ''}
+    <h1 ${mode === 'in' ? 'style="margin-top:12px"' : ''}>${mode === 'in' ? 'Bem-vindo(a) de volta!' : t[0]}</h1>
     <label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required>
     ${mode === 'reset' ? '' : `<label for="pw">Senha</label><input id="pw" type="password" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}" minlength="6" required>`}
     <button class="btn pri" style="width:100%;margin-top:18px" type="submit">${t[1]}</button>
@@ -353,10 +439,10 @@ function login(mode = 'in') {
   $('#f').addEventListener('submit', async e => {
     e.preventDefault(); const m = $('#m'); const email = $('#em').value.trim(); const pw = $('#pw')?.value;
     try {
-      if (mode === 'in') { await api.signIn(email, pw); await refreshAuth(); location.hash = S.admin ? 'admin' : ''; }
+      if (mode === 'in') { await api.signIn(email, pw); await refreshAuth(); boasVindasDeVolta(); location.hash = S.admin ? 'admin' : ''; }
       else if (mode === 'up') { await api.signUp(email, pw); m.className = 'msg'; m.textContent = 'Conta criada. Confirme pelo link enviado ao seu e-mail e depois entre.'; }
       else { await api.reset(email); m.className = 'msg'; m.textContent = 'Se o e-mail estiver cadastrado, você vai receber um link para criar uma nova senha.'; }
-    } catch (err) { m.className = 'msg err'; m.textContent = traduz(err); }
+    } catch (err) { SND('error'); m.className = 'msg err'; m.textContent = traduz(err); }
   });
 }
 function newPassword() {
@@ -479,11 +565,13 @@ async function adminMembers() {
 async function route() {
   const h = location.hash.slice(1);
   window.scrollTo(0, 0);
+  app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
   if (h.startsWith('m-')) return material(h.slice(2));
   if (h === 'entrar') return S.user ? perfil() : login('in');
   if (h === 'criar') return signup();
   if (h === 'perfil') return perfil();
   if (h === 'privacidade') return privacidade();
+  if (h === 'termos') return termos();
   if (h === 'recuperar') return login('reset');
   if (h === 'senha') return newPassword();
   if (h === 'acesso') return access();
@@ -493,6 +581,8 @@ async function route() {
   if (h === 'lista') $('#lista')?.scrollIntoView();
 }
 addEventListener('hashchange', route);
-api.onAuth(async ev => { await refreshAuth(); if (ev === 'PASSWORD_RECOVERY') location.hash = 'senha'; else if (/access_token|type=/.test(location.hash)) location.hash = ''; });
+const veioDaConfirmacao = /type=(signup|magiclink|email)/.test(location.hash);
+api.onAuth(async ev => { await refreshAuth(); if (ev === 'PASSWORD_RECOVERY') location.hash = 'senha';
+  else if (/access_token|type=/.test(location.hash)) { location.hash = ''; if (veioDaConfirmacao && S.user) { SND('success'); confete(90); toast(`<span class="tstk">${STK.baby}</span><div><b>E-mail confirmado! Bem-vindo(a)${S.profile?.nome ? ', ' + esc(primeiro(S.profile.nome)) : ''} 🎉</b><small>Sua conta está pronta. Bora estudar!</small></div>`, 4200); } } });
 refreshAuth().then(route);
 }

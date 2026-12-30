@@ -48,6 +48,16 @@ window.CONFIG = {
     ]
   },
 
+  // IDENTIFICAÇÃO DO RESPONSÁVEL: aparece nos Termos de Uso, na Política de Privacidade e no rodapé.
+  // Preencha antes de divulgar (exigido no comércio eletrônico: Decreto 7.962/2013, art. 2º).
+  empresa: {
+    nome: '',        // nome completo ou razão social
+    documento: '',   // ex.: 'CNPJ 00.000.000/0001-00' ou 'CPF 000.000.000-00'
+    endereco: '',    // endereço físico
+    email: ''        // e-mail de contato e privacidade
+  },
+  termosVersao: '30/12/2026',
+
   // Acesso pago: link de pagamento (ex.: Mercado Pago) e WhatsApp para enviar o comprovante.
   // Deixe payLink vazio se ainda não for cobrar.
   price: '',        // ex.: 'R$ 29,90 por mês' (aparece no botão de acesso; vazio = não mostra)
