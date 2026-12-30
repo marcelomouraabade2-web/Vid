@@ -33,13 +33,21 @@ const SK = {
 };
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const THEMES = [
-  { m: /ginec|obstet|^go$|materno/, sk: ['pregnant', 'uterus', 'ultrasound', 'flower'], bg: '#ffd6ea', tag: 'Do pré-natal ao parto, com todo cuidado 🤰' },
+  // abas grandes
+  { m: /^internato/, sk: ['mask', 'steth', 'baby', 'pregnant', 'syringe'], bg: '#fff1b8', tag: 'Plantão, rodízio e muita prática 🏥' },
+  { m: /^ciclo clinic/, sk: ['steth', 'heart', 'lungs', 'thermo', 'scalpel'], bg: '#ffe4ef', tag: 'Hora de juntar a teoria com o paciente 🩺' },
+  { m: /^ciclo basic/, sk: ['micro', 'dna', 'cell', 'pill'], bg: '#efffcc', tag: 'A base que faz todo o resto fazer sentido 🔬' },
+  // disciplinas
+  { m: /ginec|obstet|mastolog|materno/, sk: ['pregnant', 'uterus', 'ultrasound', 'flower'], bg: '#ffd6ea', tag: 'Do pré-natal ao parto, com todo cuidado 🤰' },
   { m: /pediat|neonat|puericult|crianc/, sk: ['baby', 'kid', 'bottle', 'rattle', 'duck'], bg: '#d8f3ff', tag: 'Dos primeiros dias à adolescência 👶' },
-  { m: /clinica|cardio|semio|pneumo|nefro|endocr|gastro|infecto|hemato|reumato|neuro/, sk: ['heart', 'steth', 'lungs', 'thermo'], bg: '#ffe4ef', tag: 'O coração da medicina (literalmente) 🫀' },
-  { m: /cirurg|trauma|ortop|urolog/, sk: ['scalpel', 'mask', 'bandaid', 'sparkle'], bg: '#dff6ff', tag: 'Bisturi na mão e raciocínio afiado 🔪' },
-  { m: /basico|fisiolog|anatom|bioquim|histolog|embriol|farmaco|patolog|microbio|parasit|imuno/, sk: ['micro', 'dna', 'cell', 'pill'], bg: '#efffcc', tag: 'A base que faz todo o resto fazer sentido 🔬' },
-  { m: /prevent|epidem|sus|bioest|saude colet/, sk: ['shield', 'syringe', 'chart', 'sparkle'], bg: '#e3f7ff', tag: 'Prevenir, vacinar e entender os números 💉' },
-  { m: /psiq|mental|psico/, sk: ['brain', 'chat', 'flower', 'star'], bg: '#ece5ff', tag: 'Mente também é corpo 🧠' }
+  { m: /urgenc|emergenc|intensiv|uti|plantao|suporte basico|socorro/, sk: ['heart', 'syringe', 'thermo', 'bandaid'], bg: '#ffe1d6', tag: 'Calma, ABCDE e bora 🚑' },
+  { m: /neurolog|neuroanat/, sk: ['brain', 'sparkle', 'star', 'dna'], bg: '#ece5ff', tag: 'Sinapses a todo vapor ⚡' },
+  { m: /cirurg|trauma|ortop|urolog|anestes|otorrino|oftalmo|coloprocto|neurocir/, sk: ['scalpel', 'mask', 'bandaid', 'sparkle'], bg: '#dff6ff', tag: 'Bisturi na mão e raciocínio afiado 🔪' },
+  { m: /psiq|mental|psico/, sk: ['brain', 'chat', 'flower', 'star'], bg: '#ece5ff', tag: 'Mente também é corpo 🧠' },
+  { m: /clinica medica|cardio|semio|propedeut|pneumo|nefro|endocr|gastro|hepato|infecto|hemato|reumato|dermato|onco|geriatr|alergia|nutro|paliativ|imagem|laborat/, sk: ['heart', 'steth', 'lungs', 'thermo'], bg: '#ffe4ef', tag: 'O coração da medicina (literalmente) 🫀' },
+  { m: /prevent|epidem|coletiva|familia|primaria|bioest|trabalho|evidenc|metodolog/, sk: ['shield', 'syringe', 'chart', 'sparkle'], bg: '#e3f7ff', tag: 'Prevenir, cuidar da comunidade e entender os números 📊' },
+  { m: /anatom|histolog|embriol|celular|bioquim|biofis|fisiolog|genetic|imuno|microbio|parasit|patolog|farmaco/, sk: ['micro', 'dna', 'cell', 'pill'], bg: '#efffcc', tag: 'A base que faz todo o resto fazer sentido 🔬' },
+  { m: /etica|legal|antropolog|sociolog|habilidad|residencia|eletivo|prescric/, sk: ['chat', 'star', 'sparkle', 'heart'], bg: '#fff3c4', tag: 'Medicina também é gente ✨' }
 ];
 const DEF = { sk: ['heart', 'pill', 'star', 'sparkle'], bg: '#fff3c4', tag: 'Bora estudar ✨' };
 window.STK = SK;

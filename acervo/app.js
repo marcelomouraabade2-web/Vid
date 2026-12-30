@@ -20,6 +20,22 @@ const splitCat = c => { const [a, d] = String(c || '').split(SEP); return [a || 
 const catLabel = c => { const [a, d] = splitCat(c); return d || a; };
 const areaColor = a => { const i = Object.keys(AREAS).indexOf(a); return i >= 0 ? PAL[i % PAL.length] : catColor(a); };
 const cardSticker = i => { const [a, d] = splitCat(i.category); let t = themeOf(d); if (!t.m) t = themeOf(a); let h = 0; for (const ch of String(i.id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return STK[t.sk[h % t.sk.length]]; };
+const iniciais = n => String(n || '?').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase() || '?';
+const semAtual = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() < 6 ? 1 : 2]; };
+const periodo = ing => { const m = String(ing || '').match(/(\d{4})\.(\d)/); if (!m) return ''; const [y, s] = semAtual(); const p = (y - +m[1]) * 2 + (s - +m[2]) + 1; return p < 1 ? 'começa em breve' : p > 12 ? 'formado(a) 🎓' : `${p}º período`; };
+const fmtSem = v => { const m = String(v || '').match(/(\d{4})\.(\d)/); return m ? `${m[2]}º sem. ${m[1]}` : ''; };
+const maskTel = v => { const d = v.replace(/\D/g, '').slice(0, 11); if (d.length <= 2) return d ? `(${d}` : ''; if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`; if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`; return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`; };
+const telWa = t => { const d = String(t || '').replace(/\D/g, ''); return d.length >= 10 ? `https://wa.me/55${d}` : ''; };
+const semSelect = (id, val, from, to) => { const [vy, vs] = String(val || '').split('.'); const ys = []; for (let y = from; y <= to; y++) ys.push(y); return `<div class="semsel"><select id="${id}_s" aria-label="Semestre"><option value="">sem.</option><option value="1" ${vs === '1' ? 'selected' : ''}>1º sem.</option><option value="2" ${vs === '2' ? 'selected' : ''}>2º sem.</option></select><select id="${id}_y" aria-label="Ano"><option value="">ano</option>${ys.map(y => `<option ${String(y) === vy ? 'selected' : ''}>${y}</option>`).join('')}</select></div>`; };
+const semVal = id => { const y = $('#' + id + '_y').value, s = $('#' + id + '_s').value; return y && s ? `${y}.${s}` : ''; };
+const profileFields = (p = {}) => { const Y = new Date().getFullYear(); return `
+    <label for="pn">Nome completo</label><input id="pn" type="text" autocomplete="name" required value="${esc(p.nome || '')}">
+    <label for="pf">Onde você estuda (faculdade)</label><input id="pf" type="text" autocomplete="organization" required value="${esc(p.faculdade || '')}" placeholder="Ex.: Universidade Federal do Espírito Santo">
+    <div class="row"><div><label>Ingresso</label>${semSelect('pi', p.ingresso, Y - 12, Y + 1)}</div><div><label>Formatura prevista</label>${semSelect('pg', p.formatura, Y - 2, Y + 9)}</div></div>
+    <label for="pt">Telefone / WhatsApp</label><input id="pt" type="tel" inputmode="tel" autocomplete="tel" required value="${esc(p.telefone || '')}" placeholder="(27) 99999-9999">`; };
+const readProfile = () => ({ nome: $('#pn').value.trim(), faculdade: $('#pf').value.trim(), ingresso: semVal('pi'), formatura: semVal('pg'), telefone: $('#pt').value.trim() });
+const checkProfile = p => !p.nome ? 'Preencha seu nome.' : !p.faculdade ? 'Diga onde você estuda.' : !p.ingresso ? 'Escolha o semestre e o ano de ingresso.' : !p.formatura ? 'Escolha a formatura prevista.' : p.telefone.replace(/\D/g, '').length < 10 ? 'Confira o telefone com DDD.' : '';
+const bindTel = () => $('#pt')?.addEventListener('input', e => { e.target.value = maskTel(e.target.value); });
 const fmtDate = d => d ? new Date(d).toLocaleDateString('pt-BR') : '';
 const waLink = () => C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(C.whatsMsg || '')}` : '';
 
@@ -55,7 +71,20 @@ if (!DEMO) {
     deleteMember: async email => must(await sb.from('members').delete().eq('email', email)),
     fileUrl: async path => must(await sb.storage.from('materiais').createSignedUrl(path, 3600)).signedUrl,
     signIn: async (email, password) => must(await sb.auth.signInWithPassword({ email, password })),
-    signUp: async (email, password) => must(await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname } })),
+    signUp: async (email, password, meta) => must(await sb.auth.signUp({ email, password, options: { data: meta || {}, emailRedirectTo: location.origin + location.pathname } })),
+    profile: async () => {
+      const u = (await sb.auth.getUser()).data.user; if (!u) return null;
+      const { data, error } = await sb.from('profiles').select('*').eq('id', u.id).maybeSingle();
+      if (error) { if (/profiles|schema cache|does not exist/i.test(error.message)) return { ...(u.user_metadata || {}), email: u.email, _semTabela: true }; throw error; }
+      return data || { ...(u.user_metadata || {}), email: u.email };
+    },
+    saveProfile: async p => {
+      const u = (await sb.auth.getUser()).data.user;
+      must(await sb.from('profiles').upsert({ ...p, id: u.id, email: u.email.toLowerCase(), updated_at: new Date().toISOString() }));
+      await sb.auth.updateUser({ data: p });
+    },
+    myAccess: async () => { const u = (await sb.auth.getUser()).data.user; return must(await sb.from('members').select('*').eq('email', u.email.toLowerCase()).maybeSingle()); },
+    profiles: async () => must(await sb.from('profiles').select('*').order('created_at', { ascending: false })),
     reset: async email => must(await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname + '#senha' })),
     newPassword: async password => must(await sb.auth.updateUser({ password })),
     signOut: async () => sb.auth.signOut()
@@ -64,18 +93,23 @@ if (!DEMO) {
   $('#demo').hidden = false;
   const now = Date.now();
   let mats = [
-    { id: 'd1', title: 'Insuficiência cardíaca: classificação e manejo', category: 'Clínica Médica › Cardiologia', kind: 'resumo', description: 'Classificação NYHA e ACC/AHA, sinais clínicos e pilares do tratamento.', body: '## Pontos-chave\n\n- Exemplo de resumo em texto.\n- Aceita **negrito**, listas, tabelas e imagens.\n\n> Dica: escreva em Markdown no painel do administrador.', is_free: true, published: true, created_at: now },
-    { id: 'd2', title: 'Semiologia do tórax', category: 'Clínica Médica › Semiologia', kind: 'video', description: 'Inspeção, palpação, percussão e ausculta.', video_url: '', is_free: false, published: true, created_at: now - 864e5 },
+    { id: 'd1', title: 'Insuficiência cardíaca: classificação e manejo', category: 'Ciclo Clínico › Cardiologia', kind: 'resumo', description: 'Classificação NYHA e ACC/AHA, sinais clínicos e pilares do tratamento.', body: '## Pontos-chave\n\n- Exemplo de resumo em texto.\n- Aceita **negrito**, listas, tabelas e imagens.\n\n> Dica: escreva em Markdown no painel do administrador.', is_free: true, published: true, created_at: now },
+    { id: 'd2', title: 'Semiologia do tórax', category: 'Ciclo Clínico › Semiologia e Propedêutica', kind: 'video', description: 'Inspeção, palpação, percussão e ausculta.', video_url: '', is_free: false, published: true, created_at: now - 864e5 },
     { id: 'd3', title: 'Antibióticos: mapa de espectro', category: 'Ciclo Básico › Farmacologia', kind: 'pdf', description: 'Tabela-resumo para revisão rápida.', is_free: false, published: true, created_at: now - 2 * 864e5 },
     { id: 'd4', title: 'Helmintíases: nematódeos e platelmintos', category: 'Ciclo Básico › Parasitologia', kind: 'resumo', description: 'Ciclos, clínica e tratamento.', body: 'Conteúdo de exemplo.', is_free: false, published: true, created_at: now - 3 * 864e5 },
     { id: 'd5', title: 'Fisiologia cardíaca: ciclo e débito', category: 'Ciclo Básico › Fisiologia', kind: 'video', description: 'Pré-carga, pós-carga e contratilidade sem decoreba.', is_free: true, published: true, created_at: now - 4 * 864e5 },
-    { id: 'd6', title: 'Bronquiolite na emergência', category: 'Pediatria › Pneumopediatria', kind: 'resumo', description: 'Quando internar, o que fazer e o que não fazer.', body: 'Conteúdo de exemplo.', is_free: false, published: true, created_at: now - 5 * 864e5 },
-    { id: 'd7', title: 'Abdome agudo: como não se perder', category: 'Cirurgia › Cirurgia Geral', kind: 'pdf', description: 'Fluxograma de abordagem.', is_free: false, published: true, created_at: now - 6 * 864e5 },
-    { id: 'd8', title: 'Pré-natal de baixo risco', category: 'Ginecologia e Obstetrícia › Obstetrícia', kind: 'resumo', description: 'Consultas, exames por trimestre e suplementação.', body: 'Conteúdo de exemplo.', is_free: true, published: true, created_at: now - 7 * 864e5 },
-    { id: 'd9', title: 'Sangramento uterino anormal', category: 'Ginecologia e Obstetrícia › Ginecologia', kind: 'video', description: 'PALM-COEIN sem decoreba.', is_free: false, published: true, created_at: now - 8 * 864e5 },
-    { id: 'd10', title: 'Marcos do desenvolvimento', category: 'Pediatria › Puericultura', kind: 'pdf', description: 'Do sorriso social aos primeiros passos.', is_free: false, published: true, created_at: now - 9 * 864e5 }
+    { id: 'd6', title: 'Bronquiolite na emergência', category: 'Internato › Pediatria', kind: 'resumo', description: 'Quando internar, o que fazer e o que não fazer.', body: 'Conteúdo de exemplo.', is_free: false, published: true, created_at: now - 5 * 864e5 },
+    { id: 'd7', title: 'Abdome agudo: como não se perder', category: 'Internato › Cirurgia Geral', kind: 'pdf', description: 'Fluxograma de abordagem.', is_free: false, published: true, created_at: now - 6 * 864e5 },
+    { id: 'd8', title: 'Pré-natal de baixo risco', category: 'Ciclo Clínico › Obstetrícia', kind: 'resumo', description: 'Consultas, exames por trimestre e suplementação.', body: 'Conteúdo de exemplo.', is_free: true, published: true, created_at: now - 7 * 864e5 },
+    { id: 'd9', title: 'Sangramento uterino anormal', category: 'Ciclo Clínico › Ginecologia', kind: 'video', description: 'PALM-COEIN sem decoreba.', is_free: false, published: true, created_at: now - 8 * 864e5 },
+    { id: 'd10', title: 'Marcos do desenvolvimento', category: 'Ciclo Clínico › Pediatria', kind: 'pdf', description: 'Do sorriso social aos primeiros passos.', is_free: false, published: true, created_at: now - 9 * 864e5 }
   ];
-  let mem = [{ email: 'aluno@exemplo.com', nome: 'Aluno de exemplo', expires_at: null, created_at: now }];
+  let mem = [{ email: 'ana.souza@exemplo.com', nome: 'Ana Souza', expires_at: '2027-03-30', created_at: now }];
+  let profs = [
+    { id: 'p0', email: 'admin@exemplo.com', nome: 'Admin Med por Gen Z', faculdade: 'Universidade de Exemplo', ingresso: '2022.1', formatura: '2027.2', telefone: '(27) 99999-0000', created_at: now },
+    { id: 'p1', email: 'ana.souza@exemplo.com', nome: 'Ana Souza', faculdade: 'Faculdade de Medicina Exemplo', ingresso: '2024.1', formatura: '2029.2', telefone: '(27) 98888-1111', created_at: now - 864e5 },
+    { id: 'p2', email: 'joao.lima@exemplo.com', nome: 'João Lima', faculdade: 'Universidade Federal Exemplo', ingresso: '2023.2', formatura: '2029.1', telefone: '(21) 97777-2222', created_at: now - 2 * 864e5 }
+  ];
   let logged = false; const subs = [];
   const fire = () => subs.forEach(f => f());
   api = {
@@ -92,14 +126,19 @@ if (!DEMO) {
     deleteMember: async email => { mem = mem.filter(x => x.email !== email); },
     fileUrl: async () => '',
     signIn: async () => { logged = true; fire(); }, signUp: async () => { logged = true; fire(); },
+    profile: async () => logged ? profs[0] : null,
+    saveProfile: async p => { profs[0] = { ...profs[0], ...p }; },
+    myAccess: async () => null,
+    profiles: async () => profs,
     reset: async () => {}, newPassword: async () => {}, signOut: async () => { logged = false; fire(); }
   };
 }
 
 // ───────── estado ─────────
-const S = { user: null, admin: false, member: false, area: 'Todas', disc: '', q: '' };
+const S = { user: null, admin: false, member: false, profile: null, area: 'Todas', disc: '', q: '' };
 async function refreshAuth() {
   S.user = await api.user().catch(() => null);
+  S.profile = S.user ? await api.profile().catch(() => null) : null;
   S.admin = S.user ? await api.isAdmin().catch(() => false) : false;
   S.member = S.user ? await api.isMember().catch(() => false) : false;
   renderNav();
@@ -110,10 +149,9 @@ function renderNav() {
   $('#nav').innerHTML = [
     `<a class="btn sm" href="#">Materiais</a>`,
     S.admin ? `<a class="btn sm dark" href="#admin">Painel</a>` : '',
-    S.user ? `<button class="btn sm" id="out" type="button">Sair</button>` : `<a class="btn sm pri" href="#entrar">Entrar</a>`
+    S.user ? `<a class="avatar" href="#perfil" title="Meu perfil" style="--cc:${catColor(S.user.email)}"><span>${esc(iniciais(S.profile?.nome || S.user.email))}</span><b>Perfil</b></a>` : `<a class="btn sm pri" href="#entrar">Entrar</a>`
   ].join('');
-  $('#out')?.addEventListener('click', async () => { await api.signOut(); location.hash = ''; });
-  $('#foot').innerHTML = `${esc(C.siteName || 'Acervo')} · Material de estudo · não substitui livros-texto, diretrizes nem a avaliação médica individual.`;
+  $('#foot').innerHTML = `${esc(C.siteName || 'Acervo')} · Material de estudo · não substitui livros-texto, diretrizes nem a avaliação médica individual. · <a href="#privacidade">Privacidade</a>`;
 }
 const paywall = () => `<div class="wall">
   <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ff5d4a" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -155,7 +193,7 @@ async function home() {
       <div class="note">resumo <s>chato</s><br>que cola na mente ✨</div>
     </div>
   </div>
-  <div class="marquee" aria-hidden="true"><div>${Array(2).fill(['Cardio','Neuro','Farmaco','Semiologia','Pediatria','Parasito','Clínica Médica','Cirurgia','Imuno','GO']).flat().map(t => `<span>${t}</span><i>✦</i>`).join('')}</div></div></section>
+  <div class="marquee" aria-hidden="true"><div>${Array(2).fill(['Anatomia','Fisiologia','Farmaco','Semiologia','Cardio','Neuro','Pediatria','GO','Cirurgia','Internato','Plantão']).flat().map(t => `<span>${t}</span><i>✦</i>`).join('')}</div></div></section>
   <section class="cat" id="lista"><div class="wrap">
     <div class="bar"><h2>Bora <mark>estudar</mark></h2><input class="search" id="q" type="search" placeholder="🔎 Busca aí: IC, AVC, antibiótico…" aria-label="Buscar" value="${esc(S.q)}"></div>
     <div class="tabsbar" role="tablist">${areas.map(a => `<button class="atab" role="tab" type="button" data-a="${esc(a)}" aria-selected="${a === S.area}" style="--cc:${a === 'Todas' ? '#fff' : areaColor(a)}"><span class="mini">${STK[a === 'Todas' ? 'sparkle' : themeOf(a).sk[0]]}</span>${esc(a)}<small>${a === 'Todas' ? items.length : items.filter(i => splitCat(i.category)[0] === a).length}</small></button>`).join('')}</div>
@@ -231,6 +269,77 @@ function access() {
   <li>Assim que o acesso for liberado, todos os materiais abrem para você.</li></ol></div></div>`;
 }
 
+function signup() {
+  app.innerHTML = `<div class="wrap"><form class="box wide" id="f" novalidate>
+    <span class="pill">✨ bem-vindo(a) à galera</span>
+    <h1 style="margin-top:12px">Criar conta</h1>
+    ${profileFields()}
+    <label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required>
+    <label for="pw">Senha (mínimo 6 caracteres)</label><input id="pw" type="password" autocomplete="new-password" minlength="6" required>
+    <label class="check"><input id="pc" type="checkbox"> <span>Li e aceito a <a href="#privacidade" target="_blank">Política de Privacidade</a> e autorizo o contato por e-mail e WhatsApp sobre o ${esc(C.siteName || 'site')}.</span></label>
+    <button class="btn pri" style="width:100%;margin-top:18px" type="submit">Criar conta</button>
+    <div id="m"></div>
+    <p style="font-size:15px;margin-bottom:0"><a href="#entrar">Já tenho conta</a></p>
+  </form></div>`;
+  bindTel();
+  $('#f').addEventListener('submit', async e => {
+    e.preventDefault(); const m = $('#m'); const p = readProfile(); const email = $('#em').value.trim().toLowerCase(); const pw = $('#pw').value;
+    const erro = checkProfile(p) || (!/^\S+@\S+\.\S+$/.test(email) ? 'Digite um e-mail válido.' : pw.length < 6 ? 'A senha precisa ter pelo menos 6 caracteres.' : !$('#pc').checked ? 'Para criar a conta, aceite a Política de Privacidade.' : '');
+    if (erro) { m.className = 'msg err'; m.textContent = erro; return; }
+    try { await api.signUp(email, pw, { ...p, consent: true }); m.className = 'msg'; m.textContent = 'Conta criada! 🎉 Confirme pelo link que enviamos ao seu e-mail e depois entre.'; e.submitter.disabled = true; }
+    catch (err) { m.className = 'msg err'; m.textContent = traduz(err); }
+  });
+}
+
+async function perfil() {
+  if (!S.user) { location.hash = 'entrar'; return; }
+  app.innerHTML = `<div class="wrap page"><p>Carregando…</p></div>`;
+  const p = await api.profile().catch(() => ({})) || {};
+  const acc = S.admin ? null : await api.myAccess().catch(() => null);
+  const hoje = new Date().toISOString().slice(0, 10);
+  const ativo = S.admin || (acc && (!acc.expires_at || acc.expires_at >= hoje));
+  const status = S.admin ? '<span class="tag draft">👑 Administrador</span>'
+    : ativo ? `<span class="tag free">✅ Acesso ativo${acc.expires_at ? ' até ' + new Date(acc.expires_at + 'T12:00').toLocaleDateString('pt-BR') : ''}</span>`
+    : '<a class="tag lock" href="#acesso" style="text-decoration:none">Sem acesso · liberar →</a>';
+  app.innerHTML = `<div class="wrap page"><div class="profile">
+    <div class="pcard" style="--cc:${catColor(S.user.email)}">
+      <div class="pavatar">${esc(iniciais(p.nome || S.user.email))}</div>
+      <div class="pinfo"><h1>${esc(p.nome || 'Seu perfil')}</h1>
+        <p>${p.faculdade ? '🏫 ' + esc(p.faculdade) : 'Complete seu perfil 👇'}</p>
+        <div class="pbadges">${p.ingresso ? `<span>📚 ${esc(periodo(p.ingresso))}</span>` : ''}${p.formatura ? `<span>🎓 formatura ${esc(fmtSem(p.formatura))}</span>` : ''}${status}</div>
+      </div>
+      <span class="pstk">${STK.steth}</span>
+    </div>
+    <form class="panel" id="pfm" novalidate>
+      <h2>Meus dados</h2>
+      ${p._semTabela ? '<div class="msg err">O administrador ainda precisa ativar os perfis no banco (perfil.sql). Seus dados ficam salvos na sua conta enquanto isso.</div>' : ''}
+      ${profileFields(p)}
+      <label for="pe">E-mail</label><input id="pe" type="email" value="${esc(S.user.email)}" disabled>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn pri" type="submit">Salvar</button><a class="btn" href="#senha">Trocar senha</a><button class="btn danger" type="button" id="out">Sair</button></div>
+      <div id="pm"></div>
+    </form></div></div>`;
+  bindTel();
+  $('#out').addEventListener('click', async () => { await api.signOut(); location.hash = ''; });
+  $('#pfm').addEventListener('submit', async e => {
+    e.preventDefault(); const m = $('#pm'); const np = readProfile(); const erro = checkProfile(np);
+    if (erro) { m.className = 'msg err'; m.textContent = erro; return; }
+    try { await api.saveProfile(np); await refreshAuth(); perfil(); } catch (err) { m.className = 'msg err'; m.textContent = traduz(err); }
+  });
+}
+
+function privacidade() {
+  const nome = esc(C.siteName || 'este site');
+  app.innerHTML = `<div class="wrap page"><a class="back" href="#">← Voltar</a><article class="doc prose">
+    <h1>Política de Privacidade</h1>
+    <p>Esta política explica como o ${nome} trata os seus dados pessoais.</p>
+    <h2>Quais dados coletamos</h2><ul><li>Nome, e-mail, faculdade, semestre de ingresso, formatura prevista e telefone, informados por você no cadastro.</li><li>Dados de acesso à conta (login), necessários para liberar os materiais.</li></ul>
+    <h2>Para que usamos</h2><ul><li>Criar e manter a sua conta e liberar o acesso aos materiais.</li><li>Falar com você sobre a sua conta, pagamentos e novidades do ${nome}, por e-mail ou WhatsApp.</li></ul>
+    <h2>Com quem compartilhamos</h2><p>Os dados ficam guardados em provedor de banco de dados contratado para operar o site. Não vendemos nem cedemos os seus dados a terceiros para fins de publicidade.</p>
+    <h2>Seus direitos</h2><p>Você pode ver e corrigir seus dados em <b>Perfil</b> a qualquer momento e pode pedir a exclusão da conta ou dos seus dados${C.whatsapp ? ' pelo WhatsApp de contato' : ''}.</p>
+    <h2>Segurança</h2><p>Os materiais e os dados ficam protegidos por login e regras de acesso no servidor.</p>
+  </article></div>`;
+}
+
 function login(mode = 'in') {
   const t = { in: ['Entrar', 'Entrar'], up: ['Criar conta', 'Criar conta'], reset: ['Recuperar senha', 'Enviar link'] }[mode];
   app.innerHTML = `<div class="wrap"><form class="box" id="f" novalidate>
@@ -276,7 +385,7 @@ async function adminMaterials(edit) {
     <form class="panel" id="mf" novalidate>
       <h2>${m.id ? 'Editar material' : 'Novo material'}</h2>
       <label for="mt">Título</label><input id="mt" type="text" required value="${esc(m.title)}">
-      <div class="row"><div><label for="ma">Aba (grande área)</label><input id="ma" type="text" list="areasdl" value="${esc(ma)}" placeholder="Ex.: Clínica Médica"><datalist id="areasdl">${areaList.map(c => `<option value="${esc(c)}">`).join('')}</datalist></div>
+      <div class="row"><div><label for="ma">Aba (grande área)</label><input id="ma" type="text" list="areasdl" value="${esc(ma)}" placeholder="Ex.: Ciclo Clínico"><datalist id="areasdl">${areaList.map(c => `<option value="${esc(c)}">`).join('')}</datalist></div>
       <div><label for="mc">Disciplina</label><input id="mc" type="text" list="discsdl" value="${esc(md)}" placeholder="Ex.: Cardiologia"><datalist id="discsdl"></datalist></div></div>
       <div class="row">
       <div><label for="mk">Tipo</label><select id="mk">${Object.entries(KIND).map(([k, v]) => `<option value="${k}" ${k === m.kind ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></div></div>
@@ -314,6 +423,9 @@ async function adminMaterials(edit) {
 async function adminMembers() {
   const list = await api.members().catch(e => { $('#adm').innerHTML = `<div class="msg err">${esc(traduz(e))}</div>`; return null; });
   if (!list) return;
+  let profs = await api.profiles().catch(() => null);
+  const semPerfis = profs === null; profs = profs || [];
+  const pOf = email => profs.find(p => (p.email || '').toLowerCase() === email);
   const today = new Date(); const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const plus = n => { const d = new Date(today); d.setDate(d.getDate() + n); return iso(d); };
   const active = x => !x.expires_at || x.expires_at >= iso(today);
@@ -325,10 +437,27 @@ async function adminMembers() {
       <label for="ax">Acesso até</label><input id="ax" type="date" value="${plus(30)}">
       <div class="chips" style="margin:10px 0 0">${[[30, '30 dias'], [90, '3 meses'], [365, '1 ano']].map(([n, l]) => `<button class="chip" type="button" data-n="${n}">${l}</button>`).join('')}<button class="chip" type="button" data-n="0">Sem prazo</button></div>
       <button class="btn pri" style="margin-top:18px" type="submit">Liberar</button><div id="am"></div></form>
-    <div class="panel"><h2>Alunos (${list.filter(active).length} ativos)</h2><div class="list">${list.map(x => `<div class="li"><span class="t"><b>${esc(x.nome || x.email)}</b><small>${esc(x.email)} · ${x.expires_at ? (active(x) ? 'até ' : 'venceu em ') + new Date(x.expires_at + 'T12:00').toLocaleDateString('pt-BR') : 'sem prazo'}</small></span>
+    <div class="panel"><h2>Com acesso (${list.filter(active).length} ativos)</h2><div class="list">${list.map(x => `<div class="li"><span class="t"><b>${esc(pOf(x.email)?.nome || x.nome || x.email)}</b><small>${esc(x.email)} · ${x.expires_at ? (active(x) ? 'até ' : 'venceu em ') + new Date(x.expires_at + 'T12:00').toLocaleDateString('pt-BR') : 'sem prazo'}</small></span>
       <span class="tag ${active(x) ? 'free' : 'lock'}">${active(x) ? 'Ativo' : 'Vencido'}</span>
       <button class="btn sm" type="button" data-r="${esc(x.email)}">+30 dias</button><button class="btn sm danger" type="button" data-x="${esc(x.email)}">Remover</button></div>`).join('') || '<div class="empty">Nenhum aluno liberado ainda.</div>'}</div></div>
-  </div>`;
+  </div>
+  <div class="panel" style="margin-top:24px"><div class="bar" style="margin-bottom:10px"><h2 style="margin:0 auto 0 0">Cadastrados (${profs.length})</h2><input class="search" id="cq" type="search" placeholder="Buscar nome, faculdade, telefone…" aria-label="Buscar cadastrados"></div>
+    ${semPerfis ? '<div class="msg err">Para ver os cadastros, rode o arquivo perfil.sql no Supabase (SQL Editor).</div>' : ''}
+    <div class="cads" id="cads"></div></div>`;
+  const drawCads = () => {
+    const q = ($('#cq').value || '').toLowerCase();
+    const rows = profs.filter(p => !q || `${p.nome} ${p.email} ${p.faculdade} ${p.telefone}`.toLowerCase().includes(q));
+    $('#cads').innerHTML = rows.map(p => { const em = (p.email || '').toLowerCase(); const mm = list.find(x => x.email === em); const on = mm && active(mm); return `<div class="cad">
+      <span class="cav" style="--cc:${catColor(em)}">${esc(iniciais(p.nome || em))}</span>
+      <span class="t"><b>${esc(p.nome || '(sem nome)')}</b><small>${esc(em)}</small><small>${p.faculdade ? '🏫 ' + esc(p.faculdade) : ''}${p.ingresso ? ' · 📚 ' + esc(periodo(p.ingresso)) : ''}${p.formatura ? ' · 🎓 ' + esc(fmtSem(p.formatura)) : ''}</small></span>
+      ${p.telefone ? `<a class="btn sm" href="${esc(telWa(p.telefone))}" target="_blank" rel="noopener">💬 ${esc(p.telefone)}</a>` : ''}
+      ${on ? '<span class="tag free">Ativo</span>' : `<button class="btn sm pri" type="button" data-l="${esc(em)}">Liberar 30 dias</button>`}</div>`; }).join('') || '<div class="empty">Ninguém cadastrado ainda.</div>';
+    $('#cads').querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', async () => {
+      const p = pOf(b.dataset.l);
+      try { await api.saveMember({ email: b.dataset.l, nome: p?.nome || null, expires_at: plus(30) }); adminMembers(); } catch (err) { $('#am').className = 'msg err'; $('#am').textContent = traduz(err); }
+    }));
+  };
+  drawCads(); $('#cq').addEventListener('input', drawCads);
   $('#adm').querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => { $('#ax').value = +b.dataset.n ? plus(+b.dataset.n) : ''; }));
   $('#adm').querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', async () => {
     const x = list.find(y => y.email === b.dataset.r); const base = x.expires_at && x.expires_at > iso(today) ? new Date(x.expires_at + 'T12:00') : new Date(today); base.setDate(base.getDate() + 30);
@@ -351,8 +480,10 @@ async function route() {
   const h = location.hash.slice(1);
   window.scrollTo(0, 0);
   if (h.startsWith('m-')) return material(h.slice(2));
-  if (h === 'entrar') return login('in');
-  if (h === 'criar') return login('up');
+  if (h === 'entrar') return S.user ? perfil() : login('in');
+  if (h === 'criar') return signup();
+  if (h === 'perfil') return perfil();
+  if (h === 'privacidade') return privacidade();
   if (h === 'recuperar') return login('reset');
   if (h === 'senha') return newPassword();
   if (h === 'acesso') return access();
