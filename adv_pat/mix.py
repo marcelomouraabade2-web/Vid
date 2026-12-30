@@ -71,6 +71,7 @@ for c0 in Q['coins']:
     for k in range(6): xs = tt(.4); add(sfx, (np.sin(2 * np.pi * 2637 * xs) + np.sin(2 * np.pi * 3520 * xs)) * np.exp(-xs * 14), c0 + .7 + k * .13, .05)
 xx = tt(1.0); add(sfx, flt(noise(1.0), 800) * np.exp(-xx * 4) * .6 + np.sin(2 * np.pi * 70 * xx) * np.exp(-xx * 8) * .4, Q['door'], .3)
 xx = tt(.3); add(sfx, flt(noise(.3), [1000, 6000], 'band') * np.exp(-xx * 15), Q['flip'] - .2, .2)
+xx = tt(.25); add(sfx, np.sin(2 * np.pi * 880 * xx) * np.exp(-xx * 25) + np.sin(2 * np.pi * 1320 * xx) * np.exp(-xx * 25) * (xx > .06), Q['tap'], .35)
 # ducking e soma
 e = flt(np.abs(voice), 4); e /= e.max() + 1e-9; duck = flt(1 - .55 * np.clip(e * 5, 0, 1), 2)
 out = voice + mus * duck * 1.0 + amb * duck + sfx * .9

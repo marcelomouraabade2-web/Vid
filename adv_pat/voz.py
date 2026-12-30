@@ -17,6 +17,7 @@ L = [  # (id, quem, voz, pausa antes, texto)
  ('adocao', 'narr', N, .45, 'Vale também para adoção e guarda para fins de adoção.'),
  ('futuro', 'narr', N, .35, 'E em 2028, sobe para 15 dias.'),
  ('final', 'narr', N, .8, 'O Lucas vai estar lá nos primeiros dias. Mande este vídeo para quem vai ser pai.'),
+ ('siga', 'narr', N, .5, 'E siga o arroba marcelo abade ponto a dê vê, pra conhecer seus direitos antes de precisar deles.'),
 ]
 nr = lambda x: unicodedata.normalize('NFD', re.sub(r'[^\w]', '', x.lower())).encode('ascii', 'ignore').decode()
 async def one(i, txt, v):
@@ -39,6 +40,8 @@ async def main():
             for k in range(b.size): lab[b.a + k] = toks[b.b + k]
         for (x, s, e), lb in zip(P, lab): WORDS.append({'text': lb, 'start': round(t + s - sh, 3), 'end': round(t + e - sh, 3), 'who': who, 'seg': sid})
         SEGS.append({'id': sid, 'who': who, 'start': round(t, 3), 'end': round(t + len(a) / SR, 3)}); t += len(a) / SR
+    i = next(k for k, w in enumerate(WORDS) if w['seg'] == 'siga' and nr(w['text']) == 'arroba'); j = next(k for k, w in enumerate(WORDS) if k > i and w['seg'] == 'siga' and nr(w['text']).startswith('ve'))
+    WORDS[i:j + 1] = [{**WORDS[i], 'text': '@marceloabade.adv' + (',' if WORDS[j]['text'].endswith(',') else ''), 'end': WORDS[j]['end']}]
     v = np.concatenate(out); import wave
     with wave.open('build/voz.wav', 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(v, -1, 1) * 32767).astype(np.int16).tobytes())
     json.dump(WORDS, open('build/words.json', 'w'), ensure_ascii=False); json.dump(SEGS, open('build/segs.json', 'w'), ensure_ascii=False, indent=0)

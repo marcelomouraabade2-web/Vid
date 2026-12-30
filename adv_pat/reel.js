@@ -3,7 +3,7 @@ const W = 1080, H = 1920, OFF = .5;
 const cv = document.getElementById('c'); const X = cv.getContext('2d');
 const WORDS = window.WORDS.map(w => ({ ...w, a: w.start + OFF, b: w.end + OFF }));
 const SEG = Object.fromEntries(window.SEGS.map(s => [s.id, { a: s.start + OFF, b: s.end + OFF, who: s.who }]));
-const VEND = WORDS[WORDS.length - 1].b; const TOTAL = VEND + 3.2; window.TOTAL = TOTAL;
+const VEND = WORDS[WORDS.length - 1].b; const TOTAL = VEND + 3.0; window.TOTAL = TOTAL;
 const C = { gold: '#e3b55b', gold2: '#f5d48f', text: '#f4f1ea', mute: '#9fb0c4', red: '#ef5350', green: '#4ade80', blue: '#60a5fa', pink: '#ff8fa8', ink: '#0a1628' };
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lin = (t, a, b) => cl((t - a) / (b - a));
 const eo = x => 1 - Math.pow(1 - cl(x), 3), eob = x => { x = cl(x); const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
@@ -322,7 +322,24 @@ const SC = [
     ctx.restore();
     title(ctx, 'O LUCAS VAI ESTAR LÁ.', W / 2, 330, 62, '#fff', ap(t, S('final') + .1, .6) * (1 - ap(t, tM - .5, .4)), { glow: 'rgba(255,150,80,.9)', blur: 26 });
     const m = ap(t, tM - .2, .5); if (m > 0) { title(ctx, 'MANDE PARA QUEM', W / 2, 300, 58, '#fff', m, { glow: 'rgba(255,150,80,.9)', blur: 26 }); title(ctx, 'VAI SER PAI', W / 2, 390, 96, C.gold2, ap(t, tM + .2, .5), { glow: 'rgba(255,150,80,.9)', blur: 26 }); }
-    const f = ap(t, VEND + .2, .6); if (f > 0) { ctx.save(); ctx.globalAlpha = eo(f); rr(ctx, 110, 1540, 860, 130, 22); ctx.fillStyle = 'rgba(10,16,30,.8)'; ctx.fill(); text(ctx, 'Conteúdo informativo. Dramatização.', W / 2, 1585, { s: 30, w: 600, max: 800 }); text(ctx, 'Base: Lei 15.371/2026 · vigência 1º/1/2027', W / 2, 1632, { s: 28, w: 500, c: C.mute, max: 800 }); ctx.restore(); }
+  } },
+  { id: 'siga', at: S('siga') - .35, tr: 'fade', grade: 'rgba(255,170,80,.05)', draw(ctx, t) { const tH = ws('siga', '@marceloabade.adv'), tap = tH + 1.0, tC = ws('siga', 'conhecer');
+    ctx.save(); camera(ctx, t, [[S('siga') - .35, 1.06, 540, 960], [TOTAL, 1.0, 540, 960]]);
+    let g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0e2138'); g.addColorStop(1, '#05090f'); ctx.fillStyle = g; ctx.fillRect(-100, -100, W + 200, H + 200);
+    glow(ctx, 540, 640, 620, 'rgba(227,181,91,A)', .28); rays(ctx, 540, 0, t, 'rgba(255,210,140,A)', .05, 9, 1500); dust(ctx, t, 'rgba(245,212,143,A)', 36);
+    fig(ctx, 'lucas', 540, 1660, .78, { t, hold: 'baby', awake: true, pose: 'cradle', tilt: Math.sin(t * 1.5) * .05, face: { mouth: 'grin', look: [0, .2] }, seed: 9 }); hearts(ctx, 540, 1080, t, 5, .6);
+    ctx.restore();
+    const p = ap(t, S('siga') - .2, .55); if (p > 0) { ctx.save(); pop(ctx, p, 540, 640);
+      ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 40; rr(ctx, 110, 360, 860, 640, 44); ctx.fillStyle = 'rgba(14,26,44,.94)'; ctx.fill(); ctx.shadowBlur = 0; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(227,181,91,.6)'; ctx.stroke();
+      const ag = ctx.createLinearGradient(430, 400, 650, 620); ag.addColorStop(0, '#f5d48f'); ag.addColorStop(1, '#b8862f'); ctx.beginPath(); ctx.arc(540, 510, 112, 0, 7); ctx.fillStyle = ag; ctx.fill(); ctx.beginPath(); ctx.arc(540, 510, 98, 0, 7); ctx.fillStyle = '#0e2138'; ctx.fill();
+      ctx.strokeStyle = C.gold2; ctx.fillStyle = C.gold2; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(540, 455); ctx.lineTo(540, 570); ctx.moveTo(480, 475); ctx.lineTo(600, 475); ctx.moveTo(505, 575); ctx.lineTo(575, 575); ctx.stroke();
+      for (const k of [-1, 1]) { ctx.beginPath(); ctx.moveTo(540 + k * 60, 478); ctx.lineTo(540 + k * 82, 528); ctx.lineTo(540 + k * 38, 528); ctx.closePath(); ctx.lineWidth = 4; ctx.stroke(); ctx.beginPath(); ctx.arc(540 + k * 60, 528, 22, 0, Math.PI); ctx.fill(); }
+      text(ctx, '@marceloabade.adv', 540, 685, { s: 58, w: 800, c: '#fff', max: 800 }); text(ctx, 'Direito do Trabalho · Direito Civil', 540, 748, { s: 32, w: 600, c: C.mute });
+      const on = t > tap; const bp = on ? eob(lin(t, tap, tap + .3)) : 1 - .06 * ap(t, tap - .25, .2); ctx.save(); ctx.translate(540, 872); ctx.scale(bp, bp); rr(ctx, -200, -48, 400, 96, 24); ctx.fillStyle = on ? '#2a3445' : '#3b82f6'; ctx.fill(); text(ctx, on ? 'Seguindo ✓' : 'Seguir', 0, 2, { s: 42, w: 800, c: '#fff', shadow: false }); ctx.restore();
+      if (t > tap - .6 && t < tap + .9) { const hq = lin(t, tap - .6, tap); ctx.save(); ctx.globalAlpha = 1 - lin(t, tap + .5, tap + .9); const hx = mix(760, 590, eo(hq)), hy = mix(1060, 900, eo(hq)); if (t > tap) { const rq = lin(t, tap, tap + .5); ctx.strokeStyle = `rgba(255,255,255,${1 - rq})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(590, 890, 20 + rq * 80, 0, 7); ctx.stroke(); } ctx.beginPath(); ctx.arc(hx, hy, 34, 0, 7); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = OUT; ctx.stroke(); ctx.restore(); }
+      ctx.restore(); }
+    title(ctx, 'CONHEÇA SEUS DIREITOS', W / 2, 270, 54, C.gold2, ap(t, tC - .2, .5), { glow: 'rgba(227,181,91,.7)', blur: 20 });
+    const f = ap(t, VEND + .2, .6); if (f > 0) { ctx.save(); ctx.globalAlpha = eo(f); rr(ctx, 110, 1560, 860, 120, 22); ctx.fillStyle = 'rgba(10,16,30,.85)'; ctx.fill(); text(ctx, 'Conteúdo informativo. Dramatização.', W / 2, 1600, { s: 30, w: 600, max: 800 }); text(ctx, 'Base: Lei 15.371/2026 · vigência 1º/1/2027', W / 2, 1645, { s: 28, w: 500, c: C.mute, max: 800 }); ctx.restore(); }
   } },
 ];
 const sceneAt = t => { let k = 0; SC.forEach((s, i) => { if (t >= s.at) k = i; }); return k; };
@@ -335,7 +352,10 @@ function captions(ctx, t) { let g = null; for (let i = 0; i < GROUPS.length; i++
   if (st.lab) text(ctx, st.lab, W / 2, Y - 76, { s: 30, w: 800, c: st.off, ls: 4 });
   ctx.translate(W / 2, Y); ctx.scale(sc * mix(.88, 1, eob(p)), sc * mix(.88, 1, eob(p))); let x = -tw / 2; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   g.forEach((x2, k) => { const on = t >= x2.a - .04 && t < x2.b + .06; const s = x2.text.toUpperCase(); ctx.lineWidth = 15; ctx.strokeStyle = '#05080f'; ctx.strokeText(s, x, 0); ctx.fillStyle = on ? st.on : st.off; ctx.fillText(s, x, 0); x += wds[k] + sp; }); ctx.restore(); }
-function hud(ctx, t) { const a = ap(t, Tvir + .6, .6); ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(0, 0, W, 8); ctx.fillStyle = C.gold; ctx.fillRect(0, 0, W * cl(t / TOTAL), 8);
+function mark(ctx, t) { const a = .62 * ap(t, .6, .8) * (1 - ap(t, S('siga') - .35, .4)); if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.font = F(800, 30); const s = '@marceloabade.adv', tw = ctx.measureText(s).width, x = W - 40 - tw, y = 252;
+  ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 10; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3.5; rr(ctx, x - 52, y - 19, 38, 38, 11); ctx.stroke(); ctx.beginPath(); ctx.arc(x - 33, y, 9, 0, 7); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x - 23, y - 10, 2.6, 0, 7); ctx.fill();
+  ctx.textBaseline = 'middle'; ctx.fillText(s, x, y + 1); ctx.restore(); }
+function hud(ctx, t) { mark(ctx, t); const a = ap(t, Tvir + .6, .6); ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(0, 0, W, 8); ctx.fillStyle = C.gold; ctx.fillRect(0, 0, W * cl(t / TOTAL), 8);
   if (a > 0) { ctx.globalAlpha = a; rr(ctx, W / 2 - 230, 120, 460, 64, 32); ctx.fillStyle = 'rgba(8,14,26,.75)'; ctx.fill(); text(ctx, 'DIREITO DO TRABALHO', W / 2, 153, { s: 28, w: 800, c: C.gold, ls: 6, shadow: false }); } ctx.restore(); }
 // pós-produção: correção de cor, vinheta, barras de cinema, granulação
 const GR = [...Array(4)].map((_, k) => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const im = g.createImageData(256, 256); for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); return c; });
@@ -353,6 +373,6 @@ function draw(t) { const i = sceneAt(t), sc = SC[i], lt = t - sc.at; X.clearRect
 window.grab = (t, q = .9) => { draw(t); return cv.toDataURL('image/jpeg', q); };
 window.CUTS = SC.map(s => [s.id, +s.at.toFixed(2)]);
 window.CUES = { total: TOTAL, cuts: SC.map(s => ({ id: s.id, at: s.at, tr: s.tr })), lightning: LIGHT, ping: ws('caminho', 'audio') - .2, chefe: [S('chefe'), SE('chefe')], voltar: ws('chefe', 'voltar'), dilema: [Tdil, Tvir], virada: Tvir,
-  hit: ws('estab', 'demitido'), stamp: ws('dias', 'salario') + .1, coins: [ws('inss', 'paga'), ws('inss', 'reembolsada')], door: ws('adocao', 'vale') - .2, flip: ws('futuro', '2028'), ticks: [ws('dias', '5'), ws('dias', '10')], car: [Tcar, Tphone], final: S('final') - .4 };
+  hit: ws('estab', 'demitido'), stamp: ws('dias', 'salario') + .1, coins: [ws('inss', 'paga'), ws('inss', 'reembolsada')], door: ws('adocao', 'vale') - .2, flip: ws('futuro', '2028'), ticks: [ws('dias', '5'), ws('dias', '10')], car: [Tcar, Tphone], final: S('final') - .4, tap: ws('siga', '@marceloabade.adv') + 1.0 };
 await Promise.all(['500', '600', '700', '800'].map(x => document.fonts.load(`${x} 40px Inter`, 'ÁÉÍÓÚÃÕÇáéíóúãõç✓')));
 window.ready = true;
