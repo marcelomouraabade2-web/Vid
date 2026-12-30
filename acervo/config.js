@@ -5,8 +5,8 @@ window.CONFIG = {
   tagline: 'Medicina sem enrolação: resumos, videoaulas e macetes pra entender de verdade e mandar bem na prova.',
 
   // Supabase → Project Settings → API (a "anon public key" é pública por natureza; pode ficar aqui)
-  supabaseUrl: 'https://SEU-PROJETO.supabase.co',
-  supabaseAnonKey: 'COLE-AQUI-A-ANON-KEY',
+  supabaseUrl: 'https://rspqfxciesveirdfdfqn.supabase.co',
+  supabaseAnonKey: 'sb_publishable_sBqcNEhVDdy02rliKQdW4A_ebzdpcTd',
 
   // Acesso pago: link de pagamento (ex.: Mercado Pago) e WhatsApp para enviar o comprovante.
   // Deixe payLink vazio se ainda não for cobrar.

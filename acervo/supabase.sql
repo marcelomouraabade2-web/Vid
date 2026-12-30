@@ -101,3 +101,11 @@ begin
 end $$;
 drop trigger if exists first_admin on auth.users;
 create trigger first_admin after insert on auth.users for each row execute function public.first_admin();
+
+-- Permissões (projetos novos do Supabase não liberam tabelas novas automaticamente)
+grant usage on schema public to anon, authenticated;
+grant select on public.materials to anon, authenticated;
+grant insert, update, delete on public.materials to authenticated;
+grant select, insert, update, delete on public.members to authenticated;
+grant select on public.admins to authenticated;
+grant execute on function public.is_admin(), public.is_member() to anon, authenticated;
