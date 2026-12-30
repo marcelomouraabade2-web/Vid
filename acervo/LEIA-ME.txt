@@ -1,0 +1,17 @@
+ACERVO DE MEDICINA: COMO COLOCAR NO AR
+
+1) Supabase (banco de dados, login e arquivos, gratuito)
+   - Crie conta em supabase.com > New project.
+   - SQL Editor > New query: cole o conteúdo de supabase.sql,
+     troque SEU-EMAIL@exemplo.com pelo seu e-mail e clique em Run.
+   - Project Settings > API: copie a "Project URL" e a "anon public key"
+     e cole em config.js (supabaseUrl e supabaseAnonKey).
+   - Authentication > URL Configuration > Site URL: coloque o endereço do site.
+
+2) Netlify: arraste esta pasta inteira (ou o zip) em app.netlify.com/drop.
+
+3) No site, clique em Criar conta com o seu e-mail de administrador.
+   Depois de entrar, aparece o botão Painel.
+
+Cobrança: em config.js, coloque o link de pagamento (ex.: Mercado Pago) em payLink.
+O aluno paga, manda o comprovante no WhatsApp e você libera o e-mail dele no Painel > Alunos.
