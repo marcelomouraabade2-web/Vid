@@ -39,7 +39,7 @@ window.CONFIG = {
     nome: '',        // nome completo ou razão social
     documento: '',   // ex.: 'CNPJ 00.000.000/0001-00' ou 'CPF 000.000.000-00'
     endereco: '',    // endereço físico
-    email: ''        // e-mail de contato e privacidade
+    email: 'medporgenz@gmail.com'        // e-mail de contato e privacidade
   },
   termosVersao: '30/12/2026',
 
@@ -47,6 +47,71 @@ window.CONFIG = {
   // Deixe payLink vazio se ainda não for cobrar.
   price: '',        // ex.: 'R$ 29,90 por mês' (aparece no botão de acesso; vazio = não mostra)
   payLink: '',
-  whatsapp: '5527995188912',
-  whatsMsg: 'Olá! Quero acesso ao Med por Gen Z. Segue o comprovante.'
+  whatsapp: '5527998738400',
+  email: 'medporgenz@gmail.com',
+  whatsMsg: 'Olá! Quero acesso ao Med por Gen Z. Segue o comprovante.',
+
+  // INDICAÇÃO: texto da recompensa mostrado ao aluno (você libera o bônus no painel → Números → Indicações).
+  bonusIndicacao: 'dias extras de acesso',
+
+  // QUEM FAZ: apresente-se. Use só informações reais e verificáveis (não invente títulos).
+  sobre: {
+    texto: 'O Med por Gen Z nasceu para deixar o estudo da medicina mais leve, organizado e direto ao ponto, sem enrolação.',
+    equipe: [
+      // { nome: 'Seu nome', papel: 'Criador(a) e autor(a) dos resumos', bio: 'Uma ou duas linhas sobre você.' }
+    ],
+    revisao: '' // ex.: 'Conteúdo revisado por ...' (somente se for verdade)
+  },
+
+  // DEPOIMENTOS da página de vendas: somente reais e com autorização por escrito de quem escreveu.
+  depoimentos: [
+    // { nome: 'Nome', info: '6º período', texto: 'O que a pessoa disse.' }
+  ],
+
+  // LITERATURA RECOMENDADA (página "Literatura"). Edite à vontade.
+  literatura: [
+    { area: 'Ciclo Básico', itens: [
+      ['Anatomia orientada para a clínica', 'Keith L. Moore, Arthur F. Dalley, Anne M. R. Agur', 'Anatomia Humana'],
+      ['Atlas de Anatomia Humana', 'Frank H. Netter', 'Anatomia Humana'],
+      ['Sobotta: Atlas de Anatomia Humana', 'Friedrich Paulsen, Jens Waschke', 'Anatomia Humana'],
+      ['Histologia Básica', 'L. C. Junqueira, José Carneiro', 'Histologia'],
+      ['Embriologia Clínica', 'Keith L. Moore, T. V. N. Persaud', 'Embriologia'],
+      ['Biologia Molecular da Célula', 'Bruce Alberts e colaboradores', 'Biologia Celular e Molecular'],
+      ['Princípios de Bioquímica de Lehninger', 'David L. Nelson, Michael M. Cox', 'Bioquímica'],
+      ['Tratado de Fisiologia Médica', 'Guyton & Hall (John E. Hall)', 'Fisiologia'],
+      ['Imunologia Celular e Molecular', 'Abul K. Abbas, Andrew H. Lichtman, Shiv Pillai', 'Imunologia'],
+      ['Microbiologia Médica', 'Patrick R. Murray e colaboradores', 'Microbiologia'],
+      ['Parasitologia Humana', 'David Pereira Neves', 'Parasitologia'],
+      ['Robbins & Cotran: Bases Patológicas das Doenças', 'Vinay Kumar, Abul K. Abbas, Jon C. Aster', 'Patologia'],
+      ['Farmacologia Básica e Clínica', 'Bertram G. Katzung', 'Farmacologia'],
+      ['As Bases Farmacológicas da Terapêutica', 'Goodman & Gilman', 'Farmacologia'],
+      ['Epidemiologia Clínica: elementos essenciais', 'Robert H. Fletcher, Suzanne W. Fletcher', 'Epidemiologia']
+    ]},
+    { area: 'Ciclo Clínico', itens: [
+      ['Semiologia Médica', 'Celmo Celeno Porto', 'Semiologia e Propedêutica'],
+      ['Bates: Propedêutica Médica', 'Lynn S. Bickley', 'Semiologia e Propedêutica'],
+      ['Medicina Interna de Harrison', 'Loscalzo, Fauci, Kasper e colaboradores', 'Clínica Médica'],
+      ['Goldman-Cecil Medicina', 'Lee Goldman, Andrew I. Schafer', 'Clínica Médica'],
+      ['Braunwald: Tratado de Doenças Cardiovasculares', 'Libby, Bonow e colaboradores', 'Cardiologia'],
+      ['Nelson: Tratado de Pediatria', 'Robert M. Kliegman e colaboradores', 'Pediatria'],
+      ['Obstetrícia de Williams', 'F. Gary Cunningham e colaboradores', 'Obstetrícia'],
+      ['Rezende: Obstetrícia', 'Jorge de Rezende Filho', 'Obstetrícia'],
+      ['Berek & Novak: Tratado de Ginecologia', 'Jonathan S. Berek', 'Ginecologia'],
+      ['Sabiston: Tratado de Cirurgia', 'Courtney M. Townsend Jr. e colaboradores', 'Cirurgia Geral'],
+      ['Compêndio de Psiquiatria', 'Kaplan & Sadock', 'Psiquiatria'],
+      ['Tratado de Medicina de Família e Comunidade', 'Gustavo Gusso, José M. C. Lopes (org.)', 'Medicina de Família e Comunidade']
+    ]},
+    { area: 'Internato e plantão', itens: [
+      ['Medicina Ambulatorial: condutas de atenção primária baseadas em evidências', 'Bruce B. Duncan e colaboradores', 'Atenção primária'],
+      ['Protocolos e cadernos de atenção do Ministério da Saúde', 'Ministério da Saúde', 'gratuito, gov.br/saude'],
+      ['Protocolos Clínicos e Diretrizes Terapêuticas (PCDT)', 'Ministério da Saúde / Conitec', 'gratuito, gov.br/conitec'],
+      ['Diretrizes das sociedades de especialidade', 'SBC, SBP, FEBRASGO, SBPT, SBD, entre outras', 'quase sempre gratuitas nos sites oficiais']
+    ]},
+    { area: 'Para pesquisar artigos', itens: [
+      ['PubMed', 'National Library of Medicine (EUA)', 'pubmed.ncbi.nlm.nih.gov'],
+      ['SciELO', 'Biblioteca científica eletrônica', 'scielo.org'],
+      ['Biblioteca Virtual em Saúde (BVS)', 'BIREME / OPAS', 'bvsalud.org'],
+      ['Portal de Periódicos CAPES', 'acesso pela sua faculdade', 'periodicos.capes.gov.br']
+    ]}
+  ]
 };

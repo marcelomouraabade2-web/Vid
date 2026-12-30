@@ -8,7 +8,7 @@ const hashTxt = t => { let h = 2166136261; for (const c of String(t)) { h ^= c.c
 const SRS_INT = [0, 1, 3, 7, 15, 30, 60];
 
 const EU = (() => {
-  const vazio = () => ({ est: {}, fav: {}, dias: [], ult: null, srs: {}, q: {} });
+  const vazio = () => ({ est: {}, fav: {}, dias: [], ult: null, srs: {}, q: {}, x: {} });
   let d = vazio(), uid = '', timer = 0;
   const chave = () => 'mpgz_eu_' + (uid || 'anon');
   const carrega = () => { try { d = { ...vazio(), ...JSON.parse(localStorage.getItem(chave()) || '{}') }; } catch { d = vazio(); } };
@@ -18,24 +18,28 @@ const EU = (() => {
   };
   const porT = (a = {}, b = {}) => { const o = { ...a }; for (const k in b) if (!o[k] || (b[k].t || 0) > (o[k].t || 0)) o[k] = b[k]; return o; };
   const mescla = r => { if (!r || typeof r !== 'object') return;
-    d.est = porT(d.est, r.est); d.fav = porT(d.fav, r.fav); d.srs = porT(d.srs, r.srs); d.q = porT(d.q, r.q);
+    d.est = porT(d.est, r.est); d.fav = porT(d.fav, r.fav); d.srs = porT(d.srs, r.srs); d.q = porT(d.q, r.q); d.x = porT(d.x, r.x);
     d.dias = [...new Set([...(d.dias || []), ...(r.dias || [])])].sort().slice(-400);
     if (r.ult && (!d.ult || r.ult.t > d.ult.t)) d.ult = r.ult; };
-  const estudouHoje = () => { const h = hojeStr(); if (!d.dias.includes(h)) { d.dias.push(h); d.dias = d.dias.slice(-400); } };
+  const estudouHoje = () => { const h = hojeStr(); if (!d.dias.includes(h)) { d.dias.push(h); d.dias = d.dias.slice(-400); }
+    const hr = new Date().getHours(); if (hr < 7) d.x.cedo = { t: Date.now() }; if (hr >= 23) d.x.coruja = { t: Date.now() }; };
+  const conta = k => { const c = 'cont:' + hojeStr(), o = d.x[c] || { fc: 0, q: 0, m: 0 }; o[k] = (o[k] || 0) + 1; o.t = Date.now(); d.x[c] = o; };
   return {
     async login(user) { const novo = user?.id || ''; if (novo === uid && uid) return; uid = novo; carrega();
       if (uid && api.euLoad) { const r = await api.euLoad().catch(() => null); mescla(r); grava(); } },
     dados: () => d,
     est: id => !!d.est[id]?.on, fav: id => !!d.fav[id]?.on,
-    setEst(id, on) { d.est[id] = { on, t: Date.now() }; if (on) estudouHoje(); grava(); },
+    setEst(id, on) { d.est[id] = { on, t: Date.now() }; if (on) { estudouHoje(); conta('m'); } grava(); },
     setFav(id, on) { d.fav[id] = { on, t: Date.now() }; grava(); },
     abriu(m) { d.ult = { id: m.id, title: m.title, category: m.category, kind: m.kind, t: Date.now() }; grava(); },
     srsKey: (mid, c) => mid + ':' + hashTxt(c.f),
     srsMarca(mid, c, v) { const k = EU.srsKey(mid, c), a = d.srs[k] || { b: 0 };
       const b = v === 'ok' ? Math.min((a.b || 0) + 1, SRS_INT.length - 1) : 0;
-      d.srs[k] = { b, due: somaDias(hojeStr(), v === 'ok' ? SRS_INT[b] : 0), m: mid, t: Date.now() }; estudouHoje(); grava(); },
+      d.srs[k] = { b, due: somaDias(hojeStr(), v === 'ok' ? SRS_INT[b] : 0), m: mid, t: Date.now() }; estudouHoje(); conta('fc'); grava(); },
     pendentes(filtro) { const h = hojeStr(); return Object.entries(d.srs).filter(([, v]) => v.due <= h && (!filtro || filtro(v.m))); },
-    responde(qid, ok, mid, cat) { d.q[qid] = { ok, m: mid, c: cat || '', t: Date.now() }; estudouHoje(); grava(); },
+    responde(qid, ok, mid, cat) { d.q[qid] = { ok, m: mid, c: cat || '', t: Date.now() }; estudouHoje(); conta('q'); grava(); },
+    // dados extras: anotações, grifos, metas, conquistas, modo prova (cada item com marca de tempo t)
+    x: k => d.x[k], setX(k, v) { if (v == null) d.x[k] = { apagado: 1, t: Date.now() }; else d.x[k] = { ...v, t: Date.now() }; grava(); }, salvar: () => grava(),
     sequencia() { const s = new Set(d.dias); let n = 0, dia = hojeStr(); if (!s.has(dia)) dia = somaDias(dia, -1);
       while (s.has(dia)) { n++; dia = somaDias(dia, -1); } return n; },
     semana() { const s = new Set(d.dias); return [6, 5, 4, 3, 2, 1, 0].map(i => { const x = somaDias(hojeStr(), -i); return { x, on: s.has(x) }; }); }
@@ -44,16 +48,16 @@ const EU = (() => {
 window.EU = EU;
 
 // ───────── selos, cartões e utilidades de navegação ─────────
-const SELOS = { alto: ['🔥 Alto rendimento', '#ffd23f'], cai: ['🎯 Cai muito', '#ff9ccf'], resid: ['🏥 Nível residência', '#cbb8ff'] };
+const SELOS = { alto: ['🔥 Alto rendimento', '#ffd23f'], cai: ['🎯 Cai muito', '#ff9ccf'], resid: ['🏥 Nível residência', '#cbb8ff'], agora: ['📈 Tá caindo agora', '#7fe3c2'] };
 const selosHTML = s => (Array.isArray(s) ? s : []).filter(k => SELOS[k]).map(k => `<span class="selo" style="--sc:${SELOS[k][1]}">${SELOS[k][0]}</span>`).join('');
 const cardHTML = (i, n = 0, anim = true) => { const feito = EU.est(i.id);
   return `<a class="card ${anim ? 'rv' : ''} k-${esc(i.kind)} ${feito ? 'feito' : ''}" href="#m-${esc(i.id)}" style="--cc:${areaColor(splitCat(i.category)[0])};--i:${Math.min(n, 12)}">
     <span class="k">${ico(i.kind)} ${esc((KIND[i.kind] || KIND.resumo)[0])}${i.category ? ' · ' + esc(catLabel(i.category)) : ''}</span>
-    <span class="cstk">${cardSticker(i)}</span>${EU.fav(i.id) ? '<span class="cfav" title="Favorito">♥</span>' : ''}
+    ${i.kind === 'trilha' ? capaTrilha(i) : ''}<span class="cstk">${cardSticker(i)}</span>${EU.fav(i.id) ? '<span class="cfav" title="Favorito">♥</span>' : ''}
     <h3>${esc(i.title)}</h3>${i.description ? `<p>${esc(i.description)}</p>` : ''}
     ${i.selos && i.selos.length ? `<span class="selos">${selosHTML(i.selos)}</span>` : ''}
     <span class="foot"><span>${feito ? '<b class="ok">✓ estudado</b>' : fmtDate(i.created_at)}</span>${i.is_free ? '<span class="tag free">Grátis</span>' : (S.member ? '' : '<span class="tag lock">Alunos</span>')}</span></a>`; };
-const gridHTML = (l, vazio = 'Nada por aqui ainda.') => l.length ? `<div class="grid">${l.map((i, n) => cardHTML(i, n)).join('')}</div>` : `<div class="empty"><span class="em-ico">${STK.sparkle}</span>${vazio}</div>`;
+const gridHTML = (l, vazio = 'Nada por aqui ainda.') => l.length ? `<div class="grid">${l.map((i, n) => cardHTML(i, n)).join('')}</div>` : `<div class="empty"><span class="em-masc">${mascote('feliz')}</span>${vazio}</div>`;
 const rotaCat = c => '#materia/' + encodeURIComponent(c);
 const rotaArea = a => '#area/' + encodeURIComponent(a);
 const migalha = partes => `<nav class="migalha" aria-label="Você está em">${partes.map(([t, h], n) => n === partes.length - 1 || !h ? `<span>${esc(t)}</span>` : `<a href="${h}">${esc(t)}</a>`).join('<i>›</i>')}</nav>`;
@@ -67,11 +71,11 @@ const cabeca = (kick, titulo, texto, sks, bg, cc) => `<div class="areahero doche
 const catalogo = () => api.catalog().catch(() => []);
 const precisaLogin = titulo => `<div class="wrap page">${migalha([['Início', '#'], [titulo]])}<div class="wall"><h2>Entre para ver ${esc(titulo.toLowerCase())} 💚</h2><p>Seu progresso fica salvo na sua conta, em qualquer aparelho.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn dark" href="#entrar">Entrar</a><a class="btn pri" href="#criar">Criar conta</a></div></div></div>`;
 const AREA_ICO = { 'Ciclo Básico': 'micro', 'Ciclo Clínico': 'steth', 'Internato': 'syringe' };
-const TIPO_TXT = { resumo: 'Resumos em tópicos, direto ao ponto.', texto: 'Textos corridos para ler com calma.', flashcards: 'Cartões para fixar com revisão espaçada.', questoes: 'Questões com gabarito comentado.', dica: 'Macetes rápidos que salvam na prova.', video: 'Videoaulas para assistir e revisar.', pdf: 'PDFs, tabelas e mapas mentais.', link: 'Links selecionados para aprofundar.', trilha: 'Roteiros de estudo passo a passo.' };
-const ORDEM_TIPOS = ['resumo', 'flashcards', 'questoes', 'video', 'dica', 'texto', 'pdf', 'trilha', 'link'];
+const TIPO_TXT = { caso: 'Casos clínicos interativos: você decide a conduta.', glossario: 'Termos médicos explicados em uma linha.', resumo: 'Resumos em tópicos, direto ao ponto.', texto: 'Textos corridos para ler com calma.', flashcards: 'Cartões para fixar com revisão espaçada.', questoes: 'Questões com gabarito comentado.', dica: 'Macetes rápidos que salvam na prova.', video: 'Videoaulas para assistir e revisar.', pdf: 'PDFs, tabelas e mapas mentais.', link: 'Links selecionados para aprofundar.', trilha: 'Roteiros de estudo passo a passo.' };
+const ORDEM_TIPOS = ['resumo', 'flashcards', 'questoes', 'caso', 'video', 'dica', 'texto', 'pdf', 'trilha', 'glossario', 'link'];
 
 // ───────── barra de navegação das seções e menu do celular ─────────
-const SECOES = [['', 'Início', '🏠'], ['explorar', 'Explorar', '🧭'], ['trilhas', 'Trilhas', '🗺️'], ['questoes', 'Questões', '✍️'], ['revisao', 'Revisão', '🧠'], ['plantao', 'Plantão', '🚑'], ['novidades', 'Novidades', '✨'], ['eu', 'Minha área', '⭐']];
+const SECOES = [['', 'Início', '🏠'], ['explorar', 'Explorar', '🧭'], ['trilhas', 'Trilhas', '🗺️'], ['questoes', 'Questões', '✍️'], ['tipo/caso', 'Casos clínicos', '🩺'], ['revisao', 'Revisão', '🧠'], ['plantao', 'Plantão', '🚑'], ['literatura', 'Literatura', '📚'], ['novidades', 'Novidades', '✨'], ['eu', 'Minha área', '⭐']];
 const TABBAR = [['', 'Início', '🏠'], ['explorar', 'Explorar', '🧭'], ['revisao', 'Revisar', '🧠'], ['plantao', 'Plantão', '🚑'], ['eu', 'Eu', '⭐']];
 function navSecoes() {
   const sub = document.getElementById('subnav'), tb = document.getElementById('tabbar'); if (!sub || !tb) return;
@@ -81,7 +85,7 @@ function navSecoes() {
 }
 function marcaSecao() {
   const h = location.hash.slice(1), base = h.split('/')[0];
-  const sec = h.startsWith('m-') || ['area', 'materia', 'tipo', 'lista'].includes(base) ? 'explorar' : base === 'simulado' ? 'questoes' : base;
+  const sec = h === 'tipo/caso' ? 'tipo/caso' : h.startsWith('m-') || ['area', 'materia', 'tipo', 'lista', 'busca', 'glossario'].includes(base) ? 'explorar' : ['simulado', 'erros', 'dia'].includes(base) ? 'questoes' : ['conquistas', 'prova', 'notas'].includes(base) ? 'eu' : base;
   document.querySelectorAll('#subnav a, #tabbar a').forEach(a => a.setAttribute('aria-current', a.dataset.sec === sec ? 'page' : 'false'));
   const at = document.querySelector('#subnav a[aria-current="page"]'); at?.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
@@ -92,7 +96,7 @@ const atalhosHTML = () => `<section class="atalhos"><div class="wrap">
     return `<div class="eustrip"><a class="eu-fogo" href="#eu"><span>🔥</span><b>${n}</b><small>${n === 1 ? 'dia seguido' : 'dias seguidos'}</small></a>
       ${u ? `<a class="eu-cont" href="#m-${esc(u.id)}"><small>Continuar de onde parou</small><b>${esc(u.title)}</b></a>` : `<a class="eu-cont" href="#explorar"><small>Comece por aqui</small><b>Explorar as matérias →</b></a>`}
       <a class="eu-rev ${pend ? 'tem' : ''}" href="#revisao"><span>🧠</span><b>${pend}</b><small>${pend === 1 ? 'cartão para revisar' : 'cartões para revisar'}</small></a></div>`; })() : ''}
-  <div class="atgrid">${[['explorar', '🧭', 'Explorar', 'Todas as matérias por área', 'var(--lime)'], ['trilhas', '🗺️', 'Trilhas', 'Roteiros prontos de estudo', 'var(--sky)'], ['questoes', '✍️', 'Questões', 'Treine e veja seu desempenho', 'var(--pink)'], ['revisao', '🧠', 'Revisão', 'Flashcards no dia certo', 'var(--lilac)'], ['plantao', '🚑', 'Plantão', 'Escores e condutas rápidas', 'var(--sun)'], ['novidades', '✨', 'Novidades', 'O que chegou no acervo', '#fff']]
+  <div class="atgrid">${[['explorar', '🧭', 'Explorar', 'Todas as matérias por área', 'var(--lime)'], ['trilhas', '🗺️', 'Trilhas', 'Roteiros prontos de estudo', 'var(--sky)'], ['questoes', '✍️', 'Questões', 'Treine e veja seu desempenho', 'var(--pink)'], ['revisao', '🧠', 'Revisão', 'Flashcards no dia certo', 'var(--lilac)'], ['plantao', '🚑', 'Plantão', 'Escores e condutas rápidas', 'var(--sun)'], ['tipo/caso', '🩺', 'Casos clínicos', 'Você decide a conduta', '#7fe3c2'], ['erros', '📕', 'Caderno de erros', 'Refaça o que errou', '#ffb3a8'], ['prova', '📅', 'Modo prova', 'Cronograma até a prova', '#ffe1c4'], ['glossario', '🔤', 'Glossário', 'Termos explicados', '#f3edff'], ['literatura', '📚', 'Literatura', 'Livros e fontes indicados', '#e4ffb0'], ['novidades', '✨', 'Novidades', 'O que chegou no acervo', '#fff']]
     .map(([h, e, t, s, c], n) => `<a class="atl rv" href="#${h}" style="--cc:${c};--i:${n}"><span>${e}</span><b>${t}</b><small>${s}</small></a>`).join('')}</div>
 </div></section>`;
 
@@ -154,12 +158,12 @@ PAG.materia = async cat => {
       ${S.user ? `<div class="mprog"><small>Você estudou <b>${feitos}</b> de <b>${l.length}</b></small>${barra(pct(feitos, l.length), areaColor(a))}</div>` : ''}</div>
     <div class="macts">${l.some(i => i.kind === 'flashcards') ? `<a class="btn" href="#revisao/${encodeURIComponent(cat)}">🧠 Revisar flashcards</a>` : ''}${l.some(i => i.kind === 'questoes') ? `<a class="btn pri" href="#simulado/${encodeURIComponent(cat)}">✍️ Treinar questões</a>` : ''}</div>
     ${tipos.length > 1 ? `<div class="chips" id="mfilt"><button class="chip" type="button" data-k="" aria-pressed="true">Tudo</button>${tipos.map(k => `<button class="chip" type="button" data-k="${k}" aria-pressed="false">${esc(KIND[k][0])}</button>`).join('')}</div>` : ''}
-    <div id="mgrid"></div>` : `<div class="empty breve-box"><span class="em-ico">${STK[sks[0]] || STK.sparkle}</span><b>${esc(d)} chega em breve!</b><br>Enquanto isso, explore outras matérias de ${esc(a)}.<br><br><a class="btn" href="${rotaArea(a)}">Ver ${esc(a)}</a></div>`}
+    <div id="mgrid"></div>` : `<div class="empty breve-box"><span class="em-ico">${STK[sks[0]] || STK.sparkle}</span><b>${esc(d)} chega em breve!</b><br>Enquanto isso, explore outras matérias de ${esc(a)}.<br><br><span class="breve-bt">${botaoAvise(cat)}<a class="btn" href="${rotaArea(a)}">Ver ${esc(a)}</a></span></div>`}
     ${(() => { const viz = items.filter(i => splitCat(i.category)[0] === a && i.category !== cat).slice(0, 3); return viz.length ? `<h2 class="sec">Também em ${esc(a)}</h2>${gridHTML(viz)}` : ''; })()}</div>`;
   const desenha = () => { const g = $('#mgrid'); if (!g) return; g.innerHTML = gridHTML(l.filter(i => !filtro || i.kind === filtro)); reveal(g); };
   $('#mfilt')?.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; filtro = b.dataset.k; SND('tab');
     $('#mfilt').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); desenha(); });
-  desenha(); reveal(app);
+  desenha(); reveal(app); bindAvise();
 };
 
 PAG.tipo = async k => {
@@ -209,6 +213,7 @@ PAG.eu = async () => {
       <div class="semana">${EU.semana().map(x => `<span class="${x.on ? 'on' : ''}" title="${x.x}">${new Date(x.x + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'narrow' })}</span>`).join('')}</div></div>
       <div class="eufogo"><span>🔥</span><b>${n}</b><small>${n === 1 ? 'dia' : 'dias'}</small></div></div>
     <div class="eustats"><a href="#eu-feitos"><b>${feitos.length}</b>estudados</a><a href="#eu-favs"><b>${favs.length}</b>favoritos</a><a href="#questoes"><b>${qs.length}</b>questões feitas</a><a href="#questoes"><b>${qs.length ? pct(qok, qs.length) + '%' : '–'}</b>de acerto</a><a href="#revisao" class="${pend ? 'tem' : ''}"><b>${pend}</b>para revisar hoje</a></div>
+    ${euExtras(items)}
     ${D.ult ? `<h2 class="sec">Continuar de onde parou</h2><a class="contcard" href="#m-${esc(D.ult.id)}" style="--cc:${areaColor(splitCat(D.ult.category)[0])}"><span class="cstk">${cardSticker(D.ult)}</span><div><small>${esc((KIND[D.ult.kind] || KIND.resumo)[0])} · ${esc(catLabel(D.ult.category))}</small><b>${esc(D.ult.title)}</b></div><i>→</i></a>` : ''}
     <h2 class="sec" id="eu-favs">♥ Meus favoritos</h2>${gridHTML(favs, 'Toque em <b>♡ Favoritar</b> dentro de um material para montar sua lista da véspera da prova.')}
     <h2 class="sec">📈 Progresso por matéria</h2>
@@ -218,7 +223,7 @@ PAG.eu = async () => {
     ${Object.keys(qDisc).length ? `<div class="progs">${Object.entries(qDisc).sort((x, y) => pct(x[1].ok, x[1].t) - pct(y[1].ok, y[1].t)).map(([c, x]) => { const p = pct(x.ok, x.t); return `<div class="prog"><b>${esc(catLabel(c))} <em>${esc(splitCat(c)[0].replace('Ciclo ', ''))}</em></b><small>${x.ok}/${x.t} · ${p}%</small>${barra(p, p >= 70 ? '#7bd389' : p >= 50 ? 'var(--sun)' : '#ff8a7a')}</div>`; }).join('')}</div><p class="dica-p">As matérias com menor acerto aparecem primeiro: é por elas que vale começar a revisão.</p>` : `<div class="empty">Responda questões para ver onde você vai bem e onde precisa reforçar. <br><br><a class="btn pri" href="#questoes">Ir para as questões</a></div>`}
     <h2 class="sec" id="eu-feitos">✓ Já estudados</h2>${gridHTML(feitos, 'Use <b>✓ Marcar como estudado</b> no fim de cada material.')}
     <a class="appcta" href="#app"><span>📲</span><div><b>Instale o ${esc(C.siteName || 'site')} no celular</b><small>Abre como aplicativo, direto da tela inicial.</small></div><i>→</i></a></div>`;
-  reveal(app);
+  reveal(app); bindEuExtras();
 };
 
 // ───────── revisão espaçada ─────────
@@ -308,7 +313,7 @@ function quiz(el, qs, opt = {}) {
     el.querySelectorAll('.qz-a:not([disabled])').forEach(b => b.onclick = () => {
       resp[pos] = +b.dataset.j;
       if (sim) { SND('click'); mostra(); return; }
-      registra(pos); SND(qs[pos].alts[resp[pos]].ok ? 'success' : 'error'); mostra();
+      registra(pos); SND(qs[pos].alts[resp[pos]].ok ? 'success' : 'error'); if (opt.onResp) opt.onResp(qs[pos].alts[resp[pos]].ok); mostra();
       el.querySelector('.qz-com, .qz-nav')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
     el.querySelector('#qzp').onclick = () => { pos--; mostra(); };
@@ -337,14 +342,15 @@ PAG.questoes = async () => {
 };
 
 PAG.simulado = async cat => {
-  if (!S.user || !(S.member || S.admin)) { app.innerHTML = `<div class="wrap page">${migalha([['Início', '#'], ['Questões', '#questoes'], ['Simulado']])}${S.user ? paywall() : precisaLogin('Simulado').replace(/^<div class="wrap page">|<\/div>$/g, '')}</div>`; return; }
+  if (!S.user) { app.innerHTML = precisaLogin('Simulado'); return; }
+  if (!(S.member || S.admin)) { app.innerHTML = `<div class="wrap page">${migalha([['Início', '#'], ['Questões', '#questoes'], ['Simulado']])}${paywall()}</div>`; return; }
   setTint('#ffe0ef');
   app.innerHTML = `<div class="wrap page">${migalha([['Início', '#'], ['Questões', '#questoes'], [cat ? 'Treino: ' + catLabel(cat) : 'Simulado']])}<h1 class="pgt">${cat ? '✍️ Treino de ' + esc(catLabel(cat)) : '🎲 Simulado misto'}</h1><div id="qz"><p>Sorteando questões…</p></div></div>`;
   const mats = (await catalogo()).filter(i => i.kind === 'questoes' && (!cat || i.category === cat));
   let todas = [];
   for (const i of mats) { const m = await api.material(i.id).catch(() => null); if (m && m.body) todas = todas.concat(parseQuestoes(m.body).map(q => ({ ...q, _m: m.id, _cat: m.category }))); }
   for (let i = todas.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [todas[i], todas[j]] = [todas[j], todas[i]]; }
-  quiz($('#qz'), todas.slice(0, 20), { simulado: !cat });
+  quiz($('#qz'), todas.slice(0, 20), { simulado: !cat, onFim: () => { if (!cat) EU.setX('simok', { v: 1 }); } });
 };
 
 // ───────── trilha (lista de materiais com checklist) ─────────
@@ -361,7 +367,7 @@ function trilhaView(el, body, items) {
     ${secs.filter(s => s.l.length).map(s => `${s.t ? `<h3 class="tr-sec">${esc(s.t)}</h3>` : ''}<ol class="tr-l">${s.l.map(x => x.id
       ? `<li class="${EU.est(x.id) ? 'ok' : ''}"><button type="button" class="tr-ck" data-id="${esc(x.id)}" aria-label="Marcar como estudado">${EU.est(x.id) ? '✓' : ''}</button><a href="#m-${esc(x.id)}"><small>${esc((KIND[x.kind] || KIND.resumo)[0])} · ${esc(catLabel(x.category))}</small><b>${esc(x.title)}</b></a></li>`
       : `<li class="nota">${md(x.nota)}</li>`).join('')}</ol>`).join('')}</div>`;
-  el.querySelectorAll('.tr-ck').forEach(b => b.onclick = () => { const id = b.dataset.id, on = !EU.est(id); EU.setEst(id, on); SND(on ? 'pop' : 'click'); trilhaView(el, body, items); if (on && todos.every(x => EU.est(x.id))) { confete(90); SND('success'); toast('<div><b>Trilha concluída! 🏆</b><small>Mandou bem demais.</small></div>'); } });
+  el.querySelectorAll('.tr-ck').forEach(b => b.onclick = () => { const id = b.dataset.id, on = !EU.est(id); EU.setEst(id, on); SND(on ? 'pop' : 'click'); trilhaView(el, body, items); if (on && todos.every(x => EU.est(x.id))) { EU.setX('trilhaok', { v: 1 }); confete(90); SND('success'); toast('<div><b>Trilha concluída! 🏆</b><small>Mandou bem demais.</small></div>'); } });
 }
 window.trilhaView = trilhaView;
 
@@ -369,11 +375,13 @@ window.trilhaView = trilhaView;
 function acoesMaterial(m) {
   if (!m || !S.user) return '';
   return `<div class="macoes"><button type="button" class="btn ${EU.fav(m.id) ? 'on' : ''}" id="afav">${EU.fav(m.id) ? '♥ Favorito' : '♡ Favoritar'}</button>
-    <button type="button" class="btn ${EU.est(m.id) ? 'pri' : ''}" id="aest">${EU.est(m.id) ? '✓ Estudado' : '○ Marcar como estudado'}</button></div>`;
+    <button type="button" class="btn ${EU.est(m.id) ? 'pri' : ''}" id="aest">${EU.est(m.id) ? '✓ Estudado' : '○ Marcar como estudado'}</button>
+    <button type="button" class="btn" id="aimp">🖨️ Imprimir / PDF</button><button type="button" class="btn ghost" id="arep">🚩 Reportar erro</button></div>${notasHTML(m)}`;
 }
 function bindAcoes(m) {
   if (!m || !S.user) return; EU.abriu(m);
   const f = $('#afav'), e = $('#aest');
+  bindExtrasAcoes(m);
   f && (f.onclick = () => { const on = !EU.fav(m.id); EU.setFav(m.id, on); SND(on ? 'pop' : 'click'); f.classList.toggle('on', on); f.textContent = on ? '♥ Favorito' : '♡ Favoritar'; if (on) toast('<div><b>Salvo nos favoritos ♥</b><small>Veja em Minha área.</small></div>'); });
   e && (e.onclick = () => { const on = !EU.est(m.id); EU.setEst(m.id, on); SND(on ? 'success' : 'click'); e.classList.toggle('pri', on); e.textContent = on ? '✓ Estudado' : '○ Marcar como estudado'; if (on) { confete(30); toast(`<div><b>Mais um! 🔥 ${EU.sequencia()} ${EU.sequencia() === 1 ? 'dia seguido' : 'dias seguidos'}</b><small>Seu progresso foi salvo.</small></div>`); } });
 }

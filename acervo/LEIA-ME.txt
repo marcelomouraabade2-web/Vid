@@ -18,6 +18,45 @@ O aluno paga, manda o comprovante no WhatsApp e você libera o e-mail dele no Pa
 
 
 ══════════════════════════════════════════════
+FASE 3: CASOS CLÍNICOS, GLOSSÁRIO, ESTUDO E VENDAS
+══════════════════════════════════════════════
+ANTES de publicar esta versão: Supabase → SQL Editor → New query → cole o
+fase3.sql → Run (pode ser por PARTES: 1, 2, 3, 4 e 5).
+
+CASO CLÍNICO (tipo "Caso clínico" → Usar modelo). Cada etapa começa com
+[nome]. As escolhas são linhas "- opção -> próxima-etapa | comentário".
+Uma etapa sem escolhas é o final: comece com ✅ (acertou) ou ❌ (errou).
+  [inicio]
+  Paciente de 58 anos com dor torácica há 40 min.
+  - Fazer ECG em até 10 min -> ecg | ✅ Correto.
+  - Liberar com analgésico -> errou | ❌ Não se libera sem investigar.
+  [ecg]
+  ...
+  [errou]
+  ❌ O paciente piorou. Tente de novo.
+
+GLOSSÁRIO (tipo "Glossário"): uma linha por termo, "Termo :: definição".
+Os termos ficam sublinhados em todos os resumos (toque para ver).
+
+IMAGEM NOS FLASHCARDS (e nos resumos): no painel, deixe o cursor onde
+quer a imagem e clique em "📷 Inserir imagem" (até 5 MB). Só o
+administrador envia imagens.
+
+DESTAQUES AUTOMÁTICOS NOS RESUMOS: títulos "## ⚠️ Pegadinhas",
+"## 🎯 Como cai na prova", "## 💡 Macetes" e "## 📚 Referências" viram
+caixas coloridas. Com 3 títulos ou mais, aparece o índice "Neste material".
+
+SELO "📈 Tá caindo agora": aparece numa seção própria no início.
+REVISADO EM / AGENDAR: campos novos no formulário do material.
+PAINEL: abas "📊 Números" (vencimentos, mais estudados, questões com mais
+erro, matérias pedidas, indicações) e "🚩 Erros reportados".
+
+PÁGINAS NOVAS: #planos (vendas), #literatura, #sobre, #contato, #busca,
+#glossario, #erros, #notas, #prova, #dia (questão do dia). Edite textos
+de "Quem faz", depoimentos (só reais e autorizados) e literatura no
+config.js.
+
+══════════════════════════════════════════════
 ATUALIZAÇÃO: PÁGINAS, PROGRESSO, QUESTÕES, TRILHAS E APP
 ══════════════════════════════════════════════
 ANTES de publicar esta versão: Supabase → SQL Editor → New query → cole o

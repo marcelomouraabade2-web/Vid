@@ -12,7 +12,9 @@ const KIND = {
   pdf: ['PDF', '<path d="M6 3h9l4 4v14H6z M14 3v5h5"/><path d="M9 14h6 M9 17h4"/>'],
   link: ['Link', '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1 M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>'],
   questoes: ['Questões', '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8l1.5 1.5L12 7 M8 14l1.5 1.5L12 13 M14 8.5h3 M14 14.5h3"/>'],
-  trilha: ['Trilha', '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>']
+  trilha: ['Trilha', '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'],
+  caso: ['Caso clínico', '<path d="M6 4v6a5 5 0 0 0 10 0V4 M11 15v2a4 4 0 0 0 8 0v-2"/><circle cx="19" cy="13" r="2"/>'],
+  glossario: ['Glossário', '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6"/>']
 };
 const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${(KIND[k] || KIND.resumo)[1]}</svg>`;
 const heroTitle = t => { const m = t.match(/^(.*?)(Gen\s?Z)$/i); return m ? `${esc(m[1])}<mark>${esc(m[2])}</mark>` : esc(t); };
@@ -105,13 +107,26 @@ if (!DEMO) {
       const grava = r => id ? sb.from('materials').update(r).eq('id', id).select().single() : sb.from('materials').insert(r).select().single();
       let res = await grava(rest);
       // banco ainda sem as colunas novas (rode o fase2.sql): salva sem elas
-      if (res.error && /selos|updated_at|schema cache/i.test(res.error.message)) { const { selos, updated_at, ...velho } = rest; res = await grava(velho); }
+      if (res.error && /revisado_em|publish_at/i.test(res.error.message)) { const { revisado_em, publish_at, ...r2 } = rest; res = await grava(r2); }
+      if (res.error && /selos|updated_at|schema cache/i.test(res.error.message)) { const { selos, updated_at, revisado_em, publish_at, ...velho } = rest; res = await grava(velho); }
       return must(res);
     },
     euLoad: async () => { const u = (await sb.auth.getUser()).data.user; if (!u) return null;
       const { data, error } = await sb.from('aluno_dados').select('dados').eq('user_id', u.id).maybeSingle(); return error ? null : data?.dados || null; },
     euSave: async dados => { const u = (await sb.auth.getUser()).data.user; if (!u) return;
       await sb.from('aluno_dados').upsert({ user_id: u.id, dados, updated_at: new Date().toISOString() }); },
+    uploadImagem: async file => { const path = `${Date.now()}-${file.name.normalize('NFD').replace(/[^\w.-]+/g, '_')}`;
+      must(await sb.storage.from('imagens').upload(path, file, { contentType: file.type || undefined, cacheControl: '31536000' })); return sb.storage.from('imagens').getPublicUrl(path).data.publicUrl; },
+    buscar: async q => { const t = String(q).replace(/[%,()*\\"':]/g, ' ').trim(); if (t.length < 2) return [];
+      return must(await sb.from('materials').select('id,title,category,kind,description,body,is_free').eq('published', true).or(`title.ilike.%${t}%,description.ilike.%${t}%,body.ilike.%${t}%`).limit(40)); },
+    reportar: async r => must(await sb.from('reportes').insert(r)),
+    reportes: async () => must(await sb.from('reportes').select('*').order('created_at', { ascending: false })),
+    resolverReporte: async (id, v) => must(await sb.from('reportes').update({ resolvido: v }).eq('id', id)),
+    avisar: async cat => must(await sb.from('avisos').upsert({ categoria: cat }, { onConflict: 'user_id,categoria', ignoreDuplicates: true })),
+    avisos: async () => must(await sb.from('avisos').select('*')),
+    qdia: async (dia, ok) => { await sb.from('questao_dia').upsert({ dia, acertou: ok }, { onConflict: 'dia,user_id', ignoreDuplicates: true }); },
+    qdiaStats: async dia => { const { data, error } = await sb.rpc('questao_dia_stats', { d: dia }); return error ? null : data; },
+    alunosDados: async () => must(await sb.from('aluno_dados').select('user_id,dados,updated_at')),
     deleteMaterial: async m => {
       if (m.file_path) await sb.storage.from('materiais').remove([m.file_path]);
       must(await sb.from('materials').delete().eq('id', m.id));
@@ -143,7 +158,9 @@ if (!DEMO) {
   $('#demo').hidden = false;
   const now = Date.now();
   let mats = [
-    { id: 'd1', title: 'Insuficiência cardíaca: classificação e manejo', category: 'Ciclo Clínico › Cardiologia', kind: 'resumo', description: 'Classificação NYHA e ACC/AHA, sinais clínicos e pilares do tratamento.', body: '## Pontos-chave\n\n- Exemplo de resumo em texto.\n- Aceita **negrito**, listas, tabelas e imagens.\n\n> Dica: escreva em Markdown no painel do administrador.', is_free: true, published: true, created_at: now },
+    { id: 'd1', title: 'Insuficiência cardíaca: classificação e manejo', category: 'Ciclo Clínico › Cardiologia', kind: 'resumo', description: 'Classificação NYHA e ACC/AHA, sinais clínicos e pilares do tratamento.', selos: ['agora', 'cai'], revisado_em: new Date(now).toLocaleDateString('sv'), body: '## Definição\nExemplo de resumo: síndrome em que o coração não consegue manter o débito adequado às necessidades do organismo.\n\n## Quadro clínico\n- Dispneia aos esforços e ortopneia.\n- Edema de membros inferiores e turgência jugular.\n\n| Classe NYHA | O que indica |\n|---|---|\n| I | Sem limitação |\n| II | Limitação leve |\n| III | Limitação acentuada |\n| IV | Sintomas em repouso |\n\n## Tratamento\n1. Exemplo de item.\n2. Outro item.\n\n## 🎯 Como cai na prova\n- Classificação funcional e sinais de congestão.\n\n## ⚠️ Pegadinhas\n- Não confundir classe funcional (NYHA) com estágio (ACC/AHA).\n\n> 💡 **Macete:** exemplo de macete em destaque.\n\n## 📚 Referências\n- Exemplo de referência (ano).', is_free: true, published: true, created_at: now },
+    { id: 'd16', title: 'Caso clínico: dor torácica no PS', category: 'Internato › Urgência e Emergência', kind: 'caso', description: 'Você está de plantão. Decida a conduta.', selos: ['resid'], body: '[inicio]\n**Exemplo de caso.** Homem de 58 anos chega ao pronto-socorro com dor torácica em aperto há 40 minutos.\n\nQual é o primeiro passo?\n- Fazer um ECG em até 10 minutos -> ecg | ✅ Isso! O ECG deve ser feito rapidamente na dor torácica.\n- Dar analgésico e liberar -> alta | ❌ Dor torácica não se libera sem investigar.\n\n[ecg]\nO ECG mostra supradesnivelamento do segmento ST.\n- Acionar a reperfusão -> fim | ✅ Conduta correta: tempo é músculo.\n- Esperar o resultado da troponina -> espera | ❌ Não se aguarda troponina para indicar reperfusão neste cenário.\n\n[espera]\nO tempo passou e a dor piorou.\n- Voltar e acionar a reperfusão -> fim\n\n[alta]\n❌ O paciente volta horas depois, grave. Recomece e tente outra conduta.\n\n[fim]\n✅ **Caso concluído!** Resumo: ECG precoce e reperfusão sem atraso.', is_free: true, published: true, created_at: now - 600e3 },
+    { id: 'd17', title: 'Glossário de semiologia', category: 'Ciclo Clínico › Semiologia e Propedêutica', kind: 'glossario', description: 'Termos do exame físico explicados em uma linha.', body: '# D\nDispneia :: Sensação de falta de ar.\n# E\nEdema :: Acúmulo de líquido no espaço intersticial.\n# O\nOrtopneia :: Falta de ar que piora ao deitar e melhora ao sentar ou elevar a cabeceira.\n# T\nTaquicardia :: Frequência cardíaca acima de 100 batimentos por minuto no adulto.\nTurgência jugular :: Distensão visível das veias jugulares, sinal de pressão venosa central elevada.', is_free: true, published: true, created_at: now - 700e3 },
     { id: 'd2', title: 'Semiologia do tórax', category: 'Ciclo Clínico › Semiologia e Propedêutica', kind: 'video', description: 'Inspeção, palpação, percussão e ausculta.', video_url: '', is_free: false, published: true, created_at: now - 864e5 },
     { id: 'd3', title: 'Antibióticos: mapa de espectro', category: 'Ciclo Básico › Farmacologia', kind: 'pdf', description: 'Tabela-resumo para revisão rápida.', is_free: false, published: true, created_at: now - 2 * 864e5 },
     { id: 'd4', title: 'Helmintíases: nematódeos e platelmintos', category: 'Ciclo Básico › Parasitologia', kind: 'resumo', description: 'Ciclos, clínica e tratamento.', body: 'Conteúdo de exemplo.', is_free: false, published: true, created_at: now - 3 * 864e5 },
@@ -165,14 +182,21 @@ if (!DEMO) {
     { id: 'p1', email: 'ana.souza@exemplo.com', nome: 'Ana Souza', faculdade: 'Faculdade de Medicina Exemplo', ingresso: '2024.1', formatura: '2029.2', telefone: '(27) 98888-1111', created_at: now - 864e5 },
     { id: 'p2', email: 'joao.lima@exemplo.com', nome: 'João Lima', faculdade: 'Universidade Federal Exemplo', ingresso: '2023.2', formatura: '2029.1', telefone: '(21) 97777-2222', created_at: now - 2 * 864e5 }
   ];
-  let logged = false; const subs = [];
+  let logged = false; const subs = []; let reps = [], avs = [], qd = {};
   const fire = () => subs.forEach(f => f());
   api = {
     onAuth: cb => subs.push(cb),
     user: async () => logged ? { id: 'demo-admin', email: 'admin@exemplo.com' } : null,
     isAdmin: async () => logged, isMember: async () => logged,
     euLoad: async () => null, euSave: async () => { },
-    catalog: async () => mats.filter(m => m.published),
+    uploadImagem: async f => URL.createObjectURL(f),
+    buscar: async q => { const n = norm(q); return mats.filter(m => m.published && (m.is_free || logged) && norm(m.title + ' ' + (m.body || '')).includes(n)); },
+    reportar: async r => { reps.unshift({ ...r, id: 'r' + Date.now(), email: 'admin@exemplo.com', resolvido: false, created_at: new Date().toISOString() }); },
+    reportes: async () => reps, resolverReporte: async (id, v) => { reps = reps.map(r => r.id === id ? { ...r, resolvido: v } : r); },
+    avisar: async c => { avs.push({ categoria: c }); }, avisos: async () => avs,
+    qdia: async (d, ok) => { qd[d] = ok; }, qdiaStats: async d => d in qd ? { total: 1, acertos: qd[d] ? 1 : 0 } : null,
+    alunosDados: async () => [{ user_id: 'demo-admin', dados: window.EU ? EU.dados() : {} }],
+    catalog: async () => mats.filter(m => m.published && !(m.publish_at && m.publish_at > new Date().toISOString())),
     material: async id => { const m = mats.find(x => x.id === id); return m && (m.is_free || logged) ? m : null; },
     allMaterials: async () => mats,
     saveMaterial: async (m, file) => { if (file) m.file_path = file.name; if (m.id) mats = mats.map(x => x.id === m.id ? { ...x, ...m } : x); else mats.unshift({ ...m, id: 'n' + Date.now(), created_at: Date.now() }); },
@@ -205,14 +229,17 @@ function renderNav() {
   document.title = C.siteName || 'Acervo';
   $('#nav').innerHTML = [
     `<button class="sndbtn" id="snd" type="button" data-snd="none" aria-label="${window.somLigado?.() ? 'Desligar sons' : 'Ligar sons'}" title="Sons do site">${window.somLigado?.() ? '🔊' : '🔇'}</button>`,
+    botaoTema(), `<a class="sndbtn" href="#busca" aria-label="Buscar" title="Buscar">🔎</a>`,
     `<a class="btn sm" href="#">Materiais</a>`,
     S.admin ? `<a class="btn sm dark" href="#admin">Painel</a>` : '',
     S.user ? `<a class="avatar" href="#perfil" title="Meu perfil" style="--cc:${catColor(S.user.email)}"><span>${esc(iniciais(S.profile?.nome || S.user.email))}</span><b>Perfil</b></a>` : `<a class="btn sm pri" href="#entrar">Entrar</a>`
   ].join('');
   $('#snd').onclick = () => { const v = window.alternarSom(); $('#snd').textContent = v ? '🔊' : '🔇'; $('#snd').setAttribute('aria-label', v ? 'Desligar sons' : 'Ligar sons'); };
+  $('#tema').onclick = alternarTema;
   document.querySelector('.brand').onclick = () => SND('brand');
   window.navSecoes && navSecoes();
-  $('#foot').innerHTML = `<div class="flinks"><a href="#termos">Termos de Uso</a><a href="#privacidade">Política de Privacidade</a>${C.whatsapp ? `<a href="https://wa.me/${esc(C.whatsapp)}" target="_blank" rel="noopener">Contato</a>` : ''}</div>
+  $('#foot').innerHTML = `<div class="flinks"><a href="#sobre">Quem faz</a><a href="#planos">Planos</a><a href="#literatura">Literatura</a><a href="#glossario">Glossário</a><a href="#contato">Contato</a><a href="#termos">Termos de Uso</a><a href="#privacidade">Política de Privacidade</a></div>
+    ${C.email || EMP.email ? `<p>✉️ <a href="mailto:${esc(C.email || EMP.email)}">${esc(C.email || EMP.email)}</a>${C.whatsapp ? ` · 💬 <a href="https://wa.me/${esc(C.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</p>` : ''}
     <p>${AVISO_EDU}</p>
     <p>© ${new Date().getFullYear()} ${esc(C.siteName || '')}. Todos os direitos reservados. Proibida a reprodução, venda ou compartilhamento do conteúdo sem autorização (Lei 9.610/1998).${EMP.nome || EMP.documento ? ` · ${esc(EMP.nome || '')}${EMP.documento ? ' · ' + esc(EMP.documento) : ''}` : ''}</p>`;
 }
@@ -226,6 +253,7 @@ const paywall = () => `<div class="wall">
     ${waLink() ? `<a class="btn" href="${esc(waLink())}" target="_blank" rel="noopener">${C.payLink ? 'Enviar comprovante' : 'Pedir acesso'} no WhatsApp</a>` : ''}
   </div>
   ${S.user ? `<p style="font-size:14px;color:var(--mute);margin-bottom:0">Informe o e-mail da sua conta: <b>${esc(S.user.email)}</b></p>` : ''}
+  ${location.hash !== '#planos' ? '<p style="font-size:14px;margin:12px 0 0"><a href="#planos">Ver tudo o que vem no acesso →</a></p>' : ''}
   ${C.payLink ? '<p style="font-size:13px;color:var(--ink2);margin:12px 0 0">Compra on-line: você pode desistir em até 7 dias e receber o valor de volta (art. 49 do CDC). Veja os <a href="#termos">Termos de Uso</a>.</p>' : ''}
 </div>`;
 
@@ -244,7 +272,7 @@ async function home() {
       <h1>${heroTitle(C.siteName || 'Acervo')}</h1>
       <p>${esc(C.tagline || '')}</p>
       <div class="cta">
-        ${S.member ? '<a class="btn pri" href="#lista">Bora estudar →</a>' : `<a class="btn pri" href="#acesso">Quero acesso →</a>`}
+        ${S.member ? '<a class="btn pri" href="#lista">Bora estudar →</a>' : `<a class="btn pri" href="#planos">Quero acesso →</a>`}
         ${S.user ? '' : '<a class="btn ghost" href="#entrar">Já sou aluno</a>'}
       </div>
       <div class="stats" ${items.length ? '' : 'hidden'}><div style="--c:var(--lime)"><b>${count('resumo') + count('texto') + count('pdf') + count('link')}</b><span>resumos e PDFs</span></div><div style="--c:var(--pink)"><b>${count('video')}</b><span>videoaulas</span></div><div style="--c:var(--sky)"><b>${count('flashcards') + count('dica')}</b><span>flashcards e dicas</span></div></div>
@@ -258,7 +286,7 @@ async function home() {
     </div>
   </div>
   <div class="marquee" aria-hidden="true"><div>${Array(2).fill(['Anatomia','Fisiologia','Farmaco','Semiologia','Cardio','Neuro','Pediatria','GO','Cirurgia','Internato','Plantão']).flat().map(t => `<span>${t}</span><i>✦</i>`).join('')}</div></div></section>
-  ${atalhosHTML()}
+  ${atalhosHTML()}${extraHome(items)}
   <section class="cat" id="lista"><div class="wrap">
     <div class="bar"><h2>Bora <mark>estudar</mark></h2><input class="search" id="q" type="search" placeholder="🔎 Busca aí: IC, AVC, antibiótico…" aria-label="Buscar" value="${esc(S.q)}"></div>
     <div class="tabsbar" role="tablist" ${items.length ? '' : 'hidden'}>${areas.map(a => `<button class="atab" role="tab" type="button" data-a="${esc(a)}" aria-selected="${a === S.area}" style="--cc:${a === 'Todas' ? '#fff' : areaColor(a)}"><span class="mini">${STK[a === 'Todas' ? 'sparkle' : themeOf(a).sk[0]]}</span>${esc(a)}<small>${a === 'Todas' ? items.length : items.filter(i => splitCat(i.category)[0] === a).length}</small></button>`).join('')}</div>
@@ -326,7 +354,7 @@ function embed(url) {
 }
 
 async function material(id) {
-  app.innerHTML = `<div class="wrap page"><p>Carregando…</p></div>`;
+  app.innerHTML = esqueleto();
   const cat = (await api.catalog().catch(() => [])).find(i => String(i.id) === id);
   const m = await api.material(id).catch(() => null);
   const head = m || cat;
@@ -339,7 +367,8 @@ async function material(id) {
     const isVid = /\.(mp4|webm|mov)$/i.test(m.file_path || '');
     const isLink = m.kind === 'link' && m.video_url && !/youtu|vimeo/.test(m.video_url);
     body = (m.video_url && !isLink ? embed(m.video_url) : '') + (isLink ? `<p><a class="btn pri" href="${esc(m.video_url)}" target="_blank" rel="noopener">Abrir link</a></p>` : '') + (isVid && fileUrl ? embed(fileUrl) : '')
-      + (m.kind === 'questoes' ? '<div id="quizbox"></div>' : m.kind === 'trilha' ? '<div id="trilhabox"></div>' : m.kind === 'flashcards' ? '<div id="deck"></div>' : m.kind === 'dica' && m.body ? `<div class="dicabox"><span class="dstk">💡</span><span class="fita"></span><div class="prose">${md(m.body)}</div></div>` : m.body ? `<div class="prose" id="leitura">${md(m.body)}</div>` : '')
+      + (m.body && ['resumo', 'texto'].includes(m.kind) ? leitorHTML() : '')
+      + (m.kind === 'caso' ? '<div id="casobox"></div>' : m.kind === 'glossario' ? '<div id="glossbox"></div>' : m.kind === 'questoes' ? '<div id="quizbox"></div>' : m.kind === 'trilha' ? '<div id="trilhabox"></div>' : m.kind === 'flashcards' ? '<div id="deck"></div>' : m.kind === 'dica' && m.body ? `<div class="dicabox"><span class="dstk">💡</span><span class="fita"></span><div class="prose">${md(m.body)}</div></div>` : m.body ? `<div class="prose" id="leitura">${md(m.body)}</div>` : '')
       + (fileUrl && !isVid ? `<p><a class="btn dark" href="${esc(fileUrl)}" target="_blank" rel="noopener">Abrir arquivo</a></p>${/\.pdf$/i.test(m.file_path) ? `<iframe class="pdf" src="${esc(fileUrl)}" title="PDF"></iframe>` : /\.(png|jpe?g|webp|gif)$/i.test(m.file_path) ? `<img src="${esc(fileUrl)}" alt="" style="max-width:100%;border-radius:12px">` : ''}` : '')
       + (DEMO && m.file_path === undefined && /video|pdf|link/.test(m.kind) ? '<div class="empty">No modo de demonstração não há arquivo nem vídeo.</div>' : '');
   }
@@ -360,7 +389,7 @@ async function material(id) {
     <span class="tag ${head.is_free ? 'free' : 'lock'}">${head.is_free ? 'Grátis' : 'Alunos'}</span>
     <h1>${esc(head.title)}</h1>
     ${head.selos && head.selos.length ? `<div class="selos">${selosHTML(head.selos)}</div>` : ''}
-    <div class="meta">${esc((KIND[head.kind] || KIND.resumo)[0])}${head.category ? ' · ' + esc(splitCat(head.category).filter(Boolean).join(' · ')) : ''} · ${fmtDate(head.created_at)}${head.updated_at ? ' · atualizado em ' + fmtDate(head.updated_at) : ''}${palavras > 150 ? ` · ⏱️ ${Math.max(1, Math.round(palavras / 200))} min de leitura` : ''}</div>
+    <div class="meta">${esc((KIND[head.kind] || KIND.resumo)[0])}${head.category ? ' · ' + esc(splitCat(head.category).filter(Boolean).join(' · ')) : ''} · ${fmtDate(head.created_at)}${head.updated_at ? ' · atualizado em ' + fmtDate(head.updated_at) : ''}${head.revisado_em ? ' · <b class="revis">✔️ revisado em ' + fmtDate(head.revisado_em + 'T12:00') + '</b>' : ''}${palavras > 150 ? ` · ⏱️ ${Math.max(1, Math.round(palavras / 200))} min de leitura` : ''}</div>
     ${head.description ? `<p style="font-size:18px;color:var(--ink2)">${esc(head.description)}</p>` : ''}
     ${body}
     ${acoesMaterial(m)}
@@ -369,10 +398,10 @@ async function material(id) {
   if (m && m.kind === 'questoes') quiz($('#quizbox'), parseQuestoes(m.body), { mid: m.id, cat: m.category });
   const todos = await api.catalog().catch(() => []);
   if (m && m.kind === 'trilha') trilhaView($('#trilhabox'), m.body, todos);
-  bindAcoes(m);
+  bindAcoes(m); posMaterial(m, head);
   const rel = todos.filter(i => i.category === head.category && String(i.id) !== String(head.id)).slice(0, 3);
   if (rel.length && app.querySelector('.matpage')) { app.querySelector('.matpage').insertAdjacentHTML('beforeend', `<h2 class="sec">Mais de ${esc(catLabel(head.category))}</h2>${gridHTML(rel)}<p style="text-align:center;margin-top:18px"><a class="btn" href="${rotaCat(head.category)}">Ver tudo de ${esc(catLabel(head.category))} →</a></p>`); reveal(app); }
-  if ($('#leitura') && palavras > 150) progressoLeitura();
+  if ($('#leitura') && palavras > 80) progressoLeitura();
 }
 
 function progressoLeitura() {
@@ -392,7 +421,7 @@ function deck(el, cards, key, onMark) {
     <div class="dk-top"><b id="dkc"></b><div class="dk-bar"><i id="dkb"></i></div><button class="btn sm" type="button" id="dksh" title="Embaralhar">🔀 <span>Embaralhar</span></button></div>
     <div class="dk-stage" id="dks"></div>
     <div class="dk-act"><button class="btn sm dk-nav" type="button" id="dkp" aria-label="Anterior">←</button><button class="btn dk-no" type="button" id="dkn">😅 Errei</button><button class="btn pri dk-ok" type="button" id="dko">😎 Acertei</button><button class="btn sm dk-nav" type="button" id="dkx" aria-label="Próximo">→</button></div>
-    <p class="dk-kb">Toque no cartão para virar · deslize para os lados · no teclado: espaço, ← →, 1 errei, 2 acertei</p></div>`;
+    <p class="dk-kb">Toque no cartão para virar · arraste para a direita se acertou e para a esquerda se errou · no teclado: espaço, ← →, 1 errei, 2 acertei</p></div>`;
   const stage = el.querySelector('#dks');
   const card = (c, i) => `<div class="fc" tabindex="0" role="button" aria-label="Cartão ${i + 1}: toque para virar"><div class="fc-in">
       <div class="fc-f">${c.tema ? `<span class="fc-tema">${esc(c.tema)}</span>` : ''}<small>pergunta</small><div class="fc-t">${md(c.f)}</div><span class="fc-hint">toque para ver a resposta ↻</span></div>
@@ -409,7 +438,7 @@ function deck(el, cards, key, onMark) {
   };
   const vira = () => { const fc = stage.querySelector('.fc-wrap:not(.sai) .fc'); if (!fc) return; virado = !virado; fc.classList.toggle('flip', virado); SND('flip'); };
   const anda = d => { const p = pos + d; if (p < 0 || p > ordem.length) return; pos = p; show(d); };
-  const marca = v => { if (pos >= ordem.length) return; res[ordem[pos]] = v; salva(); if (onMark) onMark(cards[ordem[pos]], v); SND(v === 'ok' ? 'pop' : 'error'); stage.querySelector('.fc-wrap:not(.sai)')?.classList.add(v === 'ok' ? 'acertou' : 'errou'); setTimeout(() => anda(1), 260); };
+  const marca = v => { if (pos >= ordem.length) return; try { navigator.vibrate?.(v === 'ok' ? 15 : [12, 50, 12]); } catch { } res[ordem[pos]] = v; salva(); if (onMark) onMark(cards[ordem[pos]], v); SND(v === 'ok' ? 'pop' : 'error'); stage.querySelector('.fc-wrap:not(.sai)')?.classList.add(v === 'ok' ? 'acertou' : 'errou'); setTimeout(() => anda(1), 260); };
   const fim = () => { const erros = ordem.filter(i => res[i] === 'no'); const ok = ordem.filter(i => res[i] === 'ok').length;
     el.querySelector('.dk-act').classList.add('off'); SND(ok === ordem.length ? 'success' : 'pop'); if (ok === ordem.length) confete(70);
     const f = document.createElement('div'); f.className = 'fc-wrap entra'; f.innerHTML = `<div class="dk-fim"><span class="dk-emoji">${ok === ordem.length ? '🏆' : ok >= ordem.length * .7 ? '🔥' : '💪'}</span><h3>Você acertou ${ok} de ${ordem.length}</h3><p>${ok === ordem.length ? 'Gabaritou! Volte amanhã para fixar.' : 'Revise agora os que errou e de novo amanhã: é a repetição espaçada que faz grudar.'}</p>
@@ -423,8 +452,15 @@ function deck(el, cards, key, onMark) {
   const kb = e => { if (!el.isConnected) return removeEventListener('keydown', kb); if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
     if (e.key === ' ') { e.preventDefault(); vira(); } else if (e.key === 'ArrowRight') anda(1); else if (e.key === 'ArrowLeft') anda(-1); else if (e.key === '1') marca('no'); else if (e.key === '2') marca('ok'); };
   addEventListener('keydown', kb);
-  let sx = 0, sy = 0; stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-  stage.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); anda(dx < 0 ? 1 : -1); } });
+  // arrastar o cartão: direita = acertei, esquerda = errei
+  let sx = 0, sy = 0, dx = 0, eixo = '';
+  const atual = () => stage.querySelector('.fc-wrap:not(.sai)');
+  stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; eixo = ''; }, { passive: true });
+  stage.addEventListener('touchmove', e => { const w = atual(); if (!w || pos >= ordem.length) return; const x = e.touches[0].clientX - sx, y = e.touches[0].clientY - sy;
+    if (!eixo && (Math.abs(x) > 8 || Math.abs(y) > 8)) eixo = Math.abs(x) > Math.abs(y) ? 'x' : 'y'; if (eixo !== 'x') return;
+    dx = x; w.style.transition = 'none'; w.style.transform = `translateX(${dx}px) rotate(${dx / 16}deg)`; w.dataset.lado = dx > 50 ? 'ok' : dx < -50 ? 'no' : ''; }, { passive: true });
+  stage.addEventListener('touchend', () => { const w = atual(); if (!w || eixo !== 'x') return; w.style.transition = ''; w.style.transform = ''; delete w.dataset.lado;
+    if (Math.abs(dx) > 90) marca(dx > 0 ? 'ok' : 'no'); });
   show(1);
 }
 
@@ -455,7 +491,7 @@ function signup() {
     const erro = checkProfile(p) || (!/^\S+@\S+\.\S+$/.test(email) ? 'Digite um e-mail válido.' : pw.length < 6 ? 'A senha precisa ter pelo menos 6 caracteres.' : !$('#pc').checked ? 'Para criar a conta, confirme que tem 18 anos ou mais e aceite os Termos e a Política de Privacidade.' : '');
     if (erro) { SND('error'); m.className = 'msg err'; m.textContent = erro; return; }
     e.submitter.disabled = true; m.className = 'msg'; m.textContent = 'Criando sua conta…';
-    try { await api.signUp(email, pw, { ...p, consent: true, marketing: $('#pmk').checked, termos_versao: C.termosVersao || '', aceite_em: new Date().toISOString() }); boasVindas(p, email); }
+    try { await api.signUp(email, pw, { ...p, consent: true, marketing: $('#pmk').checked, termos_versao: C.termosVersao || '', aceite_em: new Date().toISOString(), indicado_por: (() => { try { return localStorage.getItem('mpgz_ref') || null; } catch { return null; } })() }); boasVindas(p, email); }
     catch (err) { e.submitter.disabled = false; SND('error'); m.className = 'msg err'; m.textContent = traduz(err); }
   });
 }
@@ -595,9 +631,9 @@ const errBox = e => `<div class="wrap page"><div class="msg err">Não foi possí
 async function admin(tab = 'materiais') {
   if (!S.admin) { app.innerHTML = `<div class="wrap page"><div class="wall"><h2>Área do administrador</h2><p>Entre com o e-mail de administrador.</p><a class="btn dark" href="#entrar">Entrar</a></div></div>`; return; }
   app.innerHTML = `<div class="wrap page"><h1 style="margin:0;font-size:36px;line-height:1.1">Painel</h1>
-    <div class="tabs"><a class="btn sm ${tab === 'materiais' ? 'dark' : ''}" href="#admin">Materiais</a><a class="btn sm ${tab === 'alunos' ? 'dark' : ''}" href="#alunos">Alunos</a></div>
+    <div class="tabs"><a class="btn sm ${tab === 'materiais' ? 'dark' : ''}" href="#admin">Materiais</a><a class="btn sm ${tab === 'alunos' ? 'dark' : ''}" href="#alunos">Alunos</a><a class="btn sm ${tab === 'numeros' ? 'dark' : ''}" href="#numeros">📊 Números</a><a class="btn sm ${tab === 'reportes' ? 'dark' : ''}" href="#reportes">🚩 Erros reportados</a></div>
     <div id="adm"></div></div>`;
-  tab === 'alunos' ? adminMembers() : adminMaterials();
+  tab === 'alunos' ? adminMembers() : tab === 'numeros' ? adminNumeros() : tab === 'reportes' ? adminReportes() : adminMaterials();
 }
 async function adminMaterials(edit) {
   const all = await api.allMaterials().catch(e => { $('#adm').innerHTML = `<div class="msg err">${esc(traduz(e))}</div>`; return null; });
@@ -620,25 +656,29 @@ async function adminMaterials(edit) {
       <label for="md">Descrição curta (aparece na vitrine)</label><input id="md" type="text" value="${esc(m.description || '')}">
       <label for="mv">Link do vídeo (YouTube, Vimeo) ou link externo</label><input id="mv" type="url" value="${esc(m.video_url || '')}" placeholder="https://">
       <label for="mf2">Arquivo (PDF, imagem ou vídeo)${m.file_path ? ` · atual: ${esc(m.file_path)}` : ''}</label><input id="mf2" type="file" accept=".pdf,image/*,video/*">
-      <div class="mbhead"><label for="mb" id="mbl"></label><button class="btn sm" type="button" id="mmod">✍️ Usar modelo</button></div>
+      <div class="mbhead"><label for="mb" id="mbl"></label><button class="btn sm" type="button" id="mimg">📷 Inserir imagem</button><input type="file" id="mimgf" accept="image/*" hidden><button class="btn sm" type="button" id="mmod">✍️ Usar modelo</button></div>
       <div class="mbhelp" id="mbh"></div>
       <textarea id="mb">${esc(m.body || '')}</textarea>
       <div class="mbinfo" id="mbi"></div>
       <div class="trpick" id="trp" hidden><b>Adicionar materiais à trilha</b><input id="trq" type="search" placeholder="🔎 Buscar material pelo título"><div class="trlist" id="trl"></div></div>
       <label>Selos (opcional)</label><div class="selopick">${Object.entries(SELOS).map(([k, v]) => `<label class="check"><input type="checkbox" class="msel" value="${k}" ${(m.selos || []).includes(k) ? 'checked' : ''}> ${v[0]}</label>`).join('')}</div>
+      <div class="row"><div><label for="mrev">Revisado em (opcional)</label><input id="mrev" type="date" value="${esc(m.revisado_em || '')}"></div>
+        <div><label for="mpa">Agendar publicação (opcional)</label><input id="mpa" type="datetime-local" value="${m.publish_at ? new Date(new Date(m.publish_at).getTime() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : ''}"></div></div>
       <label class="check"><input id="mfree" type="checkbox" ${m.is_free ? 'checked' : ''}> Grátis (qualquer pessoa vê)</label>
       <label class="check"><input id="mpub" type="checkbox" ${m.published ? 'checked' : ''}> Publicado</label>
       <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn pri" type="submit">${m.id ? 'Salvar alterações' : 'Publicar material'}</button>${m.id ? '<button class="btn" type="button" id="cancel">Cancelar</button>' : ''}</div>
       <div id="mm"></div>
     </form>
     <div class="panel"><h2>Publicados (${all.length})</h2><div class="list">${all.map(x => `<div class="li"><span class="t"><b>${esc(x.title)}</b><small>${esc((KIND[x.kind] || KIND.resumo)[0])}${x.category ? ' · ' + esc(splitCat(x.category).filter(Boolean).join(' › ')) : ''} · ${fmtDate(x.created_at)}</small></span>
-      ${x.published ? '' : '<span class="tag draft">Rascunho</span>'}${x.is_free ? '<span class="tag free">Grátis</span>' : ''}
+      ${x.published ? '' : '<span class="tag draft">Rascunho</span>'}${x.publish_at && x.publish_at > new Date().toISOString() ? `<span class="tag draft">⏰ ${new Date(x.publish_at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</span>` : ''}${x.is_free ? '<span class="tag free">Grátis</span>' : ''}
       <button class="btn sm" type="button" data-e="${esc(x.id)}">Editar</button><button class="btn sm" type="button" data-c="${esc(x.id)}" title="Criar uma cópia para editar">Duplicar</button><button class="btn sm danger" type="button" data-d="${esc(x.id)}">Apagar</button></div>`).join('') || '<div class="empty">Nenhum material ainda.</div>'}</div></div>
   </div>`;
   const MOD = {
     resumo: ['Texto do resumo', 'Siga o padrão do site: <b>## seções</b>, <b>**negrito**</b>, <b>- listas</b>, tabelas e <b>&gt; caixa</b> para destaques. Clique em <b>Usar modelo</b> para o esqueleto completo.', '## Definição\nEscreva aqui em 2 ou 3 linhas.\n\n## Fisiopatologia\n- Ponto 1\n- Ponto 2\n\n## Quadro clínico\n| Sinal ou sintoma | O que indica |\n|---|---|\n| Exemplo | Explicação |\n\n## Diagnóstico\n- Exame de escolha:\n- Critérios:\n\n## Tratamento\n1. Primeira linha\n2. Alternativas\n\n## 🎯 Como cai na prova\n- O que as bancas mais cobram sobre o tema.\n\n## ⚠️ Pegadinhas\n- Erro comum 1\n\n> 💡 **Macete:** uma frase que gruda na cabeça.\n\n## 📚 Referências\n- Livro ou diretriz consultada (ano).'],
     texto: ['Texto corrido', 'Escreva em parágrafos, com uma linha em branco entre eles. Textos longos ganham tempo de leitura e barra de progresso.', 'Escreva o primeiro parágrafo aqui.\n\nDeixe uma linha em branco para começar outro parágrafo.\n\n## Use subtítulos assim\n\nDestaque com **negrito** e termos técnicos em *itálico*.\n\n> Uma observação importante fica numa caixa assim.'],
-    flashcards: ['Cartões', 'Um cartão por linha: <b>Pergunta :: Resposta</b>. Para textos longos use <b>P:</b> e <b>R:</b> em linhas separadas. <b># Tema</b> agrupa os cartões.', '# Tema 1\nPergunta curta? :: Resposta curta.\nOutra pergunta? :: Outra resposta, pode ter **negrito**.\n\n# Tema 2\nP: Pergunta mais longa,\nque ocupa mais de uma linha?\nR: Resposta também longa,\ncom quantas linhas precisar.'],
+    caso: ['Caso clínico', 'Cada etapa começa com <b>[nome]</b>. As escolhas são linhas <b>- opção -&gt; nome-da-próxima-etapa | comentário</b>. Uma etapa sem escolhas é o final: comece com ✅ (deu certo) ou ❌ (deu errado). Clique em <b>Usar modelo</b>.', '[inicio]\nDescreva o paciente: idade, queixa, tempo de evolução, sinais vitais.\n\nQual é a sua conduta?\n- Primeira opção -> etapa2 | ✅ Por que está certa.\n- Segunda opção -> errou | ❌ Por que está errada.\n\n[etapa2]\nO que aconteceu depois (exame, evolução).\n- Opção correta -> fim | ✅ Comentário.\n- Opção arriscada -> errou | ❌ Comentário.\n\n[errou]\n❌ Conte a consequência e convide a tentar de novo.\n\n[fim]\n✅ **Caso concluído!** Resumo da conduta correta.'],
+    glossario: ['Termos do glossário', 'Um termo por linha: <b>Termo :: definição</b>. <b># Letra</b> organiza (opcional). Os termos aparecem sublinhados nos resumos de todo o site.', '# A\nAnasarca :: Edema generalizado, que acomete o corpo todo.\n# B\nBradicardia :: Frequência cardíaca abaixo de 60 batimentos por minuto no adulto.'],
+    flashcards: ['Cartões', 'Um cartão por linha: <b>Pergunta :: Resposta</b>. Para textos longos use <b>P:</b> e <b>R:</b> em linhas separadas. <b># Tema</b> agrupa os cartões. Para pôr <b>imagem</b> na pergunta ou na resposta, deixe o cursor no lugar e clique em <b>📷 Inserir imagem</b>.', '# Tema 1\nPergunta curta? :: Resposta curta.\nOutra pergunta? :: Outra resposta, pode ter **negrito**.\n\n# Tema 2\nP: Pergunta mais longa,\nque ocupa mais de uma linha?\nR: Resposta também longa,\ncom quantas linhas precisar.'],
     dica: ['Texto da dica', 'Curta e marcante: 1 macete + por que funciona + como cai na prova. Ela aparece como um post-it.', '**Macete:** escreva a frase que gruda na cabeça.\n\nPor que funciona: explique em 1 ou 2 linhas.\n\n👉 Na prova: como isso costuma ser cobrado.'],
     video: ['Texto de apoio (opcional)', 'Aparece abaixo do vídeo: tópicos da aula, minutos importantes, links.', '## Nesta aula\n- 00:00 Introdução\n- 05:30 Tema principal\n- 15:00 Casos clínicos\n\n> 💡 Assista com o resumo aberto ao lado.'],
     pdf: ['Texto de apoio (opcional)', 'Aparece acima do PDF.', 'Resumo em 1 página para revisar antes da prova.'],
@@ -656,9 +696,11 @@ async function adminMaterials(edit) {
   const info = () => { const k = $('#mk').value; $('#trp').hidden = k !== 'trilha'; if (k === 'trilha') trl();
     if (k === 'questoes') { const n = parseQuestoes($('#mb').value).length; $('#mbi').innerHTML = n ? `✅ <b>${n}</b> questão(ões) reconhecida(s)` : '⚠️ Nenhuma questão reconhecida ainda: numere (1.), use a) b) c) e marque a correta com *'; return; }
     if (k === 'trilha') { const n = ($('#mb').value.match(/@[0-9a-zA-Z-]{2,36}/g) || []).length; $('#mbi').innerHTML = n ? `✅ <b>${n}</b> material(is) na trilha` : '⚠️ Adicione materiais pela busca abaixo.'; return; }
+    if (k === 'caso') { const e = validaCaso($('#mb').value); $('#mbi').innerHTML = e ? '⚠️ ' + esc(e) : `✅ <b>${parseCaso($('#mb').value).ordem.length}</b> etapas reconhecidas`; return; }
+    if (k === 'glossario') { const n = parseGlossario($('#mb').value).length; $('#mbi').innerHTML = n ? `✅ <b>${n}</b> termo(s) reconhecido(s)` : '⚠️ Use uma linha por termo: <b>Termo :: definição</b>'; return; }
     if (k !== 'flashcards') { $('#mbi').textContent = ''; return; } const n = parseCards($('#mb').value).length; $('#mbi').innerHTML = n ? `✅ <b>${n}</b> cartão(ões) reconhecido(s)` : '⚠️ Nenhum cartão reconhecido ainda: use <b>Pergunta :: Resposta</b>'; };
   const ajusta = () => { const t = tipo(); $('#mbl').textContent = t[0]; $('#mbh').innerHTML = t[1]; $('#mb').placeholder = t[2]; info(); };
-  ajusta(); $('#mk').addEventListener('change', ajusta); $('#mb').addEventListener('input', info);
+  ajusta(); $('#mk').addEventListener('change', ajusta); $('#mb').addEventListener('input', info); bindImagemAdmin();
   $('#mmod').addEventListener('click', () => { const ta = $('#mb'); if (ta.value.trim() && !confirm('Substituir o texto atual pelo modelo?')) return; ta.value = tipo()[2]; ta.focus(); info(); SND('pop'); });
   const OUTRA = '__outra__';
   const fillDiscs = keep => { const a = $('#ma').value, cur = keep ?? $('#mc').value; const g = GRUPOS[a] || {};
@@ -680,20 +722,22 @@ async function adminMaterials(edit) {
   fillDiscs(md);
   $('#cancel')?.addEventListener('click', () => adminMaterials());
   $('#adm').querySelectorAll('[data-e]').forEach(b => b.addEventListener('click', () => adminMaterials(all.find(x => String(x.id) === b.dataset.e))));
-  $('#adm').querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { const { id, created_at, updated_at, file_path, ...c } = all.find(x => String(x.id) === b.dataset.c); adminMaterials({ ...c, title: c.title + ' (cópia)', published: false }); scrollTo({ top: 0, behavior: 'smooth' }); }));
+  $('#adm').querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { const { id, created_at, updated_at, file_path, publish_at, ...c } = all.find(x => String(x.id) === b.dataset.c); adminMaterials({ ...c, title: c.title + ' (cópia)', published: false }); scrollTo({ top: 0, behavior: 'smooth' }); }));
   $('#adm').querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', async () => {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Confirmar?'; return; }
     try { await api.deleteMaterial(all.find(x => String(x.id) === b.dataset.d)); adminMaterials(); } catch (err) { $('#mm').className = 'msg err'; $('#mm').textContent = traduz(err); }
   }));
   $('#mf').addEventListener('submit', async e => {
     e.preventDefault(); const msg = $('#mm'); const btn = e.submitter;
-    const data = { title: $('#mt').value.trim(), category: [$('#ma').value.trim(), $('#mc').value.trim()].filter(Boolean).join(SEP) || null, kind: $('#mk').value, description: $('#md').value.trim() || null, video_url: $('#mv').value.trim() || null, body: $('#mb').value || null, is_free: $('#mfree').checked, published: $('#mpub').checked, selos: [...app.querySelectorAll('.msel:checked')].map(x => x.value) };
+    const data = { title: $('#mt').value.trim(), category: [$('#ma').value.trim(), $('#mc').value.trim()].filter(Boolean).join(SEP) || null, kind: $('#mk').value, description: $('#md').value.trim() || null, video_url: $('#mv').value.trim() || null, body: $('#mb').value || null, is_free: $('#mfree').checked, published: $('#mpub').checked, selos: [...app.querySelectorAll('.msel:checked')].map(x => x.value), revisado_em: $('#mrev').value || null, publish_at: $('#mpa').value ? new Date($('#mpa').value).toISOString() : null };
     if (m.id) data.updated_at = new Date().toISOString();
     if (m.id) data.id = m.id;
     if (!data.title) { msg.className = 'msg err'; msg.textContent = 'Dê um título ao material.'; return; }
     if (!$('#ma').value || !$('#mc').value.trim()) { SND('error'); msg.className = 'msg err'; msg.textContent = 'Escolha a grande área e a matéria.'; return; }
     if (data.kind === 'questoes' && !parseQuestoes(data.body).length) { SND('error'); msg.className = 'msg err'; msg.innerHTML = 'Nenhuma questão reconhecida. Numere (1.), use a) b) c) d) e marque a correta com * antes da letra.'; return; }
     if (data.kind === 'trilha' && !/@[0-9a-zA-Z-]{2,36}/.test(data.body || '')) { SND('error'); msg.className = 'msg err'; msg.textContent = 'Adicione ao menos um material à trilha pela busca.'; return; }
+    if (data.kind === 'caso' && validaCaso(data.body || '')) { SND('error'); msg.className = 'msg err'; msg.textContent = validaCaso(data.body || ''); return; }
+    if (data.kind === 'glossario' && !parseGlossario(data.body).length) { SND('error'); msg.className = 'msg err'; msg.innerHTML = 'Nenhum termo reconhecido. Use <b>Termo :: definição</b>.'; return; }
     if (data.kind === 'flashcards' && !parseCards(data.body).length) { SND('error'); msg.className = 'msg err'; msg.innerHTML = 'Nenhum cartão reconhecido. Use uma linha por cartão: <b>Pergunta :: Resposta</b>.'; return; }
     btn.disabled = true; msg.className = 'msg'; msg.textContent = $('#mf2').files[0] ? 'Enviando arquivo…' : 'Salvando…';
     try { await api.saveMaterial(data, $('#mf2').files[0]); adminMaterials(); }
@@ -717,7 +761,7 @@ async function adminMembers() {
       <label for="ax">Acesso até</label><input id="ax" type="date" value="${plus(30)}">
       <div class="chips" style="margin:10px 0 0">${[[30, '30 dias'], [90, '3 meses'], [365, '1 ano']].map(([n, l]) => `<button class="chip" type="button" data-n="${n}">${l}</button>`).join('')}<button class="chip" type="button" data-n="0">Sem prazo</button></div>
       <button class="btn pri" style="margin-top:18px" type="submit">Liberar</button><div id="am"></div></form>
-    <div class="panel"><h2>Com acesso (${list.filter(active).length} ativos)</h2><div class="list">${list.map(x => `<div class="li"><span class="t"><b>${esc(pOf(x.email)?.nome || x.nome || x.email)}</b><small>${esc(x.email)} · ${x.expires_at ? (active(x) ? 'até ' : 'venceu em ') + new Date(x.expires_at + 'T12:00').toLocaleDateString('pt-BR') : 'sem prazo'}</small></span>
+    <div class="panel"><h2>Com acesso (${list.filter(active).length} ativos)</h2><div class="list">${list.map(x => `<div class="li"><span class="t"><b>${esc(pOf(x.email)?.nome || x.nome || x.email)}</b><small>${esc(x.email)} · ${x.expires_at ? (active(x) ? 'até ' : 'venceu em ') + new Date(x.expires_at + 'T12:00').toLocaleDateString('pt-BR') : 'sem prazo'}${x.expires_at && active(x) && x.expires_at <= plus(7) ? ' · <b style="color:#c4121b">⚠️ vence em breve</b>' : ''}</small></span>
       <span class="tag ${active(x) ? 'free' : 'lock'}">${active(x) ? 'Ativo' : 'Vencido'}</span>
       <button class="btn sm" type="button" data-r="${esc(x.email)}">+30 dias</button><button class="btn sm danger" type="button" data-x="${esc(x.email)}">Remover</button></div>`).join('') || '<div class="empty">Nenhum aluno liberado ainda.</div>'}</div></div>
   </div>
@@ -759,12 +803,13 @@ async function adminMembers() {
 async function route() {
   const h = location.hash.slice(1);
   window.scrollTo({ top: 0, behavior: 'instant' });
+  document.body.classList.remove('leitura'); document.querySelector('.sairleitura')?.remove(); document.querySelectorAll('.grifabt, .glpop').forEach(x => x.remove());
   if (!h.startsWith('m-') && h !== '' && h !== 'lista') setTint('');
   app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
   window.marcaSecao && marcaSecao();
   if (h.startsWith('m-')) return material(h.slice(2));
   const pg = h.split('/')[0];
-  if (window.PAG && PAG[pg]) return PAG[pg](decodeURIComponent(h.slice(pg.length + 1)));
+  if (window.PAG && PAG[pg]) { app.innerHTML = esqueleto(); return PAG[pg](decodeURIComponent(h.slice(pg.length + 1))); }
   if (h === 'entrar') return S.user ? perfil() : login('in');
   if (h === 'criar') return signup();
   if (h === 'perfil') return perfil();
@@ -775,6 +820,9 @@ async function route() {
   if (h === 'acesso') return access();
   if (h === 'admin') return admin('materiais');
   if (h === 'alunos') return admin('alunos');
+  if (h === 'numeros') return admin('numeros');
+  if (h === 'reportes') return admin('reportes');
+  if (h && h !== 'lista' && !/access_token|type=|error/.test(h)) return pagina404();
   await home();
   if (h === 'lista') $('#lista')?.scrollIntoView();
 }
@@ -783,3 +831,4 @@ const veioDaConfirmacao = /type=(signup|magiclink|email)/.test(location.hash);
 api.onAuth(async ev => { await refreshAuth(); if (ev === 'PASSWORD_RECOVERY') location.hash = 'senha';
   else if (/access_token|type=/.test(location.hash)) { location.hash = ''; if (veioDaConfirmacao && S.user) { SND('success'); confete(90); toast(`<span class="tstk">${STK.baby}</span><div><b>E-mail confirmado! Bem-vindo(a)${S.profile?.nome ? ', ' + esc(primeiro(S.profile.nome)) : ''} 🎉</b><small>Sua conta está pronta. Bora estudar!</small></div>`, 4200); } } });
 refreshAuth().then(route);
+pomoInit();
