@@ -78,7 +78,7 @@ if (!DEMO) {
     isAdmin: async () => !!must(await sb.rpc('is_admin')),
     isMember: async () => !!must(await sb.rpc('is_member')),
     catalog: async () => must(await sb.from('catalog').select('*').order('created_at', { ascending: false })),
-    material: async id => must(await sb.from('materials').select('*').eq('id', id).maybeSingle()),
+    material: async id => /^[0-9a-f-]{36}$/i.test(id) ? must(await sb.from('materials').select('*').eq('id', id).maybeSingle()) : null,
     allMaterials: async () => must(await sb.from('materials').select('*').order('created_at', { ascending: false })),
     saveMaterial: async (m, file) => {
       if (file) {
@@ -220,7 +220,7 @@ async function home() {
         ${S.member ? '<a class="btn pri" href="#lista">Bora estudar →</a>' : `<a class="btn pri" href="#acesso">Quero acesso →</a>`}
         ${S.user ? '' : '<a class="btn ghost" href="#entrar">Já sou aluno</a>'}
       </div>
-      <div class="stats"><div style="--c:var(--lime)"><b>${count('resumo') + count('texto') + count('pdf') + count('link')}</b><span>resumos e PDFs</span></div><div style="--c:var(--pink)"><b>${count('video')}</b><span>videoaulas</span></div><div style="--c:var(--sky)"><b>${count('flashcards') + count('dica')}</b><span>flashcards e dicas</span></div></div>
+      <div class="stats" ${items.length ? '' : 'hidden'}><div style="--c:var(--lime)"><b>${count('resumo') + count('texto') + count('pdf') + count('link')}</b><span>resumos e PDFs</span></div><div style="--c:var(--pink)"><b>${count('video')}</b><span>videoaulas</span></div><div style="--c:var(--sky)"><b>${count('flashcards') + count('dica')}</b><span>flashcards e dicas</span></div></div>
     </div>
     <div class="art" aria-hidden="true">
       <div class="stk s1"><svg viewBox="0 0 120 120"><path d="M60 102S14 74 14 42a24 24 0 0 1 46-10 24 24 0 0 1 46 10c0 32-46 60-46 60z" fill="#ff6fb5" stroke="#111" stroke-width="6" stroke-linejoin="round"/><path d="M30 52h16l7-14 10 28 8-18 4 4h15" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -233,7 +233,7 @@ async function home() {
   <div class="marquee" aria-hidden="true"><div>${Array(2).fill(['Anatomia','Fisiologia','Farmaco','Semiologia','Cardio','Neuro','Pediatria','GO','Cirurgia','Internato','Plantão']).flat().map(t => `<span>${t}</span><i>✦</i>`).join('')}</div></div></section>
   <section class="cat" id="lista"><div class="wrap">
     <div class="bar"><h2>Bora <mark>estudar</mark></h2><input class="search" id="q" type="search" placeholder="🔎 Busca aí: IC, AVC, antibiótico…" aria-label="Buscar" value="${esc(S.q)}"></div>
-    <div class="tabsbar" role="tablist">${areas.map(a => `<button class="atab" role="tab" type="button" data-a="${esc(a)}" aria-selected="${a === S.area}" style="--cc:${a === 'Todas' ? '#fff' : areaColor(a)}"><span class="mini">${STK[a === 'Todas' ? 'sparkle' : themeOf(a).sk[0]]}</span>${esc(a)}<small>${a === 'Todas' ? items.length : items.filter(i => splitCat(i.category)[0] === a).length}</small></button>`).join('')}</div>
+    <div class="tabsbar" role="tablist" ${items.length ? '' : 'hidden'}>${areas.map(a => `<button class="atab" role="tab" type="button" data-a="${esc(a)}" aria-selected="${a === S.area}" style="--cc:${a === 'Todas' ? '#fff' : areaColor(a)}"><span class="mini">${STK[a === 'Todas' ? 'sparkle' : themeOf(a).sk[0]]}</span>${esc(a)}<small>${a === 'Todas' ? items.length : items.filter(i => splitCat(i.category)[0] === a).length}</small></button>`).join('')}</div>
     <div id="ahero"></div>
     <div class="chips" id="discs"></div>
     <div class="grid" id="grid"></div>
@@ -257,7 +257,7 @@ async function home() {
       <span class="cstk">${cardSticker(i)}</span>
       <h3>${esc(i.title)}</h3>${i.description ? `<p>${esc(i.description)}</p>` : ''}
       <span class="foot"><span>${fmtDate(i.created_at)}</span>${i.is_free ? '<span class="tag free">Grátis</span>' : (S.member ? '' : '<span class="tag lock">Alunos</span>')}</span></a>`).join('')
-      : `<div class="empty">${items.length ? 'Nada encontrado com esse filtro.' : 'Nenhum material publicado ainda.'}</div>`;
+      : `<div class="empty">${items.length ? 'Nada encontrado com esse filtro.' : `<span class="em-ico">${STK.sparkle}</span><b>Os primeiros materiais estão chegando!</b><br>Resumos, videoaulas e flashcards aparecem aqui assim que forem publicados.`}</div>`;
     reveal($('#grid'));
     const ah = $('#ahero .areahero');
     if (ah && matchMedia('(hover:hover)').matches) ah.addEventListener('pointermove', e => { const r = ah.getBoundingClientRect(); ah.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); ah.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
