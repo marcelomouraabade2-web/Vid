@@ -14,6 +14,11 @@ const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const heroTitle = t => { const m = t.match(/^(.*?)(Gen\s?Z)$/i); return m ? `${esc(m[1])}<mark>${esc(m[2])}</mark>` : esc(t); };
 const PAL = ['var(--lime)', 'var(--pink)', 'var(--sky)', 'var(--lilac)', 'var(--sun)'];
 const catColor = c => { let h = 0; for (const ch of String(c || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return PAL[h % PAL.length]; };
+const SEP = ' › ';
+const AREAS = C.areas || {};
+const splitCat = c => { const [a, d] = String(c || '').split(SEP); return [a || '', d || '']; };
+const catLabel = c => { const [a, d] = splitCat(c); return d || a; };
+const areaColor = a => { const i = Object.keys(AREAS).indexOf(a); return i >= 0 ? PAL[i % PAL.length] : catColor(a); };
 const fmtDate = d => d ? new Date(d).toLocaleDateString('pt-BR') : '';
 const waLink = () => C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(C.whatsMsg || '')}` : '';
 
@@ -58,10 +63,13 @@ if (!DEMO) {
   $('#demo').hidden = false;
   const now = Date.now();
   let mats = [
-    { id: 'd1', title: 'Insuficiência cardíaca: classificação e manejo', category: 'Cardiologia', kind: 'resumo', description: 'Classificação NYHA e ACC/AHA, sinais clínicos e pilares do tratamento.', body: '## Pontos-chave\n\n- Exemplo de resumo em texto.\n- Aceita **negrito**, listas, tabelas e imagens.\n\n> Dica: escreva em Markdown no painel do administrador.', is_free: true, published: true, created_at: now },
-    { id: 'd2', title: 'Semiologia do tórax', category: 'Semiologia', kind: 'video', description: 'Inspeção, palpação, percussão e ausculta.', video_url: '', is_free: false, published: true, created_at: now - 864e5 },
-    { id: 'd3', title: 'Antibióticos: mapa de espectro', category: 'Farmacologia', kind: 'pdf', description: 'Tabela-resumo para revisão rápida.', is_free: false, published: true, created_at: now - 2 * 864e5 },
-    { id: 'd4', title: 'Helmintíases: nematódeos e platelmintos', category: 'Parasitologia', kind: 'resumo', description: 'Ciclos, clínica e tratamento.', body: 'Conteúdo de exemplo.', is_free: false, published: true, created_at: now - 3 * 864e5 }
+    { id: 'd1', title: 'Insuficiência cardíaca: classificação e manejo', category: 'Clínica Médica › Cardiologia', kind: 'resumo', description: 'Classificação NYHA e ACC/AHA, sinais clínicos e pilares do tratamento.', body: '## Pontos-chave\n\n- Exemplo de resumo em texto.\n- Aceita **negrito**, listas, tabelas e imagens.\n\n> Dica: escreva em Markdown no painel do administrador.', is_free: true, published: true, created_at: now },
+    { id: 'd2', title: 'Semiologia do tórax', category: 'Clínica Médica › Semiologia', kind: 'video', description: 'Inspeção, palpação, percussão e ausculta.', video_url: '', is_free: false, published: true, created_at: now - 864e5 },
+    { id: 'd3', title: 'Antibióticos: mapa de espectro', category: 'Ciclo Básico › Farmacologia', kind: 'pdf', description: 'Tabela-resumo para revisão rápida.', is_free: false, published: true, created_at: now - 2 * 864e5 },
+    { id: 'd4', title: 'Helmintíases: nematódeos e platelmintos', category: 'Ciclo Básico › Parasitologia', kind: 'resumo', description: 'Ciclos, clínica e tratamento.', body: 'Conteúdo de exemplo.', is_free: false, published: true, created_at: now - 3 * 864e5 },
+    { id: 'd5', title: 'Fisiologia cardíaca: ciclo e débito', category: 'Ciclo Básico › Fisiologia', kind: 'video', description: 'Pré-carga, pós-carga e contratilidade sem decoreba.', is_free: true, published: true, created_at: now - 4 * 864e5 },
+    { id: 'd6', title: 'Bronquiolite na emergência', category: 'Pediatria › Pneumopediatria', kind: 'resumo', description: 'Quando internar, o que fazer e o que não fazer.', body: 'Conteúdo de exemplo.', is_free: false, published: true, created_at: now - 5 * 864e5 },
+    { id: 'd7', title: 'Abdome agudo: como não se perder', category: 'Cirurgia › Cirurgia Geral', kind: 'pdf', description: 'Fluxograma de abordagem.', is_free: false, published: true, created_at: now - 6 * 864e5 }
   ];
   let mem = [{ email: 'aluno@exemplo.com', nome: 'Aluno de exemplo', expires_at: null, created_at: now }];
   let logged = false; const subs = [];
@@ -85,7 +93,7 @@ if (!DEMO) {
 }
 
 // ───────── estado ─────────
-const S = { user: null, admin: false, member: false, filter: 'Todos', q: '' };
+const S = { user: null, admin: false, member: false, area: 'Todas', disc: '', q: '' };
 async function refreshAuth() {
   S.user = await api.user().catch(() => null);
   S.admin = S.user ? await api.isAdmin().catch(() => false) : false;
@@ -119,7 +127,9 @@ const paywall = () => `<div class="wall">
 async function home() {
   const items = await api.catalog().catch(e => { app.innerHTML = errBox(e); return null; });
   if (!items) return;
-  const cats = ['Todos', ...new Set(items.map(i => i.category).filter(Boolean))];
+  const used = [...new Set(items.map(i => splitCat(i.category)[0]).filter(Boolean))];
+  const areas = ['Todas', ...Object.keys(AREAS).filter(a => used.includes(a)), ...used.filter(a => !(a in AREAS))];
+  if (!areas.includes(S.area)) { S.area = 'Todas'; S.disc = ''; }
   const count = k => items.filter(i => i.kind === k).length;
   app.innerHTML = `
   <section class="hero"><div class="wrap">
@@ -144,21 +154,25 @@ async function home() {
   <div class="marquee" aria-hidden="true"><div>${Array(2).fill(['Cardio','Neuro','Farmaco','Semiologia','Pediatria','Parasito','Clínica Médica','Cirurgia','Imuno','GO']).flat().map(t => `<span>${t}</span><i>✦</i>`).join('')}</div></div></section>
   <section class="cat" id="lista"><div class="wrap">
     <div class="bar"><h2>Bora <mark>estudar</mark></h2><input class="search" id="q" type="search" placeholder="🔎 Busca aí: IC, AVC, antibiótico…" aria-label="Buscar" value="${esc(S.q)}"></div>
-    <div class="chips">${cats.map(c => `<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c === S.filter}">${esc(c)}</button>`).join('')}</div>
+    <div class="tabsbar" role="tablist">${areas.map(a => `<button class="atab" role="tab" type="button" data-a="${esc(a)}" aria-selected="${a === S.area}" style="--cc:${a === 'Todas' ? '#fff' : areaColor(a)}">${esc(a)}<small>${a === 'Todas' ? items.length : items.filter(i => splitCat(i.category)[0] === a).length}</small></button>`).join('')}</div>
+    <div class="chips" id="discs"></div>
     <div class="grid" id="grid"></div>
   </div></section>`;
   const draw = () => {
     const q = S.q.trim().toLowerCase();
-    const list = items.filter(i => (S.filter === 'Todos' || i.category === S.filter) && (!q || `${i.title} ${i.description || ''} ${i.category || ''}`.toLowerCase().includes(q)));
-    $('#grid').innerHTML = list.length ? list.map(i => `<a class="card" href="#m-${esc(i.id)}" style="--cc:${catColor(i.category)}">
-      <span class="k">${ico(i.kind)} ${esc((KIND[i.kind] || KIND.resumo)[0])}${i.category ? ' · ' + esc(i.category) : ''}</span>
+    const discs = S.area === 'Todas' ? [] : [...new Set(items.filter(i => splitCat(i.category)[0] === S.area).map(i => splitCat(i.category)[1]).filter(Boolean))];
+    $('#discs').innerHTML = discs.length ? ['', ...discs].map(d => `<button class="chip" type="button" data-d="${esc(d)}" aria-pressed="${d === S.disc}">${d ? esc(d) : 'Tudo de ' + esc(S.area)}</button>`).join('') : '';
+    $('#discs').querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { S.disc = b.dataset.d; draw(); }));
+    const list = items.filter(i => { const [a, d] = splitCat(i.category); return (S.area === 'Todas' || a === S.area) && (!S.disc || d === S.disc); }).filter(i => (!q || `${i.title} ${i.description || ''} ${i.category || ''}`.toLowerCase().includes(q)));
+    $('#grid').innerHTML = list.length ? list.map(i => `<a class="card" href="#m-${esc(i.id)}" style="--cc:${areaColor(splitCat(i.category)[0])}">
+      <span class="k">${ico(i.kind)} ${esc((KIND[i.kind] || KIND.resumo)[0])}${i.category ? ' · ' + esc(catLabel(i.category)) : ''}</span>
       <h3>${esc(i.title)}</h3>${i.description ? `<p>${esc(i.description)}</p>` : ''}
       <span class="foot"><span>${fmtDate(i.created_at)}</span>${i.is_free ? '<span class="tag free">Grátis</span>' : (S.member ? '' : '<span class="tag lock">Alunos</span>')}</span></a>`).join('')
       : `<div class="empty">${items.length ? 'Nada encontrado com esse filtro.' : 'Nenhum material publicado ainda.'}</div>`;
   };
   draw();
   $('#q').addEventListener('input', e => { S.q = e.target.value; draw(); });
-  app.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { S.filter = b.dataset.c; app.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); }));
+  app.querySelectorAll('.atab').forEach(b => b.addEventListener('click', () => { S.area = b.dataset.a; S.disc = ''; app.querySelectorAll('.atab').forEach(x => x.setAttribute('aria-selected', x === b)); draw(); }));
 }
 
 function embed(url) {
@@ -191,7 +205,7 @@ async function material(id) {
   app.innerHTML = `<div class="wrap page"><a class="back" href="#">← Todos os materiais</a><article class="doc">
     <span class="tag ${head.is_free ? 'free' : 'lock'}">${head.is_free ? 'Grátis' : 'Alunos'}</span>
     <h1>${esc(head.title)}</h1>
-    <div class="meta">${esc((KIND[head.kind] || KIND.resumo)[0])}${head.category ? ' · ' + esc(head.category) : ''} · ${fmtDate(head.created_at)}</div>
+    <div class="meta">${esc((KIND[head.kind] || KIND.resumo)[0])}${head.category ? ' · ' + esc(splitCat(head.category).filter(Boolean).join(' · ')) : ''} · ${fmtDate(head.created_at)}</div>
     ${head.description ? `<p style="font-size:18px;color:var(--ink2)">${esc(head.description)}</p>` : ''}
     ${body}</article></div>`;
 }
@@ -242,12 +256,16 @@ async function adminMaterials(edit) {
   const all = await api.allMaterials().catch(e => { $('#adm').innerHTML = `<div class="msg err">${esc(traduz(e))}</div>`; return null; });
   if (!all) return;
   const m = edit || { title: '', category: '', kind: 'resumo', description: '', body: '', video_url: '', is_free: false, published: true };
-  const cats = [...new Set(all.map(x => x.category).filter(Boolean))];
+  const [ma, md] = splitCat(m.category);
+  const areaList = [...new Set([...Object.keys(AREAS), ...all.map(x => splitCat(x.category)[0]).filter(Boolean)])];
+  const discsOf = a => [...new Set([...(AREAS[a] || []), ...all.filter(x => splitCat(x.category)[0] === a).map(x => splitCat(x.category)[1]).filter(Boolean)])];
   $('#adm').innerHTML = `<div class="admin">
     <form class="panel" id="mf" novalidate>
       <h2>${m.id ? 'Editar material' : 'Novo material'}</h2>
       <label for="mt">Título</label><input id="mt" type="text" required value="${esc(m.title)}">
-      <div class="row"><div><label for="mc">Disciplina</label><input id="mc" type="text" list="cats" value="${esc(m.category || '')}" placeholder="Ex.: Cardiologia"><datalist id="cats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist></div>
+      <div class="row"><div><label for="ma">Aba (grande área)</label><input id="ma" type="text" list="areasdl" value="${esc(ma)}" placeholder="Ex.: Clínica Médica"><datalist id="areasdl">${areaList.map(c => `<option value="${esc(c)}">`).join('')}</datalist></div>
+      <div><label for="mc">Disciplina</label><input id="mc" type="text" list="discsdl" value="${esc(md)}" placeholder="Ex.: Cardiologia"><datalist id="discsdl"></datalist></div></div>
+      <div class="row">
       <div><label for="mk">Tipo</label><select id="mk">${Object.entries(KIND).map(([k, v]) => `<option value="${k}" ${k === m.kind ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></div></div>
       <label for="md">Descrição curta (aparece na vitrine)</label><input id="md" type="text" value="${esc(m.description || '')}">
       <label for="mv">Link do vídeo (YouTube, Vimeo) ou link externo</label><input id="mv" type="url" value="${esc(m.video_url || '')}" placeholder="https://">
@@ -258,10 +276,12 @@ async function adminMaterials(edit) {
       <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn pri" type="submit">${m.id ? 'Salvar alterações' : 'Publicar material'}</button>${m.id ? '<button class="btn" type="button" id="cancel">Cancelar</button>' : ''}</div>
       <div id="mm"></div>
     </form>
-    <div class="panel"><h2>Publicados (${all.length})</h2><div class="list">${all.map(x => `<div class="li"><span class="t"><b>${esc(x.title)}</b><small>${esc((KIND[x.kind] || KIND.resumo)[0])}${x.category ? ' · ' + esc(x.category) : ''} · ${fmtDate(x.created_at)}</small></span>
+    <div class="panel"><h2>Publicados (${all.length})</h2><div class="list">${all.map(x => `<div class="li"><span class="t"><b>${esc(x.title)}</b><small>${esc((KIND[x.kind] || KIND.resumo)[0])}${x.category ? ' · ' + esc(splitCat(x.category).filter(Boolean).join(' › ')) : ''} · ${fmtDate(x.created_at)}</small></span>
       ${x.published ? '' : '<span class="tag draft">Rascunho</span>'}${x.is_free ? '<span class="tag free">Grátis</span>' : ''}
       <button class="btn sm" type="button" data-e="${esc(x.id)}">Editar</button><button class="btn sm danger" type="button" data-d="${esc(x.id)}">Apagar</button></div>`).join('') || '<div class="empty">Nenhum material ainda.</div>'}</div></div>
   </div>`;
+  const fillDiscs = () => { $('#discsdl').innerHTML = discsOf($('#ma').value.trim()).map(d => `<option value="${esc(d)}">`).join(''); };
+  fillDiscs(); $('#ma').addEventListener('input', fillDiscs);
   $('#cancel')?.addEventListener('click', () => adminMaterials());
   $('#adm').querySelectorAll('[data-e]').forEach(b => b.addEventListener('click', () => adminMaterials(all.find(x => String(x.id) === b.dataset.e))));
   $('#adm').querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', async () => {
@@ -270,7 +290,7 @@ async function adminMaterials(edit) {
   }));
   $('#mf').addEventListener('submit', async e => {
     e.preventDefault(); const msg = $('#mm'); const btn = e.submitter;
-    const data = { title: $('#mt').value.trim(), category: $('#mc').value.trim() || null, kind: $('#mk').value, description: $('#md').value.trim() || null, video_url: $('#mv').value.trim() || null, body: $('#mb').value || null, is_free: $('#mfree').checked, published: $('#mpub').checked };
+    const data = { title: $('#mt').value.trim(), category: [$('#ma').value.trim(), $('#mc').value.trim()].filter(Boolean).join(SEP) || null, kind: $('#mk').value, description: $('#md').value.trim() || null, video_url: $('#mv').value.trim() || null, body: $('#mb').value || null, is_free: $('#mfree').checked, published: $('#mpub').checked };
     if (m.id) data.id = m.id;
     if (!data.title) { msg.className = 'msg err'; msg.textContent = 'Dê um título ao material.'; return; }
     btn.disabled = true; msg.className = 'msg'; msg.textContent = $('#mf2').files[0] ? 'Enviando arquivo…' : 'Salvando…';
