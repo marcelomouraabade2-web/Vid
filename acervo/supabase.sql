@@ -1,6 +1,6 @@
 -- Acervo de materiais: estrutura do banco, regras de acesso e armazenamento de arquivos.
 -- Cole tudo no Supabase em: SQL Editor → New query → Run.
--- ANTES de rodar, troque o e-mail na última linha pelo e-mail que você vai usar para entrar como administrador.
+-- Não precisa editar nada. A primeira conta criada no site vira administradora.
 
 create extension if not exists pgcrypto;
 
@@ -90,5 +90,14 @@ create policy "admin altera arquivos" on storage.objects for update using (bucke
 drop policy if exists "admin apaga arquivos" on storage.objects;
 create policy "admin apaga arquivos" on storage.objects for delete using (bucket_id = 'materiais' and public.is_admin());
 
--- TROQUE pelo seu e-mail de administrador:
-insert into public.admins (email) values (lower('SEU-EMAIL@exemplo.com')) on conflict do nothing;
+-- Administrador: a PRIMEIRA conta criada no site vira administradora automaticamente.
+create or replace function public.first_admin() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from public.admins) then
+    insert into public.admins (email) values (lower(new.email));
+  end if;
+  return new;
+end $$;
+drop trigger if exists first_admin on auth.users;
+create trigger first_admin after insert on auth.users for each row execute function public.first_admin();
