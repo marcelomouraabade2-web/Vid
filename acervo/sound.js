@@ -22,6 +22,7 @@ const tone = (freq, t0, dur, { type = 'sine', vol = 0.08, to = null, attack = 0.
 const SFX = {
   click: () => ready() && (tone(900, 0, 0.07, { type: 'triangle', vol: 0.05, to: 520 }), tone(1800, 0, 0.03, { vol: 0.015 })),
   tab: () => ready() && (tone(660, 0, 0.06, { type: 'triangle', vol: 0.05 }), tone(990, 0.05, 0.09, { type: 'triangle', vol: 0.05 })),
+  flip: () => ready() && (tone(380, 0, 0.12, { vol: 0.035, to: 760 }), tone(1200, 0.05, 0.05, { vol: 0.012 })),
   pop: () => ready() && tone(520, 0, 0.12, { vol: 0.06, to: 1040 }),
   error: () => ready() && (tone(300, 0, 0.12, { type: 'triangle', vol: 0.06, to: 220 }), tone(220, 0.12, 0.16, { type: 'triangle', vol: 0.05, to: 170 })),
   success: () => ready() && [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.07, 0.22, { type: 'triangle', vol: 0.06 })),

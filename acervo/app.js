@@ -6,6 +6,9 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const DEMO = !C.supabaseUrl || C.supabaseUrl.includes('SEU-PROJETO') || !C.supabaseAnonKey || C.supabaseAnonKey.includes('COLE');
 const KIND = {
   resumo: ['Resumo', '<path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h7"/>'],
+  texto: ['Texto', '<path d="M4 6h16 M4 10h16 M4 14h16 M4 18h10"/>'],
+  flashcards: ['Flashcards', '<rect x="7" y="3" width="14" height="14" rx="3"/><path d="M4 7v11a3 3 0 0 0 3 3h11"/>'],
+  dica: ['Dica', '<path d="M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z"/>'],
   video: ['Videoaula', '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>'],
   pdf: ['PDF', '<path d="M6 3h9l4 4v14H6z M14 3v5h5"/><path d="M9 14h6 M9 17h4"/>'],
   link: ['Link', '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1 M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>']
@@ -45,6 +48,21 @@ const confete = (n = 60) => { const box = document.createElement('div'); box.cla
   document.body.appendChild(box); setTimeout(() => box.remove(), 3400); };
 const toast = (html, ms = 2600) => { document.querySelector('.toast')?.remove(); const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.innerHTML = html; document.body.appendChild(t); requestAnimationFrame(() => t.classList.add('in')); setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 400); }, ms); };
 const boasVindasDeVolta = () => { const n = primeiro(S.profile?.nome); SND('brand'); confete(36); toast(`<span class="tstk">${STK.heart}</span><div><b>Bem-vindo(a) de volta${n ? ', ' + esc(n) : ''}! 💚</b><small>${S.admin ? 'Seu painel está pronto.' : 'Bora continuar de onde parou?'}</small></div>`); };
+const mix = (hex, t = .42) => { const a = [0xfb, 0xf8, 0xf1], h = String(hex || '').replace('#', ''); if (h.length !== 6) return ''; const b = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+const setTint = hex => document.documentElement.style.setProperty('--pagebg', (hex && mix(hex)) || '#fbf8f1');
+// revela os cartões suavemente conforme entram na tela
+const revealer = 'IntersectionObserver' in window ? new IntersectionObserver(es => { let n = 0; es.forEach(e => { if (e.isIntersecting) { e.target.style.setProperty('--j', (n++ * 70) + 'ms'); e.target.classList.add('in'); revealer.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px' }) : null;
+const reveal = root => root.querySelectorAll('.rv').forEach(el => revealer ? revealer.observe(el) : el.classList.add('in'));
+// flashcards: "Pergunta :: Resposta" por linha, ou blocos P: / R:
+const parseCards = txt => { const out = []; let tema = '', cur = null, campo = '';
+  for (const raw of String(txt || '').split(/\r?\n/)) { const l = raw.trim();
+    if (/^#{1,3}\s/.test(l)) { tema = l.replace(/^#+\s*/, ''); cur = null; continue; }
+    if (l.includes('::')) { const [f, ...b] = l.split('::'); out.push({ f: f.trim(), b: b.join('::').trim(), tema }); cur = null; continue; }
+    let m = l.match(/^(P|F|Pergunta|Frente)\s*[:.)-]\s*(.*)$/i); if (m) { cur = { f: m[2], b: '', tema }; out.push(cur); campo = 'f'; continue; }
+    m = l.match(/^(R|V|Resposta|Verso)\s*[:.)-]\s*(.*)$/i); if (m && cur) { cur.b = m[2]; campo = 'b'; continue; }
+    if (cur && l) cur[campo] += '\n' + l; }
+  return out.filter(c => c.f && c.b); };
+const md = t => DOMPurify.sanitize(marked.parse(String(t || '')));
 const AVISO_EDU = 'Conteúdo exclusivamente educacional, voltado a estudantes de medicina. Não substitui livros-texto, diretrizes, a orientação de professores e preceptores nem a avaliação médica individual. Não use para autodiagnóstico ou automedicação.';
 const fmtDate = d => d ? new Date(d).toLocaleDateString('pt-BR') : '';
 const waLink = () => C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(C.whatsMsg || '')}` : '';
@@ -112,6 +130,9 @@ if (!DEMO) {
     { id: 'd7', title: 'Abdome agudo: como não se perder', category: 'Internato › Cirurgia Geral', kind: 'pdf', description: 'Fluxograma de abordagem.', is_free: false, published: true, created_at: now - 6 * 864e5 },
     { id: 'd8', title: 'Pré-natal de baixo risco', category: 'Ciclo Clínico › Obstetrícia', kind: 'resumo', description: 'Consultas, exames por trimestre e suplementação.', body: 'Conteúdo de exemplo.', is_free: true, published: true, created_at: now - 7 * 864e5 },
     { id: 'd9', title: 'Sangramento uterino anormal', category: 'Ciclo Clínico › Ginecologia', kind: 'video', description: 'PALM-COEIN sem decoreba.', is_free: false, published: true, created_at: now - 8 * 864e5 },
+    { id: 'd11', title: 'Flashcards: insuficiência cardíaca', category: 'Ciclo Clínico › Cardiologia', kind: 'flashcards', description: 'Revisão rápida em cartões. Toque para virar.', body: '# Classificação\nO que define a classe IV da NYHA? :: Sintomas mesmo em repouso.\nO que define a classe I da NYHA? :: Doença cardíaca sem limitação para atividades habituais.\n\n# Exame físico\nP: Qual é a tríade de Beck?\nR: **Hipotensão**, **turgência jugular** e **abafamento de bulhas** (tamponamento cardíaco).', is_free: true, published: true, created_at: now - 3600e3 },
+    { id: 'd12', title: 'Macete: nervos cranianos', category: 'Ciclo Básico › Neuroanatomia', kind: 'dica', description: 'Uma frase que salva na prova prática.', body: '**Exemplo de dica.** Escreva aqui o macete em 1 ou 2 linhas.\n\n👉 Na prova: diga como o assunto costuma cair.', is_free: true, published: true, created_at: now - 7200e3 },
+    { id: 'd13', title: 'Como estudar no internato sem surtar', category: 'Internato › Preparação para Residência', kind: 'texto', description: 'Texto corrido, para ler com calma.', body: 'Exemplo de **texto corrido**. Escreva em parágrafos, deixando uma linha em branco entre eles.\n\n## Subtítulo\n\nO site mostra o tempo de leitura e uma barrinha de progresso no topo.', is_free: false, published: true, created_at: now - 10800e3 },
     { id: 'd10', title: 'Marcos do desenvolvimento', category: 'Ciclo Clínico › Pediatria', kind: 'pdf', description: 'Do sorriso social aos primeiros passos.', is_free: false, published: true, created_at: now - 9 * 864e5 }
   ];
   let mem = [{ email: 'ana.souza@exemplo.com', nome: 'Ana Souza', expires_at: '2027-03-30', created_at: now }];
@@ -199,7 +220,7 @@ async function home() {
         ${S.member ? '<a class="btn pri" href="#lista">Bora estudar →</a>' : `<a class="btn pri" href="#acesso">Quero acesso →</a>`}
         ${S.user ? '' : '<a class="btn ghost" href="#entrar">Já sou aluno</a>'}
       </div>
-      <div class="stats"><div style="--c:var(--lime)"><b>${count('resumo')}</b><span>resumos</span></div><div style="--c:var(--pink)"><b>${count('video')}</b><span>videoaulas</span></div><div style="--c:var(--sky)"><b>${count('pdf') + count('link')}</b><span>PDFs e links</span></div></div>
+      <div class="stats"><div style="--c:var(--lime)"><b>${count('resumo') + count('texto') + count('pdf') + count('link')}</b><span>resumos e PDFs</span></div><div style="--c:var(--pink)"><b>${count('video')}</b><span>videoaulas</span></div><div style="--c:var(--sky)"><b>${count('flashcards') + count('dica')}</b><span>flashcards e dicas</span></div></div>
     </div>
     <div class="art" aria-hidden="true">
       <div class="stk s1"><svg viewBox="0 0 120 120"><path d="M60 102S14 74 14 42a24 24 0 0 1 46-10 24 24 0 0 1 46 10c0 32-46 60-46 60z" fill="#ff6fb5" stroke="#111" stroke-width="6" stroke-linejoin="round"/><path d="M30 52h16l7-14 10 28 8-18 4 4h15" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -222,32 +243,47 @@ async function home() {
     const q = S.q.trim().toLowerCase();
     const discs = S.area === 'Todas' ? [] : [...new Set(items.filter(i => splitCat(i.category)[0] === S.area).map(i => splitCat(i.category)[1]).filter(Boolean))];
     const th = themeOf(S.area);
-    $('#ahero').innerHTML = S.area === 'Todas' ? '' : `<div class="areahero ${anim ? (dir < 0 ? 'from-l' : 'from-r') : ''}" style="--bgc:${th.bg};--cc:${areaColor(S.area)}">
+    setTint(S.area === 'Todas' ? '' : th.bg);
+    $('#ahero').innerHTML = S.area === 'Todas' ? '' : `<div class="areahero ${anim ? 'enter' : ''}" style="--d:${dir < 0 ? -1 : 1};--bgc:${th.bg};--cc:${areaColor(S.area)}">
       <div class="ah-txt"><span class="ah-kick">aba</span><h3>${esc(S.area)}</h3><p>${esc(th.tag)}</p></div>
       <div class="ah-art">${th.sk.map((k, n) => `<span class="ah-s ah${n}">${STK[k]}</span>`).join('')}</div>
       <span class="confete c1"></span><span class="confete c2"></span><span class="confete c3"></span></div>`;
     $('#discs').innerHTML = discs.length ? ['', ...discs].map(d => `<button class="chip" type="button" data-d="${esc(d)}" aria-pressed="${d === S.disc}">${d ? esc(d) : 'Tudo de ' + esc(S.area)}</button>`).join('') : '';
     $('#discs').querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { S.disc = b.dataset.d; dir = 0; draw(); }));
     const list = items.filter(i => { const [a, d] = splitCat(i.category); return (S.area === 'Todas' || a === S.area) && (!S.disc || d === S.disc); }).filter(i => (!q || `${i.title} ${i.description || ''} ${i.category || ''}`.toLowerCase().includes(q)));
-    $('#grid').className = 'grid' + (anim ? ' anim' : '');
-    $('#grid').innerHTML = list.length ? list.map((i, n) => `<a class="card" href="#m-${esc(i.id)}" style="--cc:${areaColor(splitCat(i.category)[0])};--i:${Math.min(n, 12)}">
+    $('#grid').className = 'grid';
+    $('#grid').innerHTML = list.length ? list.map((i, n) => `<a class="card ${anim ? 'rv' : ''} k-${esc(i.kind)}" href="#m-${esc(i.id)}" style="--cc:${areaColor(splitCat(i.category)[0])};--i:${Math.min(n, 12)}">
       <span class="k">${ico(i.kind)} ${esc((KIND[i.kind] || KIND.resumo)[0])}${i.category ? ' · ' + esc(catLabel(i.category)) : ''}</span>
       <span class="cstk">${cardSticker(i)}</span>
       <h3>${esc(i.title)}</h3>${i.description ? `<p>${esc(i.description)}</p>` : ''}
       <span class="foot"><span>${fmtDate(i.created_at)}</span>${i.is_free ? '<span class="tag free">Grátis</span>' : (S.member ? '' : '<span class="tag lock">Alunos</span>')}</span></a>`).join('')
       : `<div class="empty">${items.length ? 'Nada encontrado com esse filtro.' : 'Nenhum material publicado ainda.'}</div>`;
+    reveal($('#grid'));
+    const ah = $('#ahero .areahero');
+    if (ah && matchMedia('(hover:hover)').matches) ah.addEventListener('pointermove', e => { const r = ah.getBoundingClientRect(); ah.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); ah.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
   };
   draw();
   $('#q').addEventListener('input', e => { S.q = e.target.value; draw(false); });
   const tabs = [...app.querySelectorAll('.atab')];
-  const go = a => { if (a === S.area) return; dir = areas.indexOf(a) - areas.indexOf(S.area); S.area = a; S.disc = ''; SND('tab');
-    tabs.forEach(x => x.setAttribute('aria-selected', x.dataset.a === a)); tabs.find(x => x.dataset.a === a)?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); draw(); };
+  const palco = [$('#ahero'), $('#discs'), $('#grid')];
+  let trocando = false;
+  const go = a => { if (a === S.area || trocando) return; dir = areas.indexOf(a) - areas.indexOf(S.area); S.area = a; S.disc = ''; SND('tab');
+    tabs.forEach(x => x.setAttribute('aria-selected', x.dataset.a === a));
+    const bar = app.querySelector('.tabsbar'), t = tabs.find(x => x.dataset.a === a); if (bar && t) bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+    // saída suave, depois entrada
+    trocando = true; palco.forEach(el => { el.style.setProperty('--d', dir < 0 ? -1 : 1); el.classList.remove('drag'); el.style.removeProperty('--dx'); el.classList.add('saindo'); });
+    setTimeout(() => { palco.forEach(el => el.classList.remove('saindo')); draw(); trocando = false; }, 260); };
   tabs.forEach(b => b.addEventListener('click', () => go(b.dataset.a)));
-  // deslizar o dedo para trocar de aba (celular)
-  let sx = 0, sy = 0; const zona = $('#lista');
-  zona.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-  zona.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 70 && Math.abs(dy) < 50 && !e.target.closest('.tabsbar, .chips')) { const i = areas.indexOf(S.area) + (dx < 0 ? 1 : -1); if (i >= 0 && i < areas.length) go(areas[i]); } }, { passive: true });
+  // deslizar o dedo para trocar de aba (celular): o conteúdo acompanha o dedo
+  let sx = 0, sy = 0, eixo = '', fora = false; const zona = $('#lista');
+  const arrasta = dx => palco.forEach(el => { el.classList.add('drag'); el.style.setProperty('--dx', dx + 'px'); });
+  const solta = () => palco.forEach(el => { el.classList.remove('drag'); el.style.removeProperty('--dx'); });
+  zona.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; eixo = ''; fora = !!e.target.closest('.tabsbar, .chips, .search'); }, { passive: true });
+  zona.addEventListener('touchmove', e => { if (fora || trocando) return; const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+    if (!eixo && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) eixo = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+    if (eixo !== 'x') return; const i = areas.indexOf(S.area) + (dx < 0 ? 1 : -1); arrasta((i >= 0 && i < areas.length ? .45 : .15) * dx); }, { passive: true });
+  zona.addEventListener('touchend', e => { if (eixo !== 'x' || fora) return; const dx = e.changedTouches[0].clientX - sx; const i = areas.indexOf(S.area) + (dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 70 && i >= 0 && i < areas.length) go(areas[i]); else solta(); }, { passive: true });
 }
 
 function embed(url) {
@@ -273,20 +309,76 @@ async function material(id) {
     const isVid = /\.(mp4|webm|mov)$/i.test(m.file_path || '');
     const isLink = m.kind === 'link' && m.video_url && !/youtu|vimeo/.test(m.video_url);
     body = (m.video_url && !isLink ? embed(m.video_url) : '') + (isLink ? `<p><a class="btn pri" href="${esc(m.video_url)}" target="_blank" rel="noopener">Abrir link</a></p>` : '') + (isVid && fileUrl ? embed(fileUrl) : '')
-      + (m.body ? `<div class="prose">${DOMPurify.sanitize(marked.parse(m.body))}</div>` : '')
+      + (m.kind === 'flashcards' ? '<div id="deck"></div>' : m.kind === 'dica' && m.body ? `<div class="dicabox"><span class="dstk">💡</span><span class="fita"></span><div class="prose">${md(m.body)}</div></div>` : m.body ? `<div class="prose" id="leitura">${md(m.body)}</div>` : '')
       + (fileUrl && !isVid ? `<p><a class="btn dark" href="${esc(fileUrl)}" target="_blank" rel="noopener">Abrir arquivo</a></p>${/\.pdf$/i.test(m.file_path) ? `<iframe class="pdf" src="${esc(fileUrl)}" title="PDF"></iframe>` : /\.(png|jpe?g|webp|gif)$/i.test(m.file_path) ? `<img src="${esc(fileUrl)}" alt="" style="max-width:100%;border-radius:12px">` : ''}` : '')
-      + (DEMO && m.file_path === undefined && m.kind !== 'resumo' ? '<div class="empty">No modo de demonstração não há arquivo nem vídeo.</div>' : '');
+      + (DEMO && m.file_path === undefined && /video|pdf|link/.test(m.kind) ? '<div class="empty">No modo de demonstração não há arquivo nem vídeo.</div>' : '');
   }
-  const [ha] = splitCat(head.category); const hth = themeOf(ha);
+  const [ha] = splitCat(head.category); const hth = themeOf(ha); setTint(hth.bg);
+  const palavras = m && m.body && m.kind !== 'flashcards' ? m.body.split(/\s+/).length : 0;
   const wm = m && S.user ? `style="--wm:url(&quot;data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='320' height='180'><text x='10' y='110' transform='rotate(-24 160 90)' font-family='sans-serif' font-size='15' fill='rgba(17,17,17,0.07)'>${S.user.email.replace(/[<>&'"]/g, '')}</text></svg>`)}&quot;)"` : '';
   app.innerHTML = `<div class="wrap page"><a class="back" href="#">← Todos os materiais</a><article class="doc ${wm ? 'wm' : ''}" ${wm}>
     ${ha ? `<div class="docband" style="--bgc:${hth.bg}"><span>${esc(ha)}</span>${hth.sk.slice(0, 3).map(k => `<i>${STK[k]}</i>`).join('')}</div>` : ''}
     <span class="tag ${head.is_free ? 'free' : 'lock'}">${head.is_free ? 'Grátis' : 'Alunos'}</span>
     <h1>${esc(head.title)}</h1>
-    <div class="meta">${esc((KIND[head.kind] || KIND.resumo)[0])}${head.category ? ' · ' + esc(splitCat(head.category).filter(Boolean).join(' · ')) : ''} · ${fmtDate(head.created_at)}</div>
+    <div class="meta">${esc((KIND[head.kind] || KIND.resumo)[0])}${head.category ? ' · ' + esc(splitCat(head.category).filter(Boolean).join(' · ')) : ''} · ${fmtDate(head.created_at)}${palavras > 150 ? ` · ⏱️ ${Math.max(1, Math.round(palavras / 200))} min de leitura` : ''}</div>
     ${head.description ? `<p style="font-size:18px;color:var(--ink2)">${esc(head.description)}</p>` : ''}
     ${body}
     <aside class="aviso">⚕️ ${AVISO_EDU} Material protegido por direitos autorais, de uso pessoal e intransferível: não compartilhe, revenda nem republique.</aside></article></div>`;
+  if (m && m.kind === 'flashcards') deck($('#deck'), parseCards(m.body), 'fc_' + m.id);
+  if ($('#leitura') && palavras > 150) progressoLeitura();
+}
+
+function progressoLeitura() {
+  const bar = document.createElement('div'); bar.className = 'lerbar'; bar.innerHTML = '<i></i>'; document.body.appendChild(bar);
+  const doc = $('#leitura'); const upd = () => { if (!doc.isConnected) { removeEventListener('scroll', upd); bar.remove(); return; } const r = doc.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (innerHeight * .4 - r.top) / r.height)); bar.firstChild.style.transform = `scaleX(${p})`; };
+  addEventListener('scroll', upd, { passive: true }); upd();
+}
+
+// ───────── flashcards ─────────
+function deck(el, cards, key) {
+  if (!el) return;
+  if (!cards.length) { el.innerHTML = '<div class="empty">Este deck ainda não tem cartões.</div>'; return; }
+  let res = {}; try { res = JSON.parse(localStorage.getItem(key) || '{}'); } catch {}
+  let ordem = cards.map((_, i) => i), pos = 0, virado = false;
+  const salva = () => { try { localStorage.setItem(key, JSON.stringify(res)); } catch {} };
+  el.innerHTML = `<div class="deck">
+    <div class="dk-top"><b id="dkc"></b><div class="dk-bar"><i id="dkb"></i></div><button class="btn sm" type="button" id="dksh" title="Embaralhar">🔀 <span>Embaralhar</span></button></div>
+    <div class="dk-stage" id="dks"></div>
+    <div class="dk-act"><button class="btn sm dk-nav" type="button" id="dkp" aria-label="Anterior">←</button><button class="btn dk-no" type="button" id="dkn">😅 Errei</button><button class="btn pri dk-ok" type="button" id="dko">😎 Acertei</button><button class="btn sm dk-nav" type="button" id="dkx" aria-label="Próximo">→</button></div>
+    <p class="dk-kb">Toque no cartão para virar · deslize para os lados · no teclado: espaço, ← →, 1 errei, 2 acertei</p></div>`;
+  const stage = el.querySelector('#dks');
+  const card = (c, i) => `<div class="fc" tabindex="0" role="button" aria-label="Cartão ${i + 1}: toque para virar"><div class="fc-in">
+      <div class="fc-f">${c.tema ? `<span class="fc-tema">${esc(c.tema)}</span>` : ''}<small>pergunta</small><div class="fc-t">${md(c.f)}</div><span class="fc-hint">toque para ver a resposta ↻</span></div>
+      <div class="fc-b"><small>resposta</small><div class="fc-t">${md(c.b)}</div>${res[i] ? `<span class="fc-st ${res[i]}">${res[i] === 'ok' ? 'você acertou da última vez' : 'você errou da última vez'}</span>` : ''}</div></div></div>`;
+  const placar = () => { el.querySelector('#dkc').textContent = `${Math.min(pos + 1, ordem.length)} / ${ordem.length}`; el.querySelector('#dkb').style.transform = `scaleX(${Math.min(pos, ordem.length) / ordem.length})`; };
+  const troca = (novo, d) => { const velho = stage.querySelector('.fc-wrap:not(.sai)'); if (velho) { velho.style.setProperty('--d', d); velho.classList.add('sai'); setTimeout(() => velho.remove(), 500); }
+    novo.style.setProperty('--d', d); stage.appendChild(novo); requestAnimationFrame(() => requestAnimationFrame(() => novo.classList.remove('entra'))); };
+  const show = (d = 1) => {
+    virado = false; placar();
+    if (pos >= ordem.length) return fim();
+    const novo = document.createElement('div'); novo.className = 'fc-wrap entra'; novo.innerHTML = card(cards[ordem[pos]], ordem[pos]); troca(novo, d);
+    const fc = novo.querySelector('.fc'); fc.addEventListener('click', vira); fc.addEventListener('keydown', e => { if (e.key === 'Enter') vira(); });
+    el.querySelector('.dk-act').classList.remove('off');
+  };
+  const vira = () => { const fc = stage.querySelector('.fc-wrap:not(.sai) .fc'); if (!fc) return; virado = !virado; fc.classList.toggle('flip', virado); SND('flip'); };
+  const anda = d => { const p = pos + d; if (p < 0 || p > ordem.length) return; pos = p; show(d); };
+  const marca = v => { if (pos >= ordem.length) return; res[ordem[pos]] = v; salva(); SND(v === 'ok' ? 'pop' : 'error'); stage.querySelector('.fc-wrap:not(.sai)')?.classList.add(v === 'ok' ? 'acertou' : 'errou'); setTimeout(() => anda(1), 260); };
+  const fim = () => { const erros = ordem.filter(i => res[i] === 'no'); const ok = ordem.filter(i => res[i] === 'ok').length;
+    el.querySelector('.dk-act').classList.add('off'); SND(ok === ordem.length ? 'success' : 'pop'); if (ok === ordem.length) confete(70);
+    const f = document.createElement('div'); f.className = 'fc-wrap entra'; f.innerHTML = `<div class="dk-fim"><span class="dk-emoji">${ok === ordem.length ? '🏆' : ok >= ordem.length * .7 ? '🔥' : '💪'}</span><h3>Você acertou ${ok} de ${ordem.length}</h3><p>${ok === ordem.length ? 'Gabaritou! Volte amanhã para fixar.' : 'Revise agora os que errou e de novo amanhã: é a repetição espaçada que faz grudar.'}</p>
+      <div class="dk-fbt">${erros.length ? `<button class="btn pri" type="button" id="dkre">${erros.length === 1 ? 'Rever o que errei' : `Rever os ${erros.length} que errei`}</button>` : ''}<button class="btn" type="button" id="dkag">Recomeçar tudo</button></div></div>`;
+    troca(f, 1);
+    f.querySelector('#dkre')?.addEventListener('click', () => { ordem = erros; pos = 0; show(1); });
+    f.querySelector('#dkag').addEventListener('click', () => { ordem = cards.map((_, i) => i); pos = 0; show(1); }); };
+  el.querySelector('#dkp').onclick = () => anda(-1); el.querySelector('#dkx').onclick = () => anda(1);
+  el.querySelector('#dko').onclick = () => marca('ok'); el.querySelector('#dkn').onclick = () => marca('no');
+  el.querySelector('#dksh').onclick = () => { for (let i = ordem.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ordem[i], ordem[j]] = [ordem[j], ordem[i]]; } pos = 0; show(1); };
+  const kb = e => { if (!el.isConnected) return removeEventListener('keydown', kb); if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+    if (e.key === ' ') { e.preventDefault(); vira(); } else if (e.key === 'ArrowRight') anda(1); else if (e.key === 'ArrowLeft') anda(-1); else if (e.key === '1') marca('no'); else if (e.key === '2') marca('ok'); };
+  addEventListener('keydown', kb);
+  let sx = 0, sy = 0; stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); anda(dx < 0 ? 1 : -1); } });
+  show(1);
 }
 
 function access() {
@@ -478,7 +570,10 @@ async function adminMaterials(edit) {
       <label for="md">Descrição curta (aparece na vitrine)</label><input id="md" type="text" value="${esc(m.description || '')}">
       <label for="mv">Link do vídeo (YouTube, Vimeo) ou link externo</label><input id="mv" type="url" value="${esc(m.video_url || '')}" placeholder="https://">
       <label for="mf2">Arquivo (PDF, imagem ou vídeo)${m.file_path ? ` · atual: ${esc(m.file_path)}` : ''}</label><input id="mf2" type="file" accept=".pdf,image/*,video/*">
-      <label for="mb">Texto do resumo (aceita Markdown: ## título, **negrito**, - listas)</label><textarea id="mb">${esc(m.body || '')}</textarea>
+      <div class="mbhead"><label for="mb" id="mbl"></label><button class="btn sm" type="button" id="mmod">✍️ Usar modelo</button></div>
+      <div class="mbhelp" id="mbh"></div>
+      <textarea id="mb">${esc(m.body || '')}</textarea>
+      <div class="mbinfo" id="mbi"></div>
       <label class="check"><input id="mfree" type="checkbox" ${m.is_free ? 'checked' : ''}> Grátis (qualquer pessoa vê)</label>
       <label class="check"><input id="mpub" type="checkbox" ${m.published ? 'checked' : ''}> Publicado</label>
       <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn pri" type="submit">${m.id ? 'Salvar alterações' : 'Publicar material'}</button>${m.id ? '<button class="btn" type="button" id="cancel">Cancelar</button>' : ''}</div>
@@ -488,6 +583,20 @@ async function adminMaterials(edit) {
       ${x.published ? '' : '<span class="tag draft">Rascunho</span>'}${x.is_free ? '<span class="tag free">Grátis</span>' : ''}
       <button class="btn sm" type="button" data-e="${esc(x.id)}">Editar</button><button class="btn sm danger" type="button" data-d="${esc(x.id)}">Apagar</button></div>`).join('') || '<div class="empty">Nenhum material ainda.</div>'}</div></div>
   </div>`;
+  const MOD = {
+    resumo: ['Texto do resumo', 'Use <b>## Título</b> para seções, <b>**negrito**</b>, <b>- listas</b>, tabelas e <b>&gt; caixa amarela</b> para destaques.', '## Definição\nEscreva aqui em 2 ou 3 linhas.\n\n## Fisiopatologia\n- Ponto 1\n- Ponto 2\n\n## Quadro clínico\n| Sinal ou sintoma | O que pensar |\n|---|---|\n| ... | ... |\n\n## Diagnóstico\n**Exame de escolha:** ...\n\n## Tratamento\n1. Primeiro passo\n2. Segundo passo\n\n> 💡 Macete: uma frase curta que ajuda a lembrar.'],
+    texto: ['Texto corrido', 'Escreva em parágrafos, com uma linha em branco entre eles. Textos longos ganham tempo de leitura e barra de progresso.', 'Escreva o primeiro parágrafo aqui.\n\nDeixe uma linha em branco para começar outro parágrafo.\n\n## Use subtítulos assim\n\nDestaque com **negrito** e termos técnicos em *itálico*.\n\n> Uma observação importante fica numa caixa assim.'],
+    flashcards: ['Cartões', 'Um cartão por linha: <b>Pergunta :: Resposta</b>. Para textos longos use <b>P:</b> e <b>R:</b> em linhas separadas. <b># Tema</b> agrupa os cartões.', '# Tema 1\nPergunta curta? :: Resposta curta.\nOutra pergunta? :: Outra resposta, pode ter **negrito**.\n\n# Tema 2\nP: Pergunta mais longa,\nque ocupa mais de uma linha?\nR: Resposta também longa,\ncom quantas linhas precisar.'],
+    dica: ['Texto da dica', 'Curta e marcante: 1 macete + por que funciona + como cai na prova. Ela aparece como um post-it.', '**Macete:** escreva a frase que gruda na cabeça.\n\nPor que funciona: explique em 1 ou 2 linhas.\n\n👉 Na prova: como isso costuma ser cobrado.'],
+    video: ['Texto de apoio (opcional)', 'Aparece abaixo do vídeo: tópicos da aula, minutos importantes, links.', '## Nesta aula\n- 00:00 Introdução\n- 05:30 Tema principal\n- 15:00 Casos clínicos\n\n> 💡 Assista com o resumo aberto ao lado.'],
+    pdf: ['Texto de apoio (opcional)', 'Aparece acima do PDF.', 'Resumo em 1 página para revisar antes da prova.'],
+    link: ['Texto de apoio (opcional)', 'Explique o que a pessoa vai encontrar no link.', 'Neste link você encontra ...']
+  };
+  const tipo = () => MOD[$('#mk').value] || MOD.resumo;
+  const info = () => { if ($('#mk').value !== 'flashcards') { $('#mbi').textContent = ''; return; } const n = parseCards($('#mb').value).length; $('#mbi').innerHTML = n ? `✅ <b>${n}</b> cartão(ões) reconhecido(s)` : '⚠️ Nenhum cartão reconhecido ainda: use <b>Pergunta :: Resposta</b>'; };
+  const ajusta = () => { const t = tipo(); $('#mbl').textContent = t[0]; $('#mbh').innerHTML = t[1]; $('#mb').placeholder = t[2]; info(); };
+  ajusta(); $('#mk').addEventListener('change', ajusta); $('#mb').addEventListener('input', info);
+  $('#mmod').addEventListener('click', () => { const ta = $('#mb'); if (ta.value.trim() && !confirm('Substituir o texto atual pelo modelo?')) return; ta.value = tipo()[2]; ta.focus(); info(); SND('pop'); });
   const fillDiscs = () => { $('#discsdl').innerHTML = discsOf($('#ma').value.trim()).map(d => `<option value="${esc(d)}">`).join(''); };
   fillDiscs(); $('#ma').addEventListener('input', fillDiscs);
   $('#cancel')?.addEventListener('click', () => adminMaterials());
@@ -501,6 +610,7 @@ async function adminMaterials(edit) {
     const data = { title: $('#mt').value.trim(), category: [$('#ma').value.trim(), $('#mc').value.trim()].filter(Boolean).join(SEP) || null, kind: $('#mk').value, description: $('#md').value.trim() || null, video_url: $('#mv').value.trim() || null, body: $('#mb').value || null, is_free: $('#mfree').checked, published: $('#mpub').checked };
     if (m.id) data.id = m.id;
     if (!data.title) { msg.className = 'msg err'; msg.textContent = 'Dê um título ao material.'; return; }
+    if (data.kind === 'flashcards' && !parseCards(data.body).length) { SND('error'); msg.className = 'msg err'; msg.innerHTML = 'Nenhum cartão reconhecido. Use uma linha por cartão: <b>Pergunta :: Resposta</b>.'; return; }
     btn.disabled = true; msg.className = 'msg'; msg.textContent = $('#mf2').files[0] ? 'Enviando arquivo…' : 'Salvando…';
     try { await api.saveMaterial(data, $('#mf2').files[0]); adminMaterials(); }
     catch (err) { btn.disabled = false; msg.className = 'msg err'; msg.textContent = traduz(err); }
@@ -564,7 +674,8 @@ async function adminMembers() {
 // ───────── rotas ─────────
 async function route() {
   const h = location.hash.slice(1);
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (!h.startsWith('m-') && h !== '' && h !== 'lista') setTint('');
   app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
   if (h.startsWith('m-')) return material(h.slice(2));
   if (h === 'entrar') return S.user ? perfil() : login('in');

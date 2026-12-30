@@ -19,7 +19,7 @@ create table if not exists public.materials (
   id uuid primary key default gen_random_uuid(),
   title text not null,
   category text,
-  kind text not null default 'resumo' check (kind in ('resumo','video','pdf','link')),
+  kind text not null default 'resumo' check (kind in ('resumo','texto','flashcards','dica','video','pdf','link')),
   description text,
   body text,                 -- texto do resumo (aceita Markdown)
   video_url text,            -- YouTube, Vimeo ou link direto
