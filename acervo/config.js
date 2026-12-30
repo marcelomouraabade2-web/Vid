@@ -48,9 +48,5 @@ window.CONFIG = {
   price: '',        // ex.: 'R$ 29,90 por mês' (aparece no botão de acesso; vazio = não mostra)
   payLink: '',
   whatsapp: '5527995188912',
-
-  // CONSULTA À IA (tutor de estudos). Deixe ativa: false até concluir a configuração do LEIA-ME (seção IA).
-  // limiteDia deve ser igual ao IA_LIMITE_DIA da função no Supabase (só serve para mostrar o aviso).
-  ia: { ativa: false, funcao: 'consulta-ia', limiteDia: 20 },
   whatsMsg: 'Olá! Quero acesso ao Med por Gen Z. Segue o comprovante.'
 };

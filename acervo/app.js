@@ -91,8 +91,6 @@ if (!DEMO) {
     user: async () => (await sb.auth.getUser()).data.user,
     isAdmin: async () => !!must(await sb.rpc('is_admin')),
     isMember: async () => !!must(await sb.rpc('is_member')),
-    ia: async body => { const { data, error } = await sb.functions.invoke((C.ia && C.ia.funcao) || 'consulta-ia', { body });
-      if (error) { let msg = ''; try { msg = (await error.context.json()).erro; } catch (_) { } throw new Error(msg || 'Não foi possível falar com a IA agora.'); } return data; },
     catalog: async () => must(await sb.from('catalog').select('*').order('created_at', { ascending: false })),
     material: async id => /^[0-9a-f-]{36}$/i.test(id) ? must(await sb.from('materials').select('*').eq('id', id).maybeSingle()) : null,
     allMaterials: async () => must(await sb.from('materials').select('*').order('created_at', { ascending: false })),
@@ -163,7 +161,6 @@ if (!DEMO) {
     onAuth: cb => subs.push(cb),
     user: async () => logged ? { email: 'admin@exemplo.com' } : null,
     isAdmin: async () => logged, isMember: async () => logged,
-    ia: async ({ pergunta }) => { await new Promise(r => setTimeout(r, 900)); return { resposta: `**Modo demonstração.** Aqui aparece a resposta da IA para: _${pergunta.slice(0, 80)}_\n\n## Exemplo\n- Fisiopatologia em 2 linhas\n- Conduta em tópicos\n- 💡 Macete para a prova`, restantes: 19 }; },
     catalog: async () => mats.filter(m => m.published),
     material: async id => { const m = mats.find(x => x.id === id); return m && (m.is_free || logged) ? m : null; },
     allMaterials: async () => mats,
@@ -197,7 +194,6 @@ function renderNav() {
   $('#nav').innerHTML = [
     `<button class="sndbtn" id="snd" type="button" data-snd="none" aria-label="${window.somLigado?.() ? 'Desligar sons' : 'Ligar sons'}" title="Sons do site">${window.somLigado?.() ? '🔊' : '🔇'}</button>`,
     `<a class="btn sm" href="#">Materiais</a>`,
-    iaOn() && (S.member || S.admin) ? `<a class="btn sm iabtn" href="#ia" title="Tire dúvidas com a IA" aria-label="Consulta à IA">✨<span> IA</span></a>` : '',
     S.admin ? `<a class="btn sm dark" href="#admin">Painel</a>` : '',
     S.user ? `<a class="avatar" href="#perfil" title="Meu perfil" style="--cc:${catColor(S.user.email)}"><span>${esc(iniciais(S.profile?.nome || S.user.email))}</span><b>Perfil</b></a>` : `<a class="btn sm pri" href="#entrar">Entrar</a>`
   ].join('');
@@ -356,59 +352,9 @@ async function material(id) {
     <div class="meta">${esc((KIND[head.kind] || KIND.resumo)[0])}${head.category ? ' · ' + esc(splitCat(head.category).filter(Boolean).join(' · ')) : ''} · ${fmtDate(head.created_at)}${palavras > 150 ? ` · ⏱️ ${Math.max(1, Math.round(palavras / 200))} min de leitura` : ''}</div>
     ${head.description ? `<p style="font-size:18px;color:var(--ink2)">${esc(head.description)}</p>` : ''}
     ${body}
-    ${m && iaOn() && (S.member || S.admin) && m.kind !== 'link' ? `<a class="iacta" href="#ia-${esc(head.id)}"><span>✨</span><div><b>Ficou alguma dúvida?</b><small>Pergunte à IA sobre este material</small></div><i>→</i></a>` : ''}
     <aside class="aviso">⚕️ ${AVISO_EDU} Material protegido por direitos autorais, de uso pessoal e intransferível: não compartilhe, revenda nem republique.</aside></article></div>`;
   if (m && m.kind === 'flashcards') deck($('#deck'), parseCards(m.body), 'fc_' + m.id);
   if ($('#leitura') && palavras > 150) progressoLeitura();
-}
-
-const iaOn = () => !!(C.ia && C.ia.ativa);
-const IA_SUG = ['Me explica a fisiopatologia como se eu tivesse 5 minutos antes da prova', 'Monta 5 questões de múltipla escolha sobre isso, com gabarito comentado', 'Qual é a diferença entre os principais diagnósticos diferenciais?', 'Me dá um macete para decorar'];
-const IA_CHAT = {};
-async function consultaIA(mid) {
-  if (!iaOn()) { app.innerHTML = `<div class="wrap page"><a class="back" href="#">← Voltar</a><div class="empty"><div class="em-ico">✨</div><b>A consulta à IA chega em breve!</b><p>Estamos preparando o tutor de estudos do site.</p></div></div>`; return; }
-  if (!S.user || !(S.member || S.admin)) { app.innerHTML = `<div class="wrap page"><a class="back" href="#">← Voltar</a>${paywall()}</div>`; return; }
-  const key = mid || 'geral';
-  const hist = IA_CHAT[key] = IA_CHAT[key] || [];
-  let mat = null;
-  if (mid) mat = (await api.catalog().catch(() => [])).find(i => String(i.id) === mid) || null;
-  const [ha, hd] = mat ? splitCat(mat.category) : ['', ''];
-  const th = hd && themeOf(hd).m ? themeOf(hd) : themeOf(ha); if (mat) setTint(th.bg);
-  const stk = mat ? (discStk(hd) || cardSticker(mat)) : STK.brain || STK.steth || '';
-  app.innerHTML = `<div class="wrap page iapage" style="--cc:${mat ? areaColor(ha) : 'var(--lilac)'};--bgc:${mat ? th.bg : '#efe7ff'}">
-    <a class="back" href="${mat ? '#m-' + esc(mat.id) : '#'}">← ${mat ? 'Voltar ao material' : 'Voltar'}</a>
-    <div class="iahead enter"><span class="iastk">${stk}</span><div><span class="ah-kick">✨ Tutor IA${mat ? ' · ' + esc(catLabel(mat.category)) : ''}</span>
-      <h1>${mat ? 'Dúvidas sobre: ' + esc(mat.title) : 'Pergunte à IA'}</h1>
-      <p>${mat ? 'A IA lê este material e responde com base nele.' : 'Tire dúvidas de qualquer matéria, peça questões, resumos e macetes.'}</p></div></div>
-    <div class="iabox"><div id="iamsgs" class="iamsgs" aria-live="polite"></div>
-      <div id="iasug" class="iasug">${IA_SUG.map(t => `<button type="button" class="chip">${esc(t)}</button>`).join('')}</div>
-      <form id="iaform" class="iaform"><textarea id="iaq" rows="2" maxlength="2000" placeholder="Escreva sua dúvida…" aria-label="Sua pergunta" required></textarea>
-        <button class="btn pri" id="iago" type="submit" aria-label="Enviar">Enviar ➜</button></form>
-      <p class="iainfo" id="iainfo">Até ${esc(C.ia.limiteDia || 20)} perguntas por dia. ${hist.length ? '' : 'Enter envia · Shift+Enter quebra linha.'}</p></div>
-    <aside class="aviso">🤖 Respostas geradas por inteligência artificial podem conter erros. Confira em livros-texto, diretrizes e com seus professores. Uso exclusivamente educacional: não use para diagnóstico, tratamento ou automedicação de pessoas reais. Não digite dados de pacientes (nome, CPF, prontuário). Em emergência, ligue 192.</aside></div>`;
-  const box = $('#iamsgs'), q = $('#iaq'), go = $('#iago');
-  const bolha = (r, t) => `<div class="iam ${r === 'user' ? 'eu' : 'ia'} rv in">${r === 'user' ? `<p>${esc(t).replace(/\n/g, '<br>')}</p>` : `<span class="iaav">✨</span><div class="prose">${md(t)}</div>`}</div>`;
-  const desenha = () => { box.innerHTML = hist.map(m => bolha(m.role, m.content)).join(''); $('#iasug').hidden = hist.length > 0; };
-  desenha();
-  const enviar = async texto => {
-    texto = texto.trim(); if (!texto || go.disabled) return;
-    SND('click'); go.disabled = true; q.value = '';
-    box.insertAdjacentHTML('beforeend', bolha('user', texto) + `<div class="iam ia pensando"><span class="iaav">✨</span><div class="dots"><i></i><i></i><i></i></div></div>`);
-    $('#iasug').hidden = true; box.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
-    try {
-      const r = await api.ia({ pergunta: texto, historico: hist.slice(-8), material_id: mid || undefined });
-      hist.push({ role: 'user', content: texto }, { role: 'assistant', content: r.resposta + (r.cortada ? '\n\n_(resposta longa: peça "continue" para o resto)_' : '') });
-      desenha(); SND('pop');
-      if (typeof r.restantes === 'number') $('#iainfo').textContent = `Você ainda tem ${r.restantes} pergunta${r.restantes === 1 ? '' : 's'} hoje.`;
-      box.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } catch (e) {
-      box.querySelector('.pensando')?.remove(); SND('error');
-      box.insertAdjacentHTML('beforeend', `<div class="msg err">${esc(e.message || e)}</div>`); q.value = texto;
-    } finally { go.disabled = false; q.focus(); }
-  };
-  $('#iaform').addEventListener('submit', e => { e.preventDefault(); enviar(q.value); });
-  q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviar(q.value); } });
-  $('#iasug').addEventListener('click', e => { const b = e.target.closest('button'); if (b) enviar(b.textContent); });
 }
 
 function progressoLeitura() {
@@ -781,7 +727,6 @@ async function route() {
   if (!h.startsWith('m-') && h !== '' && h !== 'lista') setTint('');
   app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
   if (h.startsWith('m-')) return material(h.slice(2));
-  if (h === 'ia' || h.startsWith('ia-')) return consultaIA(h.slice(3));
   if (h === 'entrar') return S.user ? perfil() : login('in');
   if (h === 'criar') return signup();
   if (h === 'perfil') return perfil();
