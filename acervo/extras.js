@@ -503,17 +503,17 @@ PAG.literatura = async () => {
 };
 
 PAG.sobre = async () => {
-  setTint('#ffe0ef'); const so = C.sobre || {};
-  app.innerHTML = `<div class="wrap page">${migalha([['Início', '#'], ['Quem faz']])}
-    ${cabeca('💚 quem faz', `Quem está por trás do ${esc(C.siteName || 'site')}`, esc(so.texto || ''), ['heart', 'steth', 'brain', 'baby', 'pill'], '#ffe0ef', 'var(--pink)')}
-    ${(so.equipe || []).length ? `<div class="equipe">${so.equipe.map(p => `<div class="pessoa"><span class="pav" style="--cc:${catColor(p.nome)}">${esc(iniciais(p.nome))}</span><div><b>${esc(p.nome)}</b><small>${esc(p.papel || '')}</small><p>${esc(p.bio || '')}</p></div></div>`).join('')}</div>` : ''}
-    <h2 class="sec">Como o conteúdo é feito</h2>
-    <div class="passos"><div class="passo"><b>📚 Fontes</b><p>Cada resumo traz a seção de referências, com os livros e as diretrizes consultadas.</p></div>
-      <div class="passo"><b>🗓️ Atualização</b><p>Os materiais mostram a data em que foram atualizados${so.revisao ? ' e revisados' : ''}. A medicina muda, e o acervo acompanha.</p></div>
-      <div class="passo"><b>🚩 Achou um erro?</b><p>Todo material tem o botão <b>Reportar erro</b>. Cada aviso é lido e corrigido.</p></div></div>
-    ${so.revisao ? `<p class="dica-p">✔️ ${esc(so.revisao)}</p>` : ''}
-    <aside class="aviso">⚕️ ${AVISO_EDU}</aside>
-    <p style="text-align:center;margin-top:24px"><a class="btn pri" href="#contato">Fale com a gente</a></p></div>`;
+  setTint('#eef2f5'); const so = C.sobre || {};
+  app.innerHTML = `<div class="wrap page sobre">${migalha([['Início', '#'], ['Quem faz']])}
+    ${cabeca('quem faz', `Quem faz o ${esc(C.siteName || 'site')}`, esc(so.texto || ''), ['steth', 'micro', 'chart'], '#e6ecf1', '#9fb3c4')}
+    ${(so.equipe || []).length ? `<div class="equipe">${so.equipe.map(p => `<div class="pessoa"><span class="pav" style="--cc:#dfe7ee">${esc(iniciais(p.nome))}</span><div><b>${esc(p.nome)}</b><small>${esc(p.papel || '')}</small><p>${esc(p.bio || '')}</p></div></div>`).join('')}</div>` : ''}
+    <h2 class="sec">Como o conteúdo é produzido</h2>
+    <div class="passos"><div class="passo"><b>Fontes</b><p>Cada resumo traz a seção de referências, com os livros e as diretrizes consultadas.</p></div>
+      <div class="passo"><b>Atualização</b><p>Os materiais informam a data da última atualização${so.revisao ? ' e da revisão' : ''}. Diretrizes mudam, e o acervo acompanha.</p></div>
+      <div class="passo"><b>Correções</b><p>Todo material tem o botão <b>Reportar erro</b>. Cada aviso é analisado e, se procedente, corrigido.</p></div></div>
+    ${so.revisao ? `<p class="dica-p">${esc(so.revisao)}</p>` : ''}
+    <aside class="aviso">${AVISO_EDU}</aside>
+    <p style="text-align:center;margin-top:24px"><a class="btn" href="#contato">Entrar em contato</a></p></div>`;
 };
 
 PAG.contato = async () => {
