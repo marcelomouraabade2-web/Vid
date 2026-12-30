@@ -18,11 +18,15 @@ O aluno paga, manda o comprovante no WhatsApp e você libera o e-mail dele no Pa
 
 
 ══════════════════════════════════════════════
-FASE 4: QUEM FAZ COM FOTOS
+FASE 4: QUEM FAZ COM FOTOS, VISUAL NEUTRO E PLANOS
 ══════════════════════════════════════════════
 Rode o fase4.sql no Supabase. Depois: Painel → aba "👥 Quem faz" →
 envie a foto, preencha nome, função, formação, instituição, registro
 (se houver), texto e links. Aparece em #sobre, na ordem escolhida.
+
+PLANOS: no config.js, em planos, preencha preco e link de cada plano
+(Mensal, Semestral, Anual). Preço vazio = "Consulte o valor" + WhatsApp.
+Apague os planos que não for oferecer. "liberacao" = prazo de liberação.
 
 ══════════════════════════════════════════════
 FASE 3: CASOS CLÍNICOS, GLOSSÁRIO, ESTUDO E VENDAS

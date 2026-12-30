@@ -10,15 +10,15 @@ const mascote = (h = 'feliz') => {
     : `<circle cx="46" cy="54" r="6.5" fill="#111"/><circle cx="74" cy="54" r="6.5" fill="#111"/><circle cx="48.5" cy="51.5" r="2.2" fill="#fff"/><circle cx="76.5" cy="51.5" r="2.2" fill="#fff"/>`;
   const boca = { feliz: `<path d="M49 67q11 11 22 0" fill="none" ${O}/>`, pisca: `<path d="M49 67q11 11 22 0" fill="none" ${O}/>`, uau: '<ellipse cx="60" cy="72" rx="6" ry="8" fill="#111"/>',
     triste: `<path d="M49 75q11-9 22 0" fill="none" ${O}/>`, dorme: `<path d="M54 71h12" fill="none" ${O}/>` }[h] || '';
-  return `<svg class="masc" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 104S14 76 14 44a24 24 0 0 1 46-10 24 24 0 0 1 46 10c0 32-46 60-46 60z" fill="#ff6fb5" ${O}/>
-    <ellipse cx="35" cy="66" rx="7" ry="4.5" fill="#ff3d7f" opacity=".55"/><ellipse cx="85" cy="66" rx="7" ry="4.5" fill="#ff3d7f" opacity=".55"/>${olhos}${boca}
+  return `<svg class="masc" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 104S14 76 14 44a24 24 0 0 1 46-10 24 24 0 0 1 46 10c0 32-46 60-46 60z" fill="#ff5a5f" ${O}/>
+    <ellipse cx="35" cy="66" rx="7" ry="4.5" fill="#e5484d" opacity=".55"/><ellipse cx="85" cy="66" rx="7" ry="4.5" fill="#e5484d" opacity=".55"/>${olhos}${boca}
     ${h === 'dorme' ? '<text x="90" y="30" font-size="20" font-weight="800" fill="#111">z</text><text x="103" y="16" font-size="14" font-weight="800" fill="#111">z</text>' : ''}
     ${h === 'uau' ? '<path d="M18 18l6 6M102 18l-6 6M60 6v8" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>' : ''}</svg>`;
 };
 window.mascote = mascote;
 
 const esqueleto = () => `<div class="wrap page" aria-busy="true"><div class="sk sk-mig"></div><div class="sk sk-hero"></div><div class="grid">${'<div class="sk sk-card"></div>'.repeat(6)}</div></div>`;
-const pagina404 = () => { setTint('#ffe0ef');
+const pagina404 = () => { setTint('#eef2f5');
   app.innerHTML = `<div class="wrap page"><div class="p404"><span class="p404m">${mascote('uau')}</span><span class="pill">erro 404</span>
     <h1>Esse link teve uma parada…</h1><p>…mas a gente reanimou! 🫀 A página que você procurou não existe ou mudou de lugar.</p>
     <div class="cta" style="justify-content:center"><a class="btn pri" href="#">Voltar ao início</a><a class="btn" href="#explorar">Explorar matérias</a><a class="btn ghost" href="#busca">🔎 Buscar</a></div></div></div>`; };
@@ -362,7 +362,7 @@ async function gerarStory() {
   const caixa = (X, Y, w, h, cor, r = 40) => { x.fillStyle = '#111'; x.beginPath(); x.roundRect(X + 14, Y + 14, w, h, r); x.fill(); x.fillStyle = cor; x.beginPath(); x.roundRect(X, Y, w, h, r); x.fill(); x.lineWidth = 8; x.strokeStyle = '#111'; x.stroke(); };
   caixa(90, 150, 900, 150, '#c8ff3d', 75); x.fillStyle = '#111'; x.font = F(800, 64); x.textAlign = 'center'; x.fillText(C.siteName || 'Med por Gen Z', W / 2, 250);
   x.font = F(800, 96); x.fillText('Minha semana', W / 2, 460); x.font = F(600, 44); x.fillStyle = '#3c3c46'; x.fillText('de estudos 📚', W / 2, 530);
-  const its = [[s.dias + '/7', 'dias estudando', '#ffd23f'], [s.est, 'materiais estudados', '#ff6fb5'], [s.fc, 'flashcards revisados', '#5ad1ff'], [s.q + (s.q ? ` · ${s.ok}%` : ''), 'questões · acerto', '#ffffff']];
+  const its = [[s.dias + '/7', 'dias estudando', '#ffd23f'], [s.est, 'materiais estudados', '#ff5a5f'], [s.fc, 'flashcards revisados', '#5ad1ff'], [s.q + (s.q ? ` · ${s.ok}%` : ''), 'questões · acerto', '#ffffff']];
   its.forEach(([n, t, cor], i) => { const X = 90 + (i % 2) * 465, Y = 620 + Math.floor(i / 2) * 420; caixa(X, Y, 435, 370, cor); x.fillStyle = '#111'; x.textAlign = 'center'; x.font = F(800, String(n).length > 6 ? 86 : 130); x.fillText(String(n), X + 217, Y + 210); x.font = F(600, 40); x.fillText(t, X + 217, Y + 290); });
   caixa(90, 1500, 900, 170, '#ffe1c4', 85); x.fillStyle = '#111'; x.font = F(800, 66); x.fillText(`🔥 ${s.seq} ${s.seq === 1 ? 'dia seguido' : 'dias seguidos'}`, W / 2, 1610);
   x.font = F(600, 38); x.fillStyle = '#3c3c46'; x.fillText(location.host, W / 2, 1800);
@@ -584,29 +584,45 @@ PAG.contato = async () => {
 };
 
 PAG.planos = async () => {
-  setTint('#efffcc');
+  setTint('#f1f3f5');
   const items = await catalogo(), n = k => items.filter(i => i.kind === k).length;
   const gratis = ['resumo', 'flashcards', 'questoes', 'caso'].map(k => items.find(i => i.kind === k && i.is_free)).filter(Boolean);
   const dep = (C.depoimentos || []).filter(d => d.texto);
-  const FAQ = [['Como recebo o acesso?', 'Crie sua conta com seu e-mail, faça o pagamento e envie o comprovante pelo WhatsApp. O acesso é liberado no e-mail da sua conta.'],
-    ['Posso desistir?', 'Sim. Pela internet, você pode desistir em até 7 dias da contratação ou da liberação do acesso e receber o valor de volta (art. 49 do Código de Defesa do Consumidor).'],
+  const planos = (C.planos || []).filter(p => p && p.nome);
+  const wa = plano => C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(`Olá! Quero o plano ${plano} do ${C.siteName || 'Med por Gen Z'}.${S.user ? ' E-mail da minha conta: ' + S.user.email : ''}`)}` : '';
+  const dur = m => !m ? '' : m === 1 ? '1 mês de acesso' : m === 12 ? '12 meses de acesso' : `${m} meses de acesso`;
+  const INCLUI = ['Todos os resumos, textos e PDFs', 'Flashcards com revisão espaçada', 'Banco de questões comentadas e simulados', 'Casos clínicos interativos e trilhas', 'Caderno de erros, anotações, grifos e modo prova', 'Novos materiais que forem publicados no período'];
+  const card = p => { const link = urlSegura(p.link) || ''; const alvo = link || wa(p.nome);
+    return `<div class="plano ${p.destaque ? 'dest' : ''}">${p.destaque ? '<span class="pl-sel">Mais escolhido</span>' : ''}<h3>${esc(p.nome)}</h3><small>${esc(dur(+p.meses))}</small>
+      <div class="pl-preco">${p.preco ? esc(p.preco) : '<span>Consulte o valor</span>'}</div>${p.detalhe ? `<small class="pl-det">${esc(p.detalhe)}</small>` : ''}
+      <ul>${INCLUI.map(t => `<li>✓ ${t}</li>`).join('')}</ul>
+      ${S.member ? '<span class="btn" aria-disabled="true">Você já tem acesso</span>' : alvo ? `<a class="btn ${p.destaque ? 'pri' : ''}" href="${esc(alvo)}" target="_blank" rel="noopener">${link ? 'Assinar' : 'Pedir pelo WhatsApp'}</a>` : ''}</div>`; };
+  const CMP = [['Materiais marcados como grátis', 1, 1], ['Todos os resumos, PDFs e videoaulas', 0, 1], ['Flashcards com revisão espaçada', 0, 1], ['Questões comentadas e simulados', 0, 1], ['Casos clínicos e trilhas', 0, 1], ['Progresso salvo em qualquer aparelho', 1, 1], ['Glossário, literatura e kit de plantão', 1, 1]];
+  const FAQ = [['Como recebo o acesso?', `Crie sua conta com seu e-mail e faça o pagamento${C.payLink || planos.some(p => p.link) ? ' pelo link do plano' : ''}. ${planos.some(p => p.link) ? '' : 'Envie o comprovante pelo WhatsApp com o e-mail da conta. '}O acesso é liberado no e-mail da sua conta ${esc(C.liberacao || 'assim que o pagamento for confirmado')}.`],
+    ['O que acontece quando o plano termina?', 'O acesso ao conteúdo exclusivo é pausado. Sua conta, seu progresso, anotações e conquistas continuam guardados e voltam quando você renovar.'],
+    ['A renovação é automática?', 'Não. Avisamos quando o acesso estiver perto de vencer e você escolhe se quer renovar.'],
+    ['Posso desistir?', 'Sim. Na compra pela internet, você pode desistir em até 7 dias da contratação ou da liberação do acesso e receber o valor de volta (art. 49 do Código de Defesa do Consumidor).'],
     ['Funciona no celular?', 'Sim, e dá para instalar como aplicativo na tela inicial, de graça.'],
     ['Substitui os livros e as aulas?', 'Não. É material de apoio para estudar e revisar. Veja nossa <a href="#literatura">literatura recomendada</a>.'],
-    ['Posso dividir a conta?', 'Não: a conta é pessoal e intransferível, e os materiais trazem o seu e-mail como marca d’água.'],
-    ['Quem faz o conteúdo?', 'Veja em <a href="#sobre">Quem faz</a>.']];
+    ['Posso dividir a conta?', 'Não. A conta é pessoal e intransferível, e os materiais trazem o seu e-mail como marca d’água.']];
   app.innerHTML = `<div class="planos">
-    <section class="pl-hero"><div class="wrap"><span class="pill">💚 acesso completo</span><h1>Estude medicina <mark>sem enrolação</mark></h1>
-      <p>Resumos, flashcards com revisão espaçada, questões comentadas, casos clínicos e trilhas, do ciclo básico ao internato. Tudo num lugar só, no computador e no celular.</p>
-      <div class="cta">${S.member ? '<a class="btn pri" href="#">Você já tem acesso. Bora estudar →</a>' : `${C.payLink ? `<a class="btn pri" href="${esc(C.payLink)}" target="_blank" rel="noopener">Quero acesso${C.price ? ' · ' + esc(C.price) : ''}</a>` : `<a class="btn pri" href="${esc(waLink())}" target="_blank" rel="noopener">Quero acesso${C.price ? ' · ' + esc(C.price) : ''}</a>`}<a class="btn ghost" href="#explorar">Ver o acervo</a>`}</div>
-      <span class="pl-masc">${mascote('pisca')}</span></div></section>
+    <section class="pl-hero"><div class="wrap"><span class="pill">acesso completo</span><h1>Estude medicina <mark>sem enrolação</mark></h1>
+      <p>Resumos, flashcards com revisão espaçada, questões comentadas, casos clínicos e trilhas, do ciclo básico ao internato, no computador e no celular.</p>
+      <div class="cta">${S.member ? '<a class="btn pri" href="#">Você já tem acesso. Bora estudar →</a>' : '<a class="btn pri" href="#pl-planos">Ver planos</a><a class="btn ghost" href="#explorar">Ver o acervo</a>'}</div><span class="pl-stk" aria-hidden="true"><i>${STK.steth}</i><i>${STK.ecg}</i><i>${STK.micro}</i><i>${STK.brain}</i></span></div></section>
     <div class="wrap page">
-      <div class="stats pl-stats">${[['resumo', 'resumos', 'var(--lime)'], ['flashcards', 'decks de flashcards', 'var(--sky)'], ['questoes', 'listas de questões', 'var(--pink)'], ['caso', 'casos clínicos', '#7fe3c2'], ['video', 'videoaulas', 'var(--sun)']].filter(([k]) => n(k)).map(([k, t, c]) => `<div style="--c:${c}"><b>${n(k)}</b><span>${t}</span></div>`).join('')}<div style="--c:var(--lilac)"><b>${Object.values(AREAS).flat().length}</b><span>matérias organizadas</span></div></div>
-      <h2 class="sec">O que você ganha</h2>
-      <div class="feats">${[['🧠', 'Revisão espaçada', 'Os flashcards voltam no dia certo, sem você precisar se organizar.'], ['✍️', 'Questões e simulados', 'Gabarito comentado, cronômetro e desempenho por matéria.'], ['🩺', 'Casos clínicos', 'Você decide a conduta e vê as consequências.'], ['🗺️', 'Trilhas e modo prova', 'Roteiros prontos e cronograma até o dia da prova.'], ['📕', 'Caderno de erros', 'Tudo o que você errou, para refazer até acertar.'], ['🚑', 'Kit de plantão', 'Escores clássicos para treinar o raciocínio.'], ['📝', 'Anotações e grifos', 'Seus destaques salvos em qualquer aparelho.'], ['📲', 'App no celular', 'Instale de graça e estude em qualquer lugar.']].map(([e, t, d], i) => `<div class="feat rv" style="--i:${i}"><span>${e}</span><b>${t}</b><small>${d}</small></div>`).join('')}</div>
-      ${gratis.length ? `<h2 class="sec">Experimente de graça</h2><p class="dica-p">Abra um material de cada tipo e veja como funciona antes de assinar.</p>${gridHTML(gratis)}` : ''}
+      <h2 class="sec">Como funciona</h2>
+      <div class="pl-passos"><div><b>1</b><span>Crie sua conta</span><small>Grátis, com seu e-mail. ${S.user ? '✓ Feito' : '<a href="#criar">Criar conta</a>'}</small></div>
+        <div><b>2</b><span>Escolha o plano e pague</span><small>${planos.some(p => p.link) ? 'Pelo link do plano, com segurança.' : 'Pelo WhatsApp: você recebe os dados para pagamento e envia o comprovante.'}</small></div>
+        <div><b>3</b><span>Acesso liberado</span><small>No e-mail da sua conta, ${esc(C.liberacao || 'assim que o pagamento for confirmado')}.</small></div></div>
+      ${planos.length && !S.member ? `<h2 class="sec" id="pl-planos">Planos</h2><p class="dica-p">Todos os planos dão acesso a <b>todo o conteúdo</b>; muda só o tempo de acesso. Sem renovação automática.</p><div class="pl-grid">${planos.map(card).join('')}</div>` : !S.member ? `<div id="pl-planos">${paywall()}</div>` : ''}
+      <h2 class="sec">Grátis x acesso completo</h2>
+      <div class="pl-cmp"><table><thead><tr><th></th><th>Conta grátis</th><th>Acesso completo</th></tr></thead><tbody>${CMP.map(([t, g, a]) => `<tr><td>${t}</td><td>${g ? '✓' : '—'}</td><td>${a ? '✓' : '—'}</td></tr>`).join('')}</tbody></table></div>
+      <div class="stats pl-stats">${[['resumo', 'resumos', 'var(--lime)'], ['flashcards', 'decks de flashcards', 'var(--sky)'], ['questoes', 'listas de questões', 'var(--sun)'], ['caso', 'casos clínicos', '#7fe3c2'], ['video', 'videoaulas', 'var(--lilac)']].filter(([k]) => n(k)).map(([k, t, c]) => `<div style="--c:${c}"><b>${n(k)}</b><span>${t}</span></div>`).join('')}<div style="--c:#e3eaf0"><b>${Object.values(AREAS).flat().length}</b><span>matérias organizadas</span></div></div>
+      ${gratis.length ? `<h2 class="sec">Experimente antes</h2><p class="dica-p">Abra um material grátis de cada tipo e veja como funciona.</p>${gridHTML(gratis)}` : ''}
       ${dep.length ? `<h2 class="sec">Quem estuda aqui</h2><div class="deps">${dep.map(d => `<blockquote class="dep"><p>“${esc(d.texto)}”</p><cite>${esc(d.nome)}${d.info ? ' · ' + esc(d.info) : ''}</cite></blockquote>`).join('')}</div>` : ''}
       <h2 class="sec">Perguntas frequentes</h2><div class="faq">${FAQ.map(([p, r]) => `<details><summary>${p}</summary><p>${r}</p></details>`).join('')}</div>
-      <div class="pl-fim">${S.member ? '' : `<h2>Bora?</h2>${paywall()}`}<p class="dica-p" style="text-align:center"><a href="#acesso">Passo a passo do acesso</a> · <a href="#termos">Termos de Uso</a> · <a href="#contato">Contato</a></p></div></div></div>`;
+      <p class="dica-p" style="text-align:center;margin-top:24px"><a href="#termos">Termos de Uso</a> · <a href="#privacidade">Privacidade</a> · <a href="#contato">Contato</a></p></div></div>`;
+  $('a[href="#pl-planos"]')?.addEventListener('click', e => { e.preventDefault(); document.getElementById('pl-planos')?.scrollIntoView({ behavior: 'smooth' }); });
   reveal(app);
 };
 

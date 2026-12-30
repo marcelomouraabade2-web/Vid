@@ -48,10 +48,10 @@ const EU = (() => {
 window.EU = EU;
 
 // ───────── selos, cartões e utilidades de navegação ─────────
-const SELOS = { alto: ['🔥 Alto rendimento', '#ffd23f'], cai: ['🎯 Cai muito', '#ff9ccf'], resid: ['🏥 Nível residência', '#cbb8ff'], agora: ['📈 Tá caindo agora', '#7fe3c2'] };
+const SELOS = { alto: ['🔥 Alto rendimento', '#ffd23f'], cai: ['🎯 Cai muito', '#ffb38a'], resid: ['🏥 Nível residência', '#cbb8ff'], agora: ['📈 Tá caindo agora', '#7fe3c2'] };
 const selosHTML = s => (Array.isArray(s) ? s : []).filter(k => SELOS[k]).map(k => `<span class="selo" style="--sc:${SELOS[k][1]}">${SELOS[k][0]}</span>`).join('');
 const cardHTML = (i, n = 0, anim = true) => { const feito = EU.est(i.id);
-  return `<a class="card ${anim ? 'rv' : ''} k-${esc(i.kind)} ${feito ? 'feito' : ''}" href="#m-${esc(i.id)}" style="--cc:${areaColor(splitCat(i.category)[0])};--i:${Math.min(n, 12)}">
+  return `<a class="card ${anim ? 'rv' : ''} k-${esc(i.kind)} ${feito ? 'feito' : ''}" href="#m-${esc(i.id)}" style="--cc:${corDe(i.category)};--i:${Math.min(n, 12)}">
     <span class="k">${ico(i.kind)} ${esc((KIND[i.kind] || KIND.resumo)[0])}${i.category ? ' · ' + esc(catLabel(i.category)) : ''}</span>
     ${i.kind === 'trilha' ? capaTrilha(i) : ''}<span class="cstk">${cardSticker(i)}</span>${EU.fav(i.id) ? '<span class="cfav" title="Favorito">♥</span>' : ''}
     <h3>${esc(i.title)}</h3>${i.description ? `<p>${esc(i.description)}</p>` : ''}
@@ -122,7 +122,7 @@ PAG.explorar = async () => {
     <h2 class="sec">Todas as matérias de A a Z</h2>
     <div class="az-idx">${Object.keys(letras).sort().map(L => `<a href="#az-${L}" data-az="${L}">${L}</a>`).join('')}</div>
     <div class="az">${Object.keys(letras).sort().map(L => `<div class="azl" id="az-${L}"><b>${L}</b><div>${letras[L].sort((x, y) => x[1].localeCompare(y[1])).map(([a, d]) => { const n = (porCat[a + SEP + d] || []).length;
-      return `<a class="azi ${n ? '' : 'breve'}" href="${rotaCat(a + SEP + d)}" style="--cc:${areaColor(a)}"><span class="cmini">${cardSticker({ id: d, category: a + SEP + d })}</span>${esc(d)}<small>${n ? n : 'em breve'}</small><em>${esc(a.replace('Ciclo ', ''))}</em></a>`; }).join('')}</div></div>`).join('')}</div></div>`;
+      return `<a class="azi ${n ? '' : 'breve'}" href="${rotaCat(a + SEP + d)}" style="--cc:${corDe(a + SEP + d)}"><span class="cmini">${cardSticker({ id: d, category: a + SEP + d })}</span>${esc(d)}<small>${n ? n : 'em breve'}</small><em>${esc(a.replace('Ciclo ', ''))}</em></a>`; }).join('')}</div></div>`).join('')}</div></div>`;
   app.querySelectorAll('.az-idx a').forEach(x => x.onclick = e => { e.preventDefault(); document.getElementById('az-' + x.dataset.az)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   reveal(app);
 };
@@ -134,7 +134,7 @@ PAG.area = async a => {
   const extras = [...new Set(doa.map(i => splitCat(i.category)[1]).filter(d => d && !(AREAS[a] || []).includes(d)))];
   const grupos = { ...GRUPOS[a], ...(extras.length ? { 'Outras': extras } : {}) };
   const tile = (d, n) => { const l = doa.filter(i => splitCat(i.category)[1] === d), f = l.filter(i => EU.est(i.id)).length;
-    return `<a class="mtile rv ${l.length ? '' : 'breve'}" href="${rotaCat(a + SEP + d)}" style="--cc:${areaColor(a)};--i:${n}"><span class="mtstk">${cardSticker({ id: d, category: a + SEP + d })}</span>
+    return `<a class="mtile rv ${l.length ? '' : 'breve'}" href="${rotaCat(a + SEP + d)}" style="--cc:${corDe(a + SEP + d)};--i:${n}"><span class="mtstk">${cardSticker({ id: d, category: a + SEP + d })}</span>
       <b>${esc(d)}</b><small>${l.length ? `${l.length} ${l.length === 1 ? 'material' : 'materiais'}` : 'em breve'}</small>${l.length && S.user ? barra(pct(f, l.length), areaColor(a)) : ''}</a>`; };
   const recentes = doa.slice(0, 6);
   app.innerHTML = `<div class="wrap page">${migalha([['Início', '#'], ['Explorar', '#explorar'], [a]])}
@@ -152,8 +152,8 @@ PAG.materia = async cat => {
   const feitos = l.filter(i => EU.est(i.id)).length;
   const sks = [...new Set([discKey(d), ...(th.sk || [])].filter(Boolean))];
   let filtro = '';
-  app.innerHTML = `<div class="wrap page matpage" style="--cc:${areaColor(a)};--bgc:${th.bg}">${migalha([['Início', '#'], ['Explorar', '#explorar'], [a, rotaArea(a)], [d]])}
-    ${cabeca(`${esc(a)}${grp && grp !== 'Outras' ? ' › ' + esc(grp) : ''}`, esc(d), esc(th.tag || ''), sks, th.bg, areaColor(a))}
+  app.innerHTML = `<div class="wrap page matpage" style="--cc:${corDe(a + SEP + d)};--bgc:${th.bg}">${migalha([['Início', '#'], ['Explorar', '#explorar'], [a, rotaArea(a)], [d]])}
+    ${cabeca(`${esc(a)}${grp && grp !== 'Outras' ? ' › ' + esc(grp) : ''}`, esc(d), esc(th.tag || ''), sks, th.bg, corDe(a + SEP + d))}
     ${l.length ? `<div class="mstats">${tipos.map(k => `<span><b>${l.filter(i => i.kind === k).length}</b>${esc(KIND[k][0])}</span>`).join('')}
       ${S.user ? `<div class="mprog"><small>Você estudou <b>${feitos}</b> de <b>${l.length}</b></small>${barra(pct(feitos, l.length), areaColor(a))}</div>` : ''}</div>
     <div class="macts">${l.some(i => i.kind === 'flashcards') ? `<a class="btn" href="#revisao/${encodeURIComponent(cat)}">🧠 Revisar flashcards</a>` : ''}${l.some(i => i.kind === 'questoes') ? `<a class="btn pri" href="#simulado/${encodeURIComponent(cat)}">✍️ Treinar questões</a>` : ''}</div>
@@ -214,7 +214,7 @@ PAG.eu = async () => {
       <div class="eufogo"><span>🔥</span><b>${n}</b><small>${n === 1 ? 'dia' : 'dias'}</small></div></div>
     <div class="eustats"><a href="#eu-feitos"><b>${feitos.length}</b>estudados</a><a href="#eu-favs"><b>${favs.length}</b>favoritos</a><a href="#questoes"><b>${qs.length}</b>questões feitas</a><a href="#questoes"><b>${qs.length ? pct(qok, qs.length) + '%' : '–'}</b>de acerto</a><a href="#revisao" class="${pend ? 'tem' : ''}"><b>${pend}</b>para revisar hoje</a></div>
     ${euExtras(items)}
-    ${D.ult ? `<h2 class="sec">Continuar de onde parou</h2><a class="contcard" href="#m-${esc(D.ult.id)}" style="--cc:${areaColor(splitCat(D.ult.category)[0])}"><span class="cstk">${cardSticker(D.ult)}</span><div><small>${esc((KIND[D.ult.kind] || KIND.resumo)[0])} · ${esc(catLabel(D.ult.category))}</small><b>${esc(D.ult.title)}</b></div><i>→</i></a>` : ''}
+    ${D.ult ? `<h2 class="sec">Continuar de onde parou</h2><a class="contcard" href="#m-${esc(D.ult.id)}" style="--cc:${corDe(D.ult.category)}"><span class="cstk">${cardSticker(D.ult)}</span><div><small>${esc((KIND[D.ult.kind] || KIND.resumo)[0])} · ${esc(catLabel(D.ult.category))}</small><b>${esc(D.ult.title)}</b></div><i>→</i></a>` : ''}
     <h2 class="sec" id="eu-favs">♥ Meus favoritos</h2>${gridHTML(favs, 'Toque em <b>♡ Favoritar</b> dentro de um material para montar sua lista da véspera da prova.')}
     <h2 class="sec">📈 Progresso por matéria</h2>
     ${(() => { const l = Object.entries(porDisc).filter(([, x]) => x.f).sort((x, y) => pct(y[1].f, y[1].t) - pct(x[1].f, x[1].t));
@@ -330,11 +330,11 @@ function quiz(el, qs, opt = {}) {
 window.quiz = quiz;
 
 PAG.questoes = async () => {
-  const items = await catalogo(), ql = items.filter(i => i.kind === 'questoes'); setTint('#ffe0ef');
+  const items = await catalogo(), ql = items.filter(i => i.kind === 'questoes'); setTint('#fff1d6');
   const qs = Object.values(EU.dados().q), ok = qs.filter(x => x.ok).length;
   const porArea = {}; ql.forEach(i => (porArea[splitCat(i.category)[0] || 'Outras'] ||= []).push(i));
   app.innerHTML = `<div class="wrap page">${migalha([['Início', '#'], ['Questões']])}
-    ${cabeca('✍️ banco de questões', 'Treine como na prova', 'Gabarito comentado, simulado cronometrado e estatística de acertos por matéria.', ['chart', 'brain', 'star', 'pill'], '#ffe0ef', 'var(--pink)')}
+    ${cabeca('✍️ banco de questões', 'Treine como na prova', 'Gabarito comentado, simulado cronometrado e estatística de acertos por matéria.', ['chart', 'brain', 'star', 'pill'], '#fff1d6', 'var(--pink)')}
     ${S.user && qs.length ? `<div class="eustats"><span><b>${qs.length}</b>respondidas</span><span><b>${pct(ok, qs.length)}%</b>de acerto</span><a href="#eu"><b>📈</b>ver por matéria</a></div>` : ''}
     ${ql.length ? `<div class="simcta"><div><b>🎲 Simulado misto</b><small>Até 20 questões sorteadas de todo o banco, com cronômetro e gabarito comentado no final.</small></div><a class="btn pri" href="#simulado">Começar simulado</a></div>` : ''}
     ${ql.length ? Object.entries(porArea).map(([a, l]) => `<h2 class="sec">${esc(a)}</h2>${gridHTML(l)}`).join('') : gridHTML([], '<b>O banco de questões está sendo montado!</b><br>Em breve: questões comentadas por matéria e simulados.')}</div>`;
@@ -344,7 +344,7 @@ PAG.questoes = async () => {
 PAG.simulado = async cat => {
   if (!S.user) { app.innerHTML = precisaLogin('Simulado'); return; }
   if (!(S.member || S.admin)) { app.innerHTML = `<div class="wrap page">${migalha([['Início', '#'], ['Questões', '#questoes'], ['Simulado']])}${paywall()}</div>`; return; }
-  setTint('#ffe0ef');
+  setTint('#fff1d6');
   app.innerHTML = `<div class="wrap page">${migalha([['Início', '#'], ['Questões', '#questoes'], [cat ? 'Treino: ' + catLabel(cat) : 'Simulado']])}<h1 class="pgt">${cat ? '✍️ Treino de ' + esc(catLabel(cat)) : '🎲 Simulado misto'}</h1><div id="qz"><p>Sorteando questões…</p></div></div>`;
   const mats = (await catalogo()).filter(i => i.kind === 'questoes' && (!cat || i.category === cat));
   let todas = [];

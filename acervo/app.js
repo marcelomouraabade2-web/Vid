@@ -28,14 +28,16 @@ const grupoDe = (a, d) => Object.entries(GRUPOS[a] || {}).find(([, l]) => l.incl
 const splitCat = c => { const [a, d] = String(c || '').split(SEP); return [a || '', d || '']; };
 const catLabel = c => { const [a, d] = splitCat(c); return d || a; };
 const AREA_COR = { 'Ciclo Básico': 'var(--lime)', 'Ciclo Clínico': 'var(--sun)', 'Internato': 'var(--sky)' };
+// cor da matéria (cada disciplina tem a sua; sem disciplina, vale a cor da grande área)
+const corDe = c => { const [a, d] = splitCat(c); const t = d ? themeOf(d) : null; return t && t.cor && t.m ? t.cor : areaColor(a); };
 const areaColor = a => { if (AREA_COR[a]) return AREA_COR[a]; const i = Object.keys(AREAS).indexOf(a); return i >= 0 ? PAL[i % PAL.length] : catColor(a); };
 // desenho fixo por matéria
 const DISC_STK = [[/cardio/, 'heart'], [/pneumo|toracic/, 'lungs'], [/neuro|psiq|mental|psicolog/, 'brain'], [/obstet|pre-natal/, 'pregnant'], [/ginec|mastolog/, 'uterus'],
   [/imagem|radiolog|ultrass/, 'ultrasound'], [/neonat/, 'bottle'], [/pediat/, 'baby'], [/genet|embrio/, 'dna'], [/histolog|celular|patologia|hemato|onco/, 'cell'],
   [/microbio|parasito|infecto|imunolog|alergia/, 'micro'], [/farmaco|prescric/, 'pill'], [/semiolog|propedeut|clinica medica|habilidades/, 'steth'],
-  [/cirurg|anestes|coloprocto|urolog|otorrino|oftalmo/, 'scalpel'], [/ortoped|trauma|socorro|queimad/, 'bandaid'], [/urgenc|emergenc|intensiv|uti|plantao/, 'syringe'],
+  [/cirurg|anestes|coloprocto|otorrino|oftalmo/, 'scalpel'], [/ortoped|trauma/, 'bone'], [/queimad/, 'bandaid'], [/urgenc|emergenc|socorro|intensiv|uti|plantao/, 'ambulance'], [/nefro|urolog/, 'kidney'],
   [/coletiva|epidemio|bioestat|evidenc|metodolog|laborator/, 'chart'], [/familia|primaria|trabalho|preventiv/, 'shield'], [/etic|legal|deontolog|antropolog|sociolog|residencia|eletivo/, 'chat'],
-  [/anatomia|bioquim|biofis|fisiolog|nefro|gastro|hepato|endocr|reumato|dermato|geriatr|nutro|paliativ/, 'thermo']];
+  [/anatomia|bioquim|biofis|fisiolog|gastro|hepato|endocr|reumato|dermato|geriatr|nutro|paliativ/, 'thermo']];
 const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const discKey = d => { const n = norm(d); const h = DISC_STK.find(([r]) => r.test(n)); return h ? h[1] : ''; };
 const discStk = d => { const k = discKey(d); return k ? STK[k] : ''; };
@@ -60,7 +62,7 @@ const SND = k => window.SFX && window.SFX[k] && window.SFX[k]();
 const primeiro = n => String(n || '').trim().split(/\s+/)[0] || '';
 const EMP = C.empresa || {};
 const fill = (v, rot) => v ? esc(v) : `<mark class="fillme">[PREENCHER: ${rot}]</mark>`;
-const confete = (n = 60) => { const box = document.createElement('div'); box.className = 'confbox'; box.setAttribute('aria-hidden', 'true'); const cores = ['#c8ff3d', '#ff6fb5', '#5ad1ff', '#b59bff', '#ffd23f'];
+const confete = (n = 60) => { const box = document.createElement('div'); box.className = 'confbox'; box.setAttribute('aria-hidden', 'true'); const cores = ['#c8ff3d', '#ff5a5f', '#5ad1ff', '#b59bff', '#ffd23f'];
   for (let i = 0; i < n; i++) { const p = document.createElement('i'); p.style.cssText = `left:${Math.random() * 100}%;background:${cores[i % 5]};--dx:${(Math.random() - .5) * 240}px;--rot:${Math.random() * 720 - 360}deg;animation-delay:${Math.random() * .35}s;animation-duration:${1.6 + Math.random() * 1.2}s;${i % 3 ? '' : 'border-radius:50%;'}`; box.appendChild(p); }
   document.body.appendChild(box); setTimeout(() => box.remove(), 3400); };
 const toast = (html, ms = 2600) => { document.querySelector('.toast')?.remove(); const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.innerHTML = html; document.body.appendChild(t); requestAnimationFrame(() => t.classList.add('in')); setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 400); }, ms); };
@@ -284,7 +286,7 @@ async function home() {
       <div class="stats" ${items.length ? '' : 'hidden'}><div style="--c:var(--lime)"><b>${count('resumo') + count('texto') + count('pdf') + count('link')}</b><span>resumos e PDFs</span></div><div style="--c:var(--pink)"><b>${count('video')}</b><span>videoaulas</span></div><div style="--c:var(--sky)"><b>${count('flashcards') + count('dica')}</b><span>flashcards e dicas</span></div></div>
     </div>
     <div class="art" aria-hidden="true">
-      <div class="stk s1"><svg viewBox="0 0 120 120"><path d="M60 102S14 74 14 42a24 24 0 0 1 46-10 24 24 0 0 1 46 10c0 32-46 60-46 60z" fill="#ff6fb5" stroke="#111" stroke-width="6" stroke-linejoin="round"/><path d="M30 52h16l7-14 10 28 8-18 4 4h15" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="stk s1"><svg viewBox="0 0 120 120"><path d="M60 102S14 74 14 42a24 24 0 0 1 46-10 24 24 0 0 1 46 10c0 32-46 60-46 60z" fill="#ff5a5f" stroke="#111" stroke-width="6" stroke-linejoin="round"/><path d="M30 52h16l7-14 10 28 8-18 4 4h15" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="stk s2"><svg viewBox="0 0 120 120"><g transform="rotate(-35 60 60)"><rect x="34" y="16" width="52" height="88" rx="26" fill="#fff" stroke="#111" stroke-width="6"/><path d="M34 60h52v18a26 26 0 0 1-52 0z" fill="#c8ff3d" stroke="#111" stroke-width="6" stroke-linejoin="round"/></g></svg></div>
       <div class="stk s3"><svg viewBox="0 0 120 120"><path d="M58 20c-14-6-30 2-32 16-12 2-18 16-12 26-6 10 0 24 12 26 4 12 18 16 28 10 4 4 8 4 10 2V20z" fill="#b59bff" stroke="#111" stroke-width="6" stroke-linejoin="round"/><path d="M62 20c14-6 30 2 32 16 12 2 18 16 12 26 6 10 0 24-12 26-4 12-18 16-28 10-4 4-8 4-10 2V20z" fill="#b59bff" stroke="#111" stroke-width="6" stroke-linejoin="round"/><path d="M60 22v78M36 46c8 0 12 6 12 12M84 46c-8 0-12 6-12 12" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/></svg></div>
       <div class="stk s4"><svg viewBox="0 0 120 120"><path d="M30 18v30a30 30 0 0 0 60 0V18" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/><circle cx="30" cy="16" r="7" fill="#111"/><circle cx="90" cy="16" r="7" fill="#111"/><path d="M60 78v10a16 16 0 0 0 32 0v-6" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/><circle cx="92" cy="74" r="13" fill="#5ad1ff" stroke="#111" stroke-width="6"/></svg></div>
@@ -385,8 +387,8 @@ async function material(id) {
   const grp = ha && hd ? grupoDe(ha, hd) : '';
   const palavras = m && m.body && m.kind !== 'flashcards' ? m.body.split(/\s+/).length : 0;
   const wm = m && S.user ? `style="--wm:url(&quot;data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='320' height='180'><text x='10' y='110' transform='rotate(-24 160 90)' font-family='sans-serif' font-size='15' fill='rgba(17,17,17,0.07)'>${S.user.email.replace(/[<>&'"]/g, '')}</text></svg>`)}&quot;)"` : '';
-  app.innerHTML = `<div class="wrap page matpage" style="--cc:${areaColor(ha)};--bgc:${th.bg};${mini}">${migalha([['Início', '#'], ...(ha ? [[ha, rotaArea(ha)]] : []), ...(hd ? [[hd, rotaCat(head.category)]] : []), [head.title]])}
-    ${ha ? `<div class="areahero dochero enter" style="--d:1;--bgc:${th.bg};--cc:${areaColor(ha)}">
+  app.innerHTML = `<div class="wrap page matpage" style="--cc:${corDe(head.category)};--bgc:${th.bg};${mini}">${migalha([['Início', '#'], ...(ha ? [[ha, rotaArea(ha)]] : []), ...(hd ? [[hd, rotaCat(head.category)]] : []), [head.title]])}
+    ${ha ? `<div class="areahero dochero enter" style="--d:1;--bgc:${th.bg};--cc:${corDe(head.category)}">
       <div class="ah-txt"><span class="ah-kick">${esc(ha)}${grp && grp !== 'Outras' ? ' › ' + esc(grp) : ''}</span><h3>${esc(hd || ha)}</h3><p>${esc(th.tag || '')}</p></div>
       <div class="ah-art">${sks.map((k, n) => `<span class="ah-s ah${n}">${STK[k]}</span>`).join('')}</div>
       <span class="confete c1"></span><span class="confete c2"></span><span class="confete c3"></span></div>` : ''}
@@ -721,7 +723,7 @@ async function adminMaterials(edit) {
     $('#mc').hidden = $('#msel').value !== OUTRA; if ($('#msel').value !== OUTRA) $('#mc').value = $('#msel').value; prev(); };
   const prev = () => { const a = $('#ma').value, d = $('#mc').value.trim(), k = $('#mk').value;
     $('#mprev').innerHTML = !a ? '<div class="empty" style="padding:16px">Escolha a grande área e a matéria para ver o desenho.</div>'
-      : `<div class="card k-${esc(k)}" style="--cc:${areaColor(a)};max-width:320px"><span class="k">${ico(k)} ${esc((KIND[k] || KIND.resumo)[0])}${d ? ' · ' + esc(d) : ''}</span><span class="cstk">${cardSticker({ id: $('#mt').value || d || a, category: a + (d ? SEP + d : '') })}</span><h3>${esc($('#mt').value || 'Título do material')}</h3>${$('#md').value ? `<p>${esc($('#md').value)}</p>` : ''}<span class="foot"><span>${esc(a)}${d ? ' › ' + esc(grupoDe(a, d) !== 'Outras' && grupoDe(a, d) ? grupoDe(a, d) + ' › ' : '') + esc(d) : ''}</span></span></div>`; };
+      : `<div class="card k-${esc(k)}" style="--cc:${corDe(a + (d ? SEP + d : ''))};max-width:320px"><span class="k">${ico(k)} ${esc((KIND[k] || KIND.resumo)[0])}${d ? ' · ' + esc(d) : ''}</span><span class="cstk">${cardSticker({ id: $('#mt').value || d || a, category: a + (d ? SEP + d : '') })}</span><h3>${esc($('#mt').value || 'Título do material')}</h3>${$('#md').value ? `<p>${esc($('#md').value)}</p>` : ''}<span class="foot"><span>${esc(a)}${d ? ' › ' + esc(grupoDe(a, d) !== 'Outras' && grupoDe(a, d) ? grupoDe(a, d) + ' › ' : '') + esc(d) : ''}</span></span></div>`; };
   $('#adm').querySelectorAll('.apk').forEach(b => b.addEventListener('click', () => { $('#ma').value = b.dataset.a; $('#adm').querySelectorAll('.apk').forEach(x => x.setAttribute('aria-pressed', x === b)); SND('tab'); fillDiscs(''); $('#msel').focus(); }));
   $('#msel').addEventListener('change', () => { const v = $('#msel').value; $('#mc').hidden = v !== OUTRA; $('#mc').value = v === OUTRA ? '' : v; if (v === OUTRA) $('#mc').focus(); prev(); });
   ['#mc', '#mt', '#md'].forEach(id => $(id).addEventListener('input', prev)); $('#mk').addEventListener('change', prev);

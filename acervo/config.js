@@ -47,6 +47,15 @@ window.CONFIG = {
   // Deixe payLink vazio se ainda não for cobrar.
   price: '',        // ex.: 'R$ 29,90 por mês' (aparece no botão de acesso; vazio = não mostra)
   payLink: '',
+  // PLANOS mostrados na página #planos. Preencha preço e link de pagamento de cada um.
+  // Preço vazio = aparece "Consulte o valor" e o botão leva ao WhatsApp. Apague os planos que não for oferecer.
+  planos: [
+    { nome: 'Mensal', meses: 1, preco: '', detalhe: '', link: '' },
+    { nome: 'Semestral', meses: 6, preco: '', detalhe: '', link: '', destaque: true },
+    { nome: 'Anual', meses: 12, preco: '', detalhe: '', link: '' }
+  ],
+  liberacao: 'assim que o pagamento for confirmado', // prazo de liberação do acesso que aparece em "Como funciona"
+
   whatsapp: '5527998738400',
   email: 'medporgenz@gmail.com',
   whatsMsg: 'Olá! Quero acesso ao Med por Gen Z. Segue o comprovante.',
