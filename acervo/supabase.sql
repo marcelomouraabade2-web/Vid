@@ -19,7 +19,7 @@ create table if not exists public.materials (
   id uuid primary key default gen_random_uuid(),
   title text not null,
   category text,
-  kind text not null default 'resumo' check (kind in ('resumo','texto','flashcards','dica','video','pdf','link')),
+  kind text not null default 'resumo' check (kind in ('resumo','texto','flashcards','dica','video','pdf','link','questoes','trilha')),
   description text,
   body text,                 -- texto do resumo (aceita Markdown)
   video_url text,            -- YouTube, Vimeo ou link direto
@@ -109,3 +109,5 @@ grant insert, update, delete on public.materials to authenticated;
 grant select, insert, update, delete on public.members to authenticated;
 grant select on public.admins to authenticated;
 grant execute on function public.is_admin(), public.is_member() to anon, authenticated;
+
+-- Atualizações posteriores (questões, trilhas, selos, progresso do aluno): rode também o fase2.sql.

@@ -15,3 +15,29 @@ ACERVO DE MEDICINA: COMO COLOCAR NO AR
 
 Cobrança: em config.js, coloque o link de pagamento (ex.: Mercado Pago) em payLink.
 O aluno paga, manda o comprovante no WhatsApp e você libera o e-mail dele no Painel > Alunos.
+
+
+══════════════════════════════════════════════
+ATUALIZAÇÃO: PÁGINAS, PROGRESSO, QUESTÕES, TRILHAS E APP
+══════════════════════════════════════════════
+ANTES de publicar esta versão: Supabase → SQL Editor → New query → cole o
+fase2.sql → Run. (Sem ele, o site funciona, mas questões/trilhas não salvam
+e o progresso do aluno fica só no aparelho.)
+
+Novas páginas: Explorar, cada grande área, cada matéria, por tipo, Trilhas,
+Questões (com simulado), Revisão (flashcards no dia certo), Plantão
+(escores), Novidades, Minha área e Instalar app.
+
+COMO POSTAR QUESTÕES (tipo "Questões" no painel → Usar modelo):
+  # Tema
+  1. Enunciado da questão
+  a) alternativa
+  *b) alternativa correta   (ou escreva a linha: Gabarito: B)
+  c) alternativa
+  > Comentário explicando a resposta
+
+COMO MONTAR UMA TRILHA (tipo "Trilha"): escreva as etapas com # Semana 1,
+# Semana 2... e use a busca do painel para inserir materiais já publicados.
+
+SELOS: marque Alto rendimento, Cai muito ou Nível residência no painel.
+DUPLICAR: no painel, use "Duplicar" para criar um material parecido rápido.

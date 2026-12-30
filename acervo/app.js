@@ -1,4 +1,3 @@
-{
 const C = window.CONFIG || {};
 const $ = s => document.querySelector(s);
 const app = $('#app');
@@ -11,7 +10,9 @@ const KIND = {
   dica: ['Dica', '<path d="M9 18h6 M10 21h4 M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z"/>'],
   video: ['Videoaula', '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>'],
   pdf: ['PDF', '<path d="M6 3h9l4 4v14H6z M14 3v5h5"/><path d="M9 14h6 M9 17h4"/>'],
-  link: ['Link', '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1 M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>']
+  link: ['Link', '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1 M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>'],
+  questoes: ['Questões', '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8l1.5 1.5L12 7 M8 14l1.5 1.5L12 13 M14 8.5h3 M14 14.5h3"/>'],
+  trilha: ['Trilha', '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>']
 };
 const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${(KIND[k] || KIND.resumo)[1]}</svg>`;
 const heroTitle = t => { const m = t.match(/^(.*?)(Gen\s?Z)$/i); return m ? `${esc(m[1])}<mark>${esc(m[2])}</mark>` : esc(t); };
@@ -101,9 +102,16 @@ if (!DEMO) {
         m.file_path = path;
       }
       const { id, ...rest } = m;
-      return id ? must(await sb.from('materials').update(rest).eq('id', id).select().single())
-                : must(await sb.from('materials').insert(rest).select().single());
+      const grava = r => id ? sb.from('materials').update(r).eq('id', id).select().single() : sb.from('materials').insert(r).select().single();
+      let res = await grava(rest);
+      // banco ainda sem as colunas novas (rode o fase2.sql): salva sem elas
+      if (res.error && /selos|updated_at|schema cache/i.test(res.error.message)) { const { selos, updated_at, ...velho } = rest; res = await grava(velho); }
+      return must(res);
     },
+    euLoad: async () => { const u = (await sb.auth.getUser()).data.user; if (!u) return null;
+      const { data, error } = await sb.from('aluno_dados').select('dados').eq('user_id', u.id).maybeSingle(); return error ? null : data?.dados || null; },
+    euSave: async dados => { const u = (await sb.auth.getUser()).data.user; if (!u) return;
+      await sb.from('aluno_dados').upsert({ user_id: u.id, dados, updated_at: new Date().toISOString() }); },
     deleteMaterial: async m => {
       if (m.file_path) await sb.storage.from('materiais').remove([m.file_path]);
       must(await sb.from('materials').delete().eq('id', m.id));
@@ -144,9 +152,11 @@ if (!DEMO) {
     { id: 'd7', title: 'Abdome agudo: como não se perder', category: 'Internato › Cirurgia Geral', kind: 'pdf', description: 'Fluxograma de abordagem.', is_free: false, published: true, created_at: now - 6 * 864e5 },
     { id: 'd8', title: 'Pré-natal de baixo risco', category: 'Ciclo Clínico › Obstetrícia', kind: 'resumo', description: 'Consultas, exames por trimestre e suplementação.', body: 'Conteúdo de exemplo.', is_free: true, published: true, created_at: now - 7 * 864e5 },
     { id: 'd9', title: 'Sangramento uterino anormal', category: 'Ciclo Clínico › Ginecologia', kind: 'video', description: 'PALM-COEIN sem decoreba.', is_free: false, published: true, created_at: now - 8 * 864e5 },
-    { id: 'd11', title: 'Flashcards: insuficiência cardíaca', category: 'Ciclo Clínico › Cardiologia', kind: 'flashcards', description: 'Revisão rápida em cartões. Toque para virar.', body: '# Classificação\nO que define a classe IV da NYHA? :: Sintomas mesmo em repouso.\nO que define a classe I da NYHA? :: Doença cardíaca sem limitação para atividades habituais.\n\n# Exame físico\nP: Qual é a tríade de Beck?\nR: **Hipotensão**, **turgência jugular** e **abafamento de bulhas** (tamponamento cardíaco).', is_free: true, published: true, created_at: now - 3600e3 },
+    { id: 'd11', title: 'Flashcards: insuficiência cardíaca', category: 'Ciclo Clínico › Cardiologia', kind: 'flashcards', description: 'Revisão rápida em cartões. Toque para virar.', selos: ['alto'], body: '# Classificação\nO que define a classe IV da NYHA? :: Sintomas mesmo em repouso.\nO que define a classe I da NYHA? :: Doença cardíaca sem limitação para atividades habituais.\n\n# Exame físico\nP: Qual é a tríade de Beck?\nR: **Hipotensão**, **turgência jugular** e **abafamento de bulhas** (tamponamento cardíaco).', is_free: true, published: true, created_at: now - 3600e3 },
     { id: 'd12', title: 'Macete: nervos cranianos', category: 'Ciclo Básico › Neuroanatomia', kind: 'dica', description: 'Uma frase que salva na prova prática.', body: '**Exemplo de dica.** Escreva aqui o macete em 1 ou 2 linhas.\n\n👉 Na prova: diga como o assunto costuma cair.', is_free: true, published: true, created_at: now - 7200e3 },
     { id: 'd13', title: 'Como estudar no internato sem surtar', category: 'Internato › Preparação para Residência', kind: 'texto', description: 'Texto corrido, para ler com calma.', body: 'Exemplo de **texto corrido**. Escreva em parágrafos, deixando uma linha em branco entre eles.\n\n## Subtítulo\n\nO site mostra o tempo de leitura e uma barrinha de progresso no topo.', is_free: false, published: true, created_at: now - 10800e3 },
+    { id: 'd14', title: 'Questões: insuficiência cardíaca', category: 'Ciclo Clínico › Cardiologia', kind: 'questoes', description: 'Questões comentadas no estilo prova.', selos: ['cai', 'resid'], body: '# Diagnóstico\n1. Paciente de 68 anos com dispneia aos mínimos esforços, ortopneia e edema de membros inferiores. Qual é a classe funcional da NYHA?\na) I\nb) II\n*c) III\nd) IV\n> Sintomas com **atividade menor que a habitual** = classe III. Na classe IV há sintomas em repouso.\n\n2. Qual exame é o mais útil para avaliar a fração de ejeção?\na) Radiografia de tórax\n*b) Ecocardiograma\nc) Eletrocardiograma\nd) BNP\n> O ecocardiograma mede a FEVE e classifica a IC.\n\n# Tratamento\n3. Qual destas medicações NÃO reduz mortalidade na IC com fração de ejeção reduzida?\na) Betabloqueador\nb) Espironolactona\n*c) Furosemida\nd) iSGLT2\n> A furosemida alivia a congestão, mas não reduz mortalidade.', is_free: true, published: true, created_at: now - 1800e3 },
+    { id: 'd15', title: 'Trilha: Cardio em 2 semanas', category: 'Ciclo Clínico › Cardiologia', kind: 'trilha', description: 'Do básico às questões, na ordem certa.', selos: ['alto'], body: '# Semana 1: base\n- @d5\n- @d11\nDica: faça os flashcards duas vezes na semana.\n\n# Semana 2: treino\n- @d14', is_free: true, published: true, created_at: now - 900e3 },
     { id: 'd10', title: 'Marcos do desenvolvimento', category: 'Ciclo Clínico › Pediatria', kind: 'pdf', description: 'Do sorriso social aos primeiros passos.', is_free: false, published: true, created_at: now - 9 * 864e5 }
   ];
   let mem = [{ email: 'ana.souza@exemplo.com', nome: 'Ana Souza', expires_at: '2027-03-30', created_at: now }];
@@ -159,8 +169,9 @@ if (!DEMO) {
   const fire = () => subs.forEach(f => f());
   api = {
     onAuth: cb => subs.push(cb),
-    user: async () => logged ? { email: 'admin@exemplo.com' } : null,
+    user: async () => logged ? { id: 'demo-admin', email: 'admin@exemplo.com' } : null,
     isAdmin: async () => logged, isMember: async () => logged,
+    euLoad: async () => null, euSave: async () => { },
     catalog: async () => mats.filter(m => m.published),
     material: async id => { const m = mats.find(x => x.id === id); return m && (m.is_free || logged) ? m : null; },
     allMaterials: async () => mats,
@@ -186,6 +197,7 @@ async function refreshAuth() {
   S.profile = S.user ? await api.profile().catch(() => null) : null;
   S.admin = S.user ? await api.isAdmin().catch(() => false) : false;
   S.member = S.user ? await api.isMember().catch(() => false) : false;
+  if (window.EU) await EU.login(S.user).catch(() => { });
   renderNav();
 }
 function renderNav() {
@@ -199,6 +211,7 @@ function renderNav() {
   ].join('');
   $('#snd').onclick = () => { const v = window.alternarSom(); $('#snd').textContent = v ? '🔊' : '🔇'; $('#snd').setAttribute('aria-label', v ? 'Desligar sons' : 'Ligar sons'); };
   document.querySelector('.brand').onclick = () => SND('brand');
+  window.navSecoes && navSecoes();
   $('#foot').innerHTML = `<div class="flinks"><a href="#termos">Termos de Uso</a><a href="#privacidade">Política de Privacidade</a>${C.whatsapp ? `<a href="https://wa.me/${esc(C.whatsapp)}" target="_blank" rel="noopener">Contato</a>` : ''}</div>
     <p>${AVISO_EDU}</p>
     <p>© ${new Date().getFullYear()} ${esc(C.siteName || '')}. Todos os direitos reservados. Proibida a reprodução, venda ou compartilhamento do conteúdo sem autorização (Lei 9.610/1998).${EMP.nome || EMP.documento ? ` · ${esc(EMP.nome || '')}${EMP.documento ? ' · ' + esc(EMP.documento) : ''}` : ''}</p>`;
@@ -245,6 +258,7 @@ async function home() {
     </div>
   </div>
   <div class="marquee" aria-hidden="true"><div>${Array(2).fill(['Anatomia','Fisiologia','Farmaco','Semiologia','Cardio','Neuro','Pediatria','GO','Cirurgia','Internato','Plantão']).flat().map(t => `<span>${t}</span><i>✦</i>`).join('')}</div></div></section>
+  ${atalhosHTML()}
   <section class="cat" id="lista"><div class="wrap">
     <div class="bar"><h2>Bora <mark>estudar</mark></h2><input class="search" id="q" type="search" placeholder="🔎 Busca aí: IC, AVC, antibiótico…" aria-label="Buscar" value="${esc(S.q)}"></div>
     <div class="tabsbar" role="tablist" ${items.length ? '' : 'hidden'}>${areas.map(a => `<button class="atab" role="tab" type="button" data-a="${esc(a)}" aria-selected="${a === S.area}" style="--cc:${a === 'Todas' ? '#fff' : areaColor(a)}"><span class="mini">${STK[a === 'Todas' ? 'sparkle' : themeOf(a).sk[0]]}</span>${esc(a)}<small>${a === 'Todas' ? items.length : items.filter(i => splitCat(i.category)[0] === a).length}</small></button>`).join('')}</div>
@@ -272,13 +286,9 @@ async function home() {
     $('#discs').querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { S.disc = b.dataset.d; dir = 0; draw(); }));
     const list = items.filter(i => { const [a, d] = splitCat(i.category); return (S.area === 'Todas' || a === S.area) && (!S.disc || d === S.disc); }).filter(i => (!q || `${i.title} ${i.description || ''} ${i.category || ''}`.toLowerCase().includes(q)));
     $('#grid').className = 'grid';
-    $('#grid').innerHTML = list.length ? list.map((i, n) => `<a class="card ${anim ? 'rv' : ''} k-${esc(i.kind)}" href="#m-${esc(i.id)}" style="--cc:${areaColor(splitCat(i.category)[0])};--i:${Math.min(n, 12)}">
-      <span class="k">${ico(i.kind)} ${esc((KIND[i.kind] || KIND.resumo)[0])}${i.category ? ' · ' + esc(catLabel(i.category)) : ''}</span>
-      <span class="cstk">${cardSticker(i)}</span>
-      <h3>${esc(i.title)}</h3>${i.description ? `<p>${esc(i.description)}</p>` : ''}
-      <span class="foot"><span>${fmtDate(i.created_at)}</span>${i.is_free ? '<span class="tag free">Grátis</span>' : (S.member ? '' : '<span class="tag lock">Alunos</span>')}</span></a>`).join('')
+    $('#grid').innerHTML = list.length ? list.map((i, n) => cardHTML(i, n, anim)).join('')
       : `<div class="empty">${items.length ? 'Nada encontrado com esse filtro.' : `<span class="em-ico">${STK.sparkle}</span><b>Os primeiros materiais estão chegando!</b><br>Resumos, videoaulas e flashcards aparecem aqui assim que forem publicados.`}</div>`;
-    reveal($('#grid'));
+    reveal($('#grid')); reveal(app.querySelector('.atalhos') || app);
     const ah = $('#ahero .areahero');
     if (ah && matchMedia('(hover:hover)').matches) ah.addEventListener('pointermove', e => { const r = ah.getBoundingClientRect(); ah.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); ah.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
   };
@@ -329,7 +339,7 @@ async function material(id) {
     const isVid = /\.(mp4|webm|mov)$/i.test(m.file_path || '');
     const isLink = m.kind === 'link' && m.video_url && !/youtu|vimeo/.test(m.video_url);
     body = (m.video_url && !isLink ? embed(m.video_url) : '') + (isLink ? `<p><a class="btn pri" href="${esc(m.video_url)}" target="_blank" rel="noopener">Abrir link</a></p>` : '') + (isVid && fileUrl ? embed(fileUrl) : '')
-      + (m.kind === 'flashcards' ? '<div id="deck"></div>' : m.kind === 'dica' && m.body ? `<div class="dicabox"><span class="dstk">💡</span><span class="fita"></span><div class="prose">${md(m.body)}</div></div>` : m.body ? `<div class="prose" id="leitura">${md(m.body)}</div>` : '')
+      + (m.kind === 'questoes' ? '<div id="quizbox"></div>' : m.kind === 'trilha' ? '<div id="trilhabox"></div>' : m.kind === 'flashcards' ? '<div id="deck"></div>' : m.kind === 'dica' && m.body ? `<div class="dicabox"><span class="dstk">💡</span><span class="fita"></span><div class="prose">${md(m.body)}</div></div>` : m.body ? `<div class="prose" id="leitura">${md(m.body)}</div>` : '')
       + (fileUrl && !isVid ? `<p><a class="btn dark" href="${esc(fileUrl)}" target="_blank" rel="noopener">Abrir arquivo</a></p>${/\.pdf$/i.test(m.file_path) ? `<iframe class="pdf" src="${esc(fileUrl)}" title="PDF"></iframe>` : /\.(png|jpe?g|webp|gif)$/i.test(m.file_path) ? `<img src="${esc(fileUrl)}" alt="" style="max-width:100%;border-radius:12px">` : ''}` : '')
       + (DEMO && m.file_path === undefined && /video|pdf|link/.test(m.kind) ? '<div class="empty">No modo de demonstração não há arquivo nem vídeo.</div>' : '');
   }
@@ -340,7 +350,7 @@ async function material(id) {
   const grp = ha && hd ? grupoDe(ha, hd) : '';
   const palavras = m && m.body && m.kind !== 'flashcards' ? m.body.split(/\s+/).length : 0;
   const wm = m && S.user ? `style="--wm:url(&quot;data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='320' height='180'><text x='10' y='110' transform='rotate(-24 160 90)' font-family='sans-serif' font-size='15' fill='rgba(17,17,17,0.07)'>${S.user.email.replace(/[<>&'"]/g, '')}</text></svg>`)}&quot;)"` : '';
-  app.innerHTML = `<div class="wrap page matpage" style="--cc:${areaColor(ha)};--bgc:${th.bg};${mini}"><a class="back" href="#">← Todos os materiais</a>
+  app.innerHTML = `<div class="wrap page matpage" style="--cc:${areaColor(ha)};--bgc:${th.bg};${mini}">${migalha([['Início', '#'], ...(ha ? [[ha, rotaArea(ha)]] : []), ...(hd ? [[hd, rotaCat(head.category)]] : []), [head.title]])}
     ${ha ? `<div class="areahero dochero enter" style="--d:1;--bgc:${th.bg};--cc:${areaColor(ha)}">
       <div class="ah-txt"><span class="ah-kick">${esc(ha)}${grp && grp !== 'Outras' ? ' › ' + esc(grp) : ''}</span><h3>${esc(hd || ha)}</h3><p>${esc(th.tag || '')}</p></div>
       <div class="ah-art">${sks.map((k, n) => `<span class="ah-s ah${n}">${STK[k]}</span>`).join('')}</div>
@@ -349,11 +359,19 @@ async function material(id) {
     <article class="doc ${wm ? 'wm' : ''}" ${wm}>
     <span class="tag ${head.is_free ? 'free' : 'lock'}">${head.is_free ? 'Grátis' : 'Alunos'}</span>
     <h1>${esc(head.title)}</h1>
-    <div class="meta">${esc((KIND[head.kind] || KIND.resumo)[0])}${head.category ? ' · ' + esc(splitCat(head.category).filter(Boolean).join(' · ')) : ''} · ${fmtDate(head.created_at)}${palavras > 150 ? ` · ⏱️ ${Math.max(1, Math.round(palavras / 200))} min de leitura` : ''}</div>
+    ${head.selos && head.selos.length ? `<div class="selos">${selosHTML(head.selos)}</div>` : ''}
+    <div class="meta">${esc((KIND[head.kind] || KIND.resumo)[0])}${head.category ? ' · ' + esc(splitCat(head.category).filter(Boolean).join(' · ')) : ''} · ${fmtDate(head.created_at)}${head.updated_at ? ' · atualizado em ' + fmtDate(head.updated_at) : ''}${palavras > 150 ? ` · ⏱️ ${Math.max(1, Math.round(palavras / 200))} min de leitura` : ''}</div>
     ${head.description ? `<p style="font-size:18px;color:var(--ink2)">${esc(head.description)}</p>` : ''}
     ${body}
+    ${acoesMaterial(m)}
     <aside class="aviso">⚕️ ${AVISO_EDU} Material protegido por direitos autorais, de uso pessoal e intransferível: não compartilhe, revenda nem republique.</aside></article></div>`;
-  if (m && m.kind === 'flashcards') deck($('#deck'), parseCards(m.body), 'fc_' + m.id);
+  if (m && m.kind === 'flashcards') deck($('#deck'), parseCards(m.body), 'fc_' + m.id, (c, v) => EU.srsMarca(m.id, c, v));
+  if (m && m.kind === 'questoes') quiz($('#quizbox'), parseQuestoes(m.body), { mid: m.id, cat: m.category });
+  const todos = await api.catalog().catch(() => []);
+  if (m && m.kind === 'trilha') trilhaView($('#trilhabox'), m.body, todos);
+  bindAcoes(m);
+  const rel = todos.filter(i => i.category === head.category && String(i.id) !== String(head.id)).slice(0, 3);
+  if (rel.length && app.querySelector('.matpage')) { app.querySelector('.matpage').insertAdjacentHTML('beforeend', `<h2 class="sec">Mais de ${esc(catLabel(head.category))}</h2>${gridHTML(rel)}<p style="text-align:center;margin-top:18px"><a class="btn" href="${rotaCat(head.category)}">Ver tudo de ${esc(catLabel(head.category))} →</a></p>`); reveal(app); }
   if ($('#leitura') && palavras > 150) progressoLeitura();
 }
 
@@ -364,7 +382,7 @@ function progressoLeitura() {
 }
 
 // ───────── flashcards ─────────
-function deck(el, cards, key) {
+function deck(el, cards, key, onMark) {
   if (!el) return;
   if (!cards.length) { el.innerHTML = '<div class="empty">Este deck ainda não tem cartões.</div>'; return; }
   let res = {}; try { res = JSON.parse(localStorage.getItem(key) || '{}'); } catch {}
@@ -391,7 +409,7 @@ function deck(el, cards, key) {
   };
   const vira = () => { const fc = stage.querySelector('.fc-wrap:not(.sai) .fc'); if (!fc) return; virado = !virado; fc.classList.toggle('flip', virado); SND('flip'); };
   const anda = d => { const p = pos + d; if (p < 0 || p > ordem.length) return; pos = p; show(d); };
-  const marca = v => { if (pos >= ordem.length) return; res[ordem[pos]] = v; salva(); SND(v === 'ok' ? 'pop' : 'error'); stage.querySelector('.fc-wrap:not(.sai)')?.classList.add(v === 'ok' ? 'acertou' : 'errou'); setTimeout(() => anda(1), 260); };
+  const marca = v => { if (pos >= ordem.length) return; res[ordem[pos]] = v; salva(); if (onMark) onMark(cards[ordem[pos]], v); SND(v === 'ok' ? 'pop' : 'error'); stage.querySelector('.fc-wrap:not(.sai)')?.classList.add(v === 'ok' ? 'acertou' : 'errou'); setTimeout(() => anda(1), 260); };
   const fim = () => { const erros = ordem.filter(i => res[i] === 'no'); const ok = ordem.filter(i => res[i] === 'ok').length;
     el.querySelector('.dk-act').classList.add('off'); SND(ok === ordem.length ? 'success' : 'pop'); if (ok === ordem.length) confete(70);
     const f = document.createElement('div'); f.className = 'fc-wrap entra'; f.innerHTML = `<div class="dk-fim"><span class="dk-emoji">${ok === ordem.length ? '🏆' : ok >= ordem.length * .7 ? '🔥' : '💪'}</span><h3>Você acertou ${ok} de ${ordem.length}</h3><p>${ok === ordem.length ? 'Gabaritou! Volte amanhã para fixar.' : 'Revise agora os que errou e de novo amanhã: é a repetição espaçada que faz grudar.'}</p>
@@ -606,6 +624,8 @@ async function adminMaterials(edit) {
       <div class="mbhelp" id="mbh"></div>
       <textarea id="mb">${esc(m.body || '')}</textarea>
       <div class="mbinfo" id="mbi"></div>
+      <div class="trpick" id="trp" hidden><b>Adicionar materiais à trilha</b><input id="trq" type="search" placeholder="🔎 Buscar material pelo título"><div class="trlist" id="trl"></div></div>
+      <label>Selos (opcional)</label><div class="selopick">${Object.entries(SELOS).map(([k, v]) => `<label class="check"><input type="checkbox" class="msel" value="${k}" ${(m.selos || []).includes(k) ? 'checked' : ''}> ${v[0]}</label>`).join('')}</div>
       <label class="check"><input id="mfree" type="checkbox" ${m.is_free ? 'checked' : ''}> Grátis (qualquer pessoa vê)</label>
       <label class="check"><input id="mpub" type="checkbox" ${m.published ? 'checked' : ''}> Publicado</label>
       <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn pri" type="submit">${m.id ? 'Salvar alterações' : 'Publicar material'}</button>${m.id ? '<button class="btn" type="button" id="cancel">Cancelar</button>' : ''}</div>
@@ -613,19 +633,30 @@ async function adminMaterials(edit) {
     </form>
     <div class="panel"><h2>Publicados (${all.length})</h2><div class="list">${all.map(x => `<div class="li"><span class="t"><b>${esc(x.title)}</b><small>${esc((KIND[x.kind] || KIND.resumo)[0])}${x.category ? ' · ' + esc(splitCat(x.category).filter(Boolean).join(' › ')) : ''} · ${fmtDate(x.created_at)}</small></span>
       ${x.published ? '' : '<span class="tag draft">Rascunho</span>'}${x.is_free ? '<span class="tag free">Grátis</span>' : ''}
-      <button class="btn sm" type="button" data-e="${esc(x.id)}">Editar</button><button class="btn sm danger" type="button" data-d="${esc(x.id)}">Apagar</button></div>`).join('') || '<div class="empty">Nenhum material ainda.</div>'}</div></div>
+      <button class="btn sm" type="button" data-e="${esc(x.id)}">Editar</button><button class="btn sm" type="button" data-c="${esc(x.id)}" title="Criar uma cópia para editar">Duplicar</button><button class="btn sm danger" type="button" data-d="${esc(x.id)}">Apagar</button></div>`).join('') || '<div class="empty">Nenhum material ainda.</div>'}</div></div>
   </div>`;
   const MOD = {
-    resumo: ['Texto do resumo', 'Use <b>## Título</b> para seções, <b>**negrito**</b>, <b>- listas</b>, tabelas e <b>&gt; caixa amarela</b> para destaques.', '## Definição\nEscreva aqui em 2 ou 3 linhas.\n\n## Fisiopatologia\n- Ponto 1\n- Ponto 2\n\n## Quadro clínico\n| Sinal ou sintoma | O que pensar |\n|---|---|\n| ... | ... |\n\n## Diagnóstico\n**Exame de escolha:** ...\n\n## Tratamento\n1. Primeiro passo\n2. Segundo passo\n\n> 💡 Macete: uma frase curta que ajuda a lembrar.'],
+    resumo: ['Texto do resumo', 'Siga o padrão do site: <b>## seções</b>, <b>**negrito**</b>, <b>- listas</b>, tabelas e <b>&gt; caixa</b> para destaques. Clique em <b>Usar modelo</b> para o esqueleto completo.', '## Definição\nEscreva aqui em 2 ou 3 linhas.\n\n## Fisiopatologia\n- Ponto 1\n- Ponto 2\n\n## Quadro clínico\n| Sinal ou sintoma | O que indica |\n|---|---|\n| Exemplo | Explicação |\n\n## Diagnóstico\n- Exame de escolha:\n- Critérios:\n\n## Tratamento\n1. Primeira linha\n2. Alternativas\n\n## 🎯 Como cai na prova\n- O que as bancas mais cobram sobre o tema.\n\n## ⚠️ Pegadinhas\n- Erro comum 1\n\n> 💡 **Macete:** uma frase que gruda na cabeça.\n\n## 📚 Referências\n- Livro ou diretriz consultada (ano).'],
     texto: ['Texto corrido', 'Escreva em parágrafos, com uma linha em branco entre eles. Textos longos ganham tempo de leitura e barra de progresso.', 'Escreva o primeiro parágrafo aqui.\n\nDeixe uma linha em branco para começar outro parágrafo.\n\n## Use subtítulos assim\n\nDestaque com **negrito** e termos técnicos em *itálico*.\n\n> Uma observação importante fica numa caixa assim.'],
     flashcards: ['Cartões', 'Um cartão por linha: <b>Pergunta :: Resposta</b>. Para textos longos use <b>P:</b> e <b>R:</b> em linhas separadas. <b># Tema</b> agrupa os cartões.', '# Tema 1\nPergunta curta? :: Resposta curta.\nOutra pergunta? :: Outra resposta, pode ter **negrito**.\n\n# Tema 2\nP: Pergunta mais longa,\nque ocupa mais de uma linha?\nR: Resposta também longa,\ncom quantas linhas precisar.'],
     dica: ['Texto da dica', 'Curta e marcante: 1 macete + por que funciona + como cai na prova. Ela aparece como um post-it.', '**Macete:** escreva a frase que gruda na cabeça.\n\nPor que funciona: explique em 1 ou 2 linhas.\n\n👉 Na prova: como isso costuma ser cobrado.'],
     video: ['Texto de apoio (opcional)', 'Aparece abaixo do vídeo: tópicos da aula, minutos importantes, links.', '## Nesta aula\n- 00:00 Introdução\n- 05:30 Tema principal\n- 15:00 Casos clínicos\n\n> 💡 Assista com o resumo aberto ao lado.'],
     pdf: ['Texto de apoio (opcional)', 'Aparece acima do PDF.', 'Resumo em 1 página para revisar antes da prova.'],
-    link: ['Texto de apoio (opcional)', 'Explique o que a pessoa vai encontrar no link.', 'Neste link você encontra ...']
+    link: ['Texto de apoio (opcional)', 'Explique o que a pessoa vai encontrar no link.', 'Neste link você encontra ...'],
+    questoes: ['Questões', 'Numere cada questão (<b>1.</b>), alternativas <b>a)</b> a <b>e)</b> e marque a correta com <b>*</b> antes da letra (<b>*c)</b>) ou escreva <b>Gabarito: C</b>. Comentário em linhas começando com <b>&gt;</b>. <b># Tema</b> agrupa.', '# Tema 1\n1. Escreva o enunciado da questão aqui. Pode ter várias linhas.\na) Alternativa A\nb) Alternativa B\n*c) Alternativa correta\nd) Alternativa D\n> Comentário: por que a C está certa e as outras erradas.\n\n2. Segunda questão?\na) Opção\nb) Opção\nc) Opção\nd) Opção\nGabarito: B\n> Comentário da questão 2.'],
+    trilha: ['Roteiro da trilha', 'Use <b># Semana 1</b> (ou Dia 1, Etapa 1) para as etapas e adicione materiais pela busca abaixo: eles entram como <b>@código</b>. Linhas sem @ viram dicas.', '# Semana 1: base\n(use a busca abaixo para adicionar materiais)\n\n# Semana 2: treino\nDica: faça as questões depois dos flashcards.']
   };
   const tipo = () => MOD[$('#mk').value] || MOD.resumo;
-  const info = () => { if ($('#mk').value !== 'flashcards') { $('#mbi').textContent = ''; return; } const n = parseCards($('#mb').value).length; $('#mbi').innerHTML = n ? `✅ <b>${n}</b> cartão(ões) reconhecido(s)` : '⚠️ Nenhum cartão reconhecido ainda: use <b>Pergunta :: Resposta</b>'; };
+  const trl = () => { const q = norm($('#trq').value), na = $('#mb').value; const l = all.filter(x => x.kind !== 'trilha' && (!q || norm(x.title + ' ' + (x.category || '')).includes(q))).slice(0, 30);
+    $('#trl').innerHTML = l.map(x => `<button type="button" class="tri ${na.includes('@' + x.id) ? 'in' : ''}" data-t="${esc(x.id)}"><small>${esc((KIND[x.kind] || KIND.resumo)[0])} · ${esc(catLabel(x.category))}</small>${esc(x.title)}<b>${na.includes('@' + x.id) ? '✓' : '+'}</b></button>`).join('') || '<small>Nenhum material encontrado.</small>'; };
+  $('#trq').addEventListener('input', trl);
+  $('#trl').addEventListener('click', e => { const b = e.target.closest('.tri'); if (!b || b.classList.contains('in')) return; const x = all.find(y => String(y.id) === b.dataset.t), ta = $('#mb');
+    const linha = `- @${x.id} ${x.title}`; const pos = ta.selectionStart || ta.value.length; const antes = ta.value.slice(0, pos), depois = ta.value.slice(pos);
+    ta.value = antes + (antes && !antes.endsWith('\n') ? '\n' : '') + linha + '\n' + depois.replace(/^\n/, ''); SND('pop'); info(); });
+  const info = () => { const k = $('#mk').value; $('#trp').hidden = k !== 'trilha'; if (k === 'trilha') trl();
+    if (k === 'questoes') { const n = parseQuestoes($('#mb').value).length; $('#mbi').innerHTML = n ? `✅ <b>${n}</b> questão(ões) reconhecida(s)` : '⚠️ Nenhuma questão reconhecida ainda: numere (1.), use a) b) c) e marque a correta com *'; return; }
+    if (k === 'trilha') { const n = ($('#mb').value.match(/@[0-9a-zA-Z-]{2,36}/g) || []).length; $('#mbi').innerHTML = n ? `✅ <b>${n}</b> material(is) na trilha` : '⚠️ Adicione materiais pela busca abaixo.'; return; }
+    if (k !== 'flashcards') { $('#mbi').textContent = ''; return; } const n = parseCards($('#mb').value).length; $('#mbi').innerHTML = n ? `✅ <b>${n}</b> cartão(ões) reconhecido(s)` : '⚠️ Nenhum cartão reconhecido ainda: use <b>Pergunta :: Resposta</b>'; };
   const ajusta = () => { const t = tipo(); $('#mbl').textContent = t[0]; $('#mbh').innerHTML = t[1]; $('#mb').placeholder = t[2]; info(); };
   ajusta(); $('#mk').addEventListener('change', ajusta); $('#mb').addEventListener('input', info);
   $('#mmod').addEventListener('click', () => { const ta = $('#mb'); if (ta.value.trim() && !confirm('Substituir o texto atual pelo modelo?')) return; ta.value = tipo()[2]; ta.focus(); info(); SND('pop'); });
@@ -649,16 +680,20 @@ async function adminMaterials(edit) {
   fillDiscs(md);
   $('#cancel')?.addEventListener('click', () => adminMaterials());
   $('#adm').querySelectorAll('[data-e]').forEach(b => b.addEventListener('click', () => adminMaterials(all.find(x => String(x.id) === b.dataset.e))));
+  $('#adm').querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { const { id, created_at, updated_at, file_path, ...c } = all.find(x => String(x.id) === b.dataset.c); adminMaterials({ ...c, title: c.title + ' (cópia)', published: false }); scrollTo({ top: 0, behavior: 'smooth' }); }));
   $('#adm').querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', async () => {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Confirmar?'; return; }
     try { await api.deleteMaterial(all.find(x => String(x.id) === b.dataset.d)); adminMaterials(); } catch (err) { $('#mm').className = 'msg err'; $('#mm').textContent = traduz(err); }
   }));
   $('#mf').addEventListener('submit', async e => {
     e.preventDefault(); const msg = $('#mm'); const btn = e.submitter;
-    const data = { title: $('#mt').value.trim(), category: [$('#ma').value.trim(), $('#mc').value.trim()].filter(Boolean).join(SEP) || null, kind: $('#mk').value, description: $('#md').value.trim() || null, video_url: $('#mv').value.trim() || null, body: $('#mb').value || null, is_free: $('#mfree').checked, published: $('#mpub').checked };
+    const data = { title: $('#mt').value.trim(), category: [$('#ma').value.trim(), $('#mc').value.trim()].filter(Boolean).join(SEP) || null, kind: $('#mk').value, description: $('#md').value.trim() || null, video_url: $('#mv').value.trim() || null, body: $('#mb').value || null, is_free: $('#mfree').checked, published: $('#mpub').checked, selos: [...app.querySelectorAll('.msel:checked')].map(x => x.value) };
+    if (m.id) data.updated_at = new Date().toISOString();
     if (m.id) data.id = m.id;
     if (!data.title) { msg.className = 'msg err'; msg.textContent = 'Dê um título ao material.'; return; }
     if (!$('#ma').value || !$('#mc').value.trim()) { SND('error'); msg.className = 'msg err'; msg.textContent = 'Escolha a grande área e a matéria.'; return; }
+    if (data.kind === 'questoes' && !parseQuestoes(data.body).length) { SND('error'); msg.className = 'msg err'; msg.innerHTML = 'Nenhuma questão reconhecida. Numere (1.), use a) b) c) d) e marque a correta com * antes da letra.'; return; }
+    if (data.kind === 'trilha' && !/@[0-9a-zA-Z-]{2,36}/.test(data.body || '')) { SND('error'); msg.className = 'msg err'; msg.textContent = 'Adicione ao menos um material à trilha pela busca.'; return; }
     if (data.kind === 'flashcards' && !parseCards(data.body).length) { SND('error'); msg.className = 'msg err'; msg.innerHTML = 'Nenhum cartão reconhecido. Use uma linha por cartão: <b>Pergunta :: Resposta</b>.'; return; }
     btn.disabled = true; msg.className = 'msg'; msg.textContent = $('#mf2').files[0] ? 'Enviando arquivo…' : 'Salvando…';
     try { await api.saveMaterial(data, $('#mf2').files[0]); adminMaterials(); }
@@ -726,7 +761,10 @@ async function route() {
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (!h.startsWith('m-') && h !== '' && h !== 'lista') setTint('');
   app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
+  window.marcaSecao && marcaSecao();
   if (h.startsWith('m-')) return material(h.slice(2));
+  const pg = h.split('/')[0];
+  if (window.PAG && PAG[pg]) return PAG[pg](decodeURIComponent(h.slice(pg.length + 1)));
   if (h === 'entrar') return S.user ? perfil() : login('in');
   if (h === 'criar') return signup();
   if (h === 'perfil') return perfil();
@@ -745,4 +783,3 @@ const veioDaConfirmacao = /type=(signup|magiclink|email)/.test(location.hash);
 api.onAuth(async ev => { await refreshAuth(); if (ev === 'PASSWORD_RECOVERY') location.hash = 'senha';
   else if (/access_token|type=/.test(location.hash)) { location.hash = ''; if (veioDaConfirmacao && S.user) { SND('success'); confete(90); toast(`<span class="tstk">${STK.baby}</span><div><b>E-mail confirmado! Bem-vindo(a)${S.profile?.nome ? ', ' + esc(primeiro(S.profile.nome)) : ''} 🎉</b><small>Sua conta está pronta. Bora estudar!</small></div>`, 4200); } } });
 refreshAuth().then(route);
-}
