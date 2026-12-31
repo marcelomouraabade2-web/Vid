@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Carrossel · Gasometria em 5 passos</title>
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/latin-400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/latin-500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/latin-600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/latin-700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/latin-800.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/latin-900.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/jetbrains-mono/latin-500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/jetbrains-mono/latin-700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/jetbrains-mono/latin-800.css">
+<style>
+:root{--bg:#0b0f13;--pn:#121a21;--ln:#24313c;--tx:#e9eef2;--mu:#8ea0ad;--rd:#ff2d3d;--rdd:#b3121f;--gr:#38e88f;--cy:#3fd0ff;--ye:#ffd23f;--or:#ff8a3d}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:10800px;height:1350px;position:relative;overflow:hidden;font-family:Inter;color:var(--tx);background:#000}
+.s{position:absolute;top:0;width:1080px;height:1350px;overflow:hidden;
+ background:
+  linear-gradient(rgba(63,208,255,.035) 1px,transparent 1px) 0 0/100% 36px,
+  linear-gradient(90deg,rgba(63,208,255,.035) 1px,transparent 1px) 0 0/36px 100%,
+  radial-gradient(ellipse at 50% 30%,#141d25 0%,#0b0f13 70%)}
+/* moldura de alerta */
+.fr{position:absolute;inset:26px;border:3px solid var(--rd);border-radius:18px;box-shadow:0 0 28px rgba(255,45,61,.45),inset 0 0 28px rgba(255,45,61,.18);pointer-events:none;z-index:5}
+.fr::before,.fr::after{content:'';position:absolute;width:120px;height:14px;background:repeating-linear-gradient(-45deg,var(--rd) 0 14px,#0b0f13 14px 28px);border-radius:3px}
+.fr::before{top:-9px;right:60px}.fr::after{bottom:-9px;left:60px}
+/* barra superior */
+.top{position:absolute;top:58px;left:70px;right:70px;display:flex;justify-content:space-between;align-items:center;z-index:6}
+.tag{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:4px;color:var(--rd)}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--rd);box-shadow:0 0 14px var(--rd)}
+.hdl{font-family:'JetBrains Mono';font-weight:700;font-size:20px;color:var(--mu);letter-spacing:1px}
+.bot{position:absolute;bottom:56px;left:70px;right:70px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono';font-weight:700;font-size:20px;color:var(--mu);z-index:6}
+.bot b{color:var(--rd)}
+.ecg{position:absolute;left:26px;right:26px;height:70px}
+/* tipografia */
+.k{font-family:'JetBrains Mono';font-weight:800;font-size:24px;letter-spacing:5px;color:var(--rd)}
+h1{font-weight:900;font-size:92px;line-height:.98;letter-spacing:-2px}
+h2{font-weight:900;font-size:66px;line-height:1.02;letter-spacing:-1.5px}
+p,.t{font-size:32px;line-height:1.38;font-weight:500;color:#d6dee4}
+p b,.t b{color:#fff;font-weight:800}
+.mono{font-family:'JetBrains Mono'}
+.gr{color:var(--gr)}.cy{color:var(--cy)}.ye{color:var(--ye)}.rd{color:var(--rd)}.or{color:var(--or)}
+.num{position:absolute;right:70px;top:120px;font-family:'JetBrains Mono';font-weight:800;font-size:200px;line-height:1;color:rgba(255,45,61,.12);letter-spacing:-8px}
+/* painéis */
+.pn{position:absolute;background:rgba(18,26,33,.92);border:2px solid var(--ln);border-radius:16px;padding:28px 32px}
+.al{position:absolute;background:linear-gradient(90deg,rgba(255,45,61,.16),rgba(255,45,61,.04));border:2px solid var(--rd);border-left-width:12px;border-radius:14px;padding:24px 30px;box-shadow:0 0 22px rgba(255,45,61,.25)}
+.al .h{font-family:'JetBrains Mono';font-weight:800;font-size:21px;letter-spacing:4px;color:var(--rd);margin-bottom:8px}
+.ph{position:absolute;overflow:hidden;border-radius:16px;border:3px solid var(--rd);box-shadow:0 0 26px rgba(255,45,61,.35)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cr{position:absolute;right:10px;bottom:8px;font-size:13px;color:rgba(255,255,255,.75);background:rgba(0,0,0,.5);padding:3px 8px;border-radius:6px;font-family:Inter}
+/* monitor */
+.mon{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cell{background:#05080b;border:2px solid var(--ln);border-radius:14px;padding:18px 24px;position:relative}
+.big .cell{padding:30px 28px}.big .cell .v{font-size:66px}
+.cell .l{font-family:'JetBrains Mono';font-weight:700;font-size:22px;letter-spacing:2px;color:var(--mu)}
+.cell .v{font-family:'JetBrains Mono';font-weight:800;font-size:58px;line-height:1.1;margin-top:4px}
+.cell .u{font-size:22px;color:var(--mu);font-family:'JetBrains Mono';font-weight:500}
+.row{display:flex;align-items:center;gap:22px;padding:20px 0;border-bottom:1px solid var(--ln)}
+.row:last-child{border-bottom:0}
+.pill{font-family:'JetBrains Mono';font-weight:800;font-size:26px;padding:8px 16px;border-radius:10px;flex:none}
+.formula{font-family:'JetBrains Mono';font-weight:800;font-size:42px;color:#fff;background:#05080b;border:2px dashed var(--cy);border-radius:14px;padding:24px 28px;text-align:center}
+.step{display:inline-flex;align-items:center;gap:14px;font-family:'JetBrains Mono';font-weight:800;font-size:24px;letter-spacing:3px;color:#fff;background:var(--rd);padding:10px 20px;border-radius:10px;box-shadow:0 0 18px rgba(255,45,61,.5)}
+</style></head><body>
+
+<!-- 1 · CAPA -->
+<div class="s">
+  <div class="ph" style="left:26px;right:26px;top:26px;height:760px;border:0;border-radius:18px 18px 0 0;box-shadow:none"><img src="img/ambulancia.jpg" style="object-position:50% 30%"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,19,.92) 0%,rgba(11,15,19,.35) 14%,rgba(11,15,19,0) 30%,rgba(11,15,19,.2) 60%,#0b0f13 100%)"></div></div>
+  <div class="fr"></div>
+  <div class="top"><div class="tag"><span class="dot"></span>SALA VERMELHA</div><div class="hdl">@marceloeduardo.med</div></div>
+  <div style="position:absolute;left:70px;right:70px;top:700px">
+    <div class="k">EMERGÊNCIA · UTI · PROVA</div>
+    <h1 style="margin-top:18px">Gasometria<br>arterial em <span class="rd">5 passos</span></h1>
+    <p style="margin-top:26px;font-size:34px">O método para interpretar qualquer gasometria <b>sem travar no plantão</b>.</p>
+  </div>
+  <svg class="ecg" style="bottom:120px" viewBox="0 0 1028 70" preserveAspectRatio="none"><path d="M0 40 H300 L320 40 L332 14 L344 62 L356 4 L368 52 L380 40 H640 L660 40 L672 14 L684 62 L696 4 L708 52 L720 40 H1028" fill="none" stroke="#38e88f" stroke-width="3" opacity=".8"/></svg>
+  <div class="bot"><span>ARRASTE <b>→</b></span><span>1/10</span></div>
+</div>
+
+<!-- 2 · VALORES DE REFERÊNCIA -->
+<div class="s">
+  <div class="fr"></div>
+  <div class="top"><div class="tag"><span class="dot"></span>ANTES DE TUDO</div><div class="hdl">@marceloeduardo.med</div></div>
+  <div style="position:absolute;left:70px;right:70px;top:150px">
+    <div class="k">VALORES DE REFERÊNCIA</div>
+    <h2 style="margin-top:14px">Decore só <span class="rd">estes números</span></h2>
+  </div>
+  <div class="mon big" style="position:absolute;left:70px;right:70px;top:340px;gap:22px">
+    <div class="cell"><div class="l">pH</div><div class="v gr">7,35–7,45</div></div>
+    <div class="cell"><div class="l">PaCO₂</div><div class="v cy">35–45 <span class="u">mmHg</span></div></div>
+    <div class="cell"><div class="l">HCO₃⁻</div><div class="v ye">22–26 <span class="u">mEq/L</span></div></div>
+    <div class="cell"><div class="l">BE</div><div class="v" style="color:#fff">−2 a +2</div></div>
+    <div class="cell"><div class="l">PaO₂</div><div class="v or">80–100 <span class="u">mmHg</span></div></div>
+    <div class="cell"><div class="l">SatO₂</div><div class="v" style="color:#c9a6ff">≥ 95 <span class="u">%</span></div></div>
+  </div>
+  <div class="al" style="left:70px;right:70px;top:1010px"><div class="h">⚠ ATENÇÃO</div><div class="t" style="font-size:28px">As faixas variam um pouco entre laboratórios e livros. Use sempre a referência do <b>seu serviço</b>.</div></div>
+  <div class="bot"><span>GASOMETRIA EM 5 PASSOS</span><span>2/10</span></div>
+</div>
+
+<!-- 3 · PASSO 1: pH -->
+<div class="s">
+  <div class="fr"></div><div class="num">01</div>
+  <div class="top"><div class="tag"><span class="dot"></span>PASSO 1</div><div class="hdl">@marceloeduardo.med</div></div>
+  <div style="position:absolute;left:70px;right:70px;top:150px">
+    <span class="step">PASSO 1</span>
+    <h2 style="margin-top:24px">Olhe o <span class="gr">pH</span></h2>
+    <p style="margin-top:18px">Ele diz <b>para que lado</b> o paciente está.</p>
+  </div>
+  <!-- régua de pH -->
+  <div style="position:absolute;left:70px;right:70px;top:470px">
+    <div style="display:flex;height:130px;border-radius:16px;overflow:hidden;border:2px solid var(--ln)">
+      <div style="flex:1;background:linear-gradient(90deg,#7a0d18,#ff2d3d);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:34px">ACIDEMIA</div>
+      <div style="width:250px;background:#0f2a1d;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:30px;color:var(--gr);border-left:3px solid var(--gr);border-right:3px solid var(--gr)">NORMAL</div>
+      <div style="flex:1;background:linear-gradient(90deg,#3fd0ff,#0b4a7a);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:34px">ALCALEMIA</div>
+    </div>
+    <div class="mono" style="position:relative;height:50px;margin-top:12px;font-weight:800;font-size:30px;color:#fff"><span style="position:absolute;left:345px;transform:translateX(-50%)">7,35</span><span style="position:absolute;left:595px;transform:translateX(-50%)">7,45</span></div>
+  </div>
+  <div class="pn" style="left:70px;right:70px;top:720px">
+    <div class="row"><span class="pill" style="background:rgba(255,45,61,.2);color:var(--rd)">&lt; 7,35</span><div class="t"><b>Acidemia</b>: sobra ácido no sangue.</div></div>
+    <div class="row"><span class="pill" style="background:rgba(63,208,255,.18);color:var(--cy)">&gt; 7,45</span><div class="t"><b>Alcalemia</b>: falta ácido no sangue.</div></div>
+  </div>
+  <div class="al" style="left:70px;right:70px;top:1010px"><div class="h">⚠ PEGADINHA</div><div class="t" style="font-size:27px">pH normal <b>não exclui</b> distúrbio: pode ser um distúrbio misto. Siga os passos mesmo assim.</div></div>
+  <div class="bot"><span>GASOMETRIA EM 5 PASSOS</span><span>3/10</span></div>
+</div>
+
+<!-- 4 · PASSO 2: DISTÚRBIO PRIMÁRIO -->
+<div class="s">
+  <div class="fr"></div><div class="num">02</div>
+  <div class="top"><div class="tag"><span class="dot"></span>PASSO 2</div><div class="hdl">@marceloeduardo.med</div></div>
+  <div style="position:absolute;left:70px;right:70px;top:150px">
+    <span class="step">PASSO 2</span>
+    <h2 style="margin-top:24px">Quem é o <span class="rd">culpado</span>?</h2>
+    <p style="margin-top:18px">Veja quem explica o pH: o <b class="cy">PaCO₂</b> (pulmão) ou o <b class="ye">HCO₃⁻</b> (metabólico).</p>
+  </div>
+  <div class="pn" style="left:70px;right:70px;top:500px;padding:10px 32px">
+    <div class="row" style="font-family:'JetBrains Mono';font-weight:800;font-size:22px;color:var(--mu);letter-spacing:2px"><span style="width:390px">DISTÚRBIO</span><span style="width:160px;text-align:center">pH</span><span style="flex:1;text-align:center">ALTERAÇÃO</span></div>
+    <div class="row"><b style="width:390px;font-size:31px">Acidose respiratória</b><span class="mono rd" style="width:160px;text-align:center;font-size:40px;font-weight:800">↓</span><span class="mono cy" style="flex:1;text-align:center;font-size:32px;font-weight:800">PaCO₂ ↑</span></div>
+    <div class="row"><b style="width:390px;font-size:31px">Alcalose respiratória</b><span class="mono cy" style="width:160px;text-align:center;font-size:40px;font-weight:800">↑</span><span class="mono cy" style="flex:1;text-align:center;font-size:32px;font-weight:800">PaCO₂ ↓</span></div>
+    <div class="row"><b style="width:390px;font-size:31px">Acidose metabólica</b><span class="mono rd" style="width:160px;text-align:center;font-size:40px;font-weight:800">↓</span><span class="mono ye" style="flex:1;text-align:center;font-size:32px;font-weight:800">HCO₃⁻ ↓</span></div>
+    <div class="row"><b style="width:390px;font-size:31px">Alcalose metabólica</b><span class="mono cy" style="width:160px;text-align:center;font-size:40px;font-weight:800">↑</span><span class="mono ye" style="flex:1;text-align:center;font-size:32px;font-weight:800">HCO₃⁻ ↑</span></div>
+  </div>
+  <div class="al" style="left:70px;right:70px;top:1010px"><div class="h">💡 MACETE: ROME</div><div class="t" style="font-size:28px"><b>R</b>espiratório <b>O</b>posto: pH e PaCO₂ andam em sentidos opostos.<br><b>M</b>etabólico <b>E</b>quivalente: pH e HCO₃⁻ andam juntos.</div></div>
+  <div class="bot"><span>GASOMETRIA EM 5 PASSOS</span><span>4/10</span></div>
+</div>
+
+<!-- 5 · PASSO 3: COMPENSAÇÃO -->
+<div class="s">
+  <div class="fr"></div><div class="num">03</div>
+  <div class="top"><div class="tag"><span class="dot"></span>PASSO 3</div><div class="hdl">@marceloeduardo.med</div></div>
+  <div style="position:absolute;left:70px;right:70px;top:150px">
+    <span class="step">PASSO 3</span>
+    <h2 style="margin-top:24px">A compensação<br>está <span class="cy">adequada</span>?</h2>
+    <p style="margin-top:18px">O outro sistema tenta corrigir. Calcule o <b>esperado</b> e compare com o <b>medido</b>.</p>
+  </div>
+  <div style="position:absolute;left:70px;right:70px;top:560px">
+    <div class="k" style="font-size:21px;color:var(--cy)">ACIDOSE METABÓLICA · FÓRMULA DE WINTER</div>
+    <div class="formula" style="margin-top:14px">PaCO₂ esperada = 1,5 × HCO₃⁻ + 8 <span class="ye">± 2</span></div>
+  </div>
+  <div class="pn" style="left:70px;right:70px;top:790px;padding:8px 32px">
+    <div class="row"><span class="pill" style="background:rgba(56,232,143,.15);color:var(--gr)">DENTRO</span><div class="t" style="font-size:29px">Compensação adequada.</div></div>
+    <div class="row"><span class="pill" style="background:rgba(63,208,255,.15);color:var(--cy)">ACIMA</span><div class="t" style="font-size:29px">Acidose respiratória associada.</div></div>
+    <div class="row"><span class="pill" style="background:rgba(255,210,63,.15);color:var(--ye)">ABAIXO</span><div class="t" style="font-size:29px">Alcalose respiratória associada.</div></div>
+  </div>
+  <div class="al" style="left:70px;right:70px;top:1110px;padding:18px 30px"><div class="t" style="font-size:25px">Distúrbios respiratórios: o rim compensa em dias, então se separa <b>agudo</b> de <b>crônico</b>. A compensação quase nunca normaliza o pH.</div></div>
+  <div class="bot"><span>GASOMETRIA EM 5 PASSOS</span><span>5/10</span></div>
+</div>
+
+<!-- 6 · PASSO 4: ÂNION GAP -->
+<div class="s">
+  <div class="fr"></div><div class="num">04</div>
+  <div class="top"><div class="tag"><span class="dot"></span>PASSO 4</div><div class="hdl">@marceloeduardo.med</div></div>
+  <div style="position:absolute;left:70px;right:70px;top:150px">
+    <span class="step">PASSO 4</span>
+    <h2 style="margin-top:24px">Acidose metabólica?<br>Calcule o <span class="ye">ânion gap</span></h2>
+  </div>
+  <div style="position:absolute;left:70px;right:70px;top:450px">
+    <div class="formula">AG = Na⁺ − (Cl⁻ + HCO₃⁻)</div>
+    <div class="t" style="margin-top:14px;font-size:27px;color:var(--mu);text-align:center">Normal ≈ 8–12 mEq/L · albumina baixa reduz o AG: corrija (+2,5 a cada 1 g/dL abaixo de 4)</div>
+  </div>
+  <div class="pn" style="left:70px;width:455px;top:690px;height:390px;border-color:var(--rd)">
+    <div class="mono rd" style="font-weight:800;font-size:24px;letter-spacing:2px">AG ELEVADO</div>
+    <div class="t" style="font-size:27px;margin-top:14px;line-height:1.5">• Cetoacidose<br>• Acidose lática<br>• Insuficiência renal<br>• Intoxicações (metanol, etilenoglicol, salicilato)</div>
+  </div>
+  <div class="pn" style="right:70px;width:455px;top:690px;height:390px">
+    <div class="mono cy" style="font-weight:800;font-size:24px;letter-spacing:2px">AG NORMAL<br><span style="font-size:19px;color:var(--mu)">(hiperclorêmica)</span></div>
+    <div class="t" style="font-size:27px;margin-top:14px;line-height:1.5">• Diarreia<br>• Acidose tubular renal<br>• Excesso de soro fisiológico</div>
+  </div>
+  <div class="al" style="left:70px;right:70px;top:1110px;padding:18px 30px"><div class="t" style="font-size:25px">O AG separa <b>"ganhou ácido"</b> (AG alto) de <b>"perdeu bicarbonato"</b> (AG normal).</div></div>
+  <div class="bot"><span>GASOMETRIA EM 5 PASSOS</span><span>6/10</span></div>
+</div>
+
+<!-- 7 · PASSO 5: OXIGENAÇÃO -->
+<div class="s">
+  <div class="fr"></div><div class="num">05</div>
+  <div class="top"><div class="tag"><span class="dot"></span>PASSO 5</div><div class="hdl">@marceloeduardo.med</div></div>
+  <div class="cell" style="position:absolute;right:70px;top:150px;width:360px;height:330px;border-color:var(--or);box-shadow:0 0 24px rgba(255,138,61,.3)">
+   <div class="l" style="color:var(--or)">SpO₂ %</div><div class="v or" style="font-size:120px;line-height:1">96</div>
+   <svg viewBox="0 0 300 70" style="width:100%;height:70px;margin-top:6px"><path d="M0 50 C20 50 25 15 40 15 C55 15 55 45 70 40 C80 37 85 50 100 50 C120 50 125 15 140 15 C155 15 155 45 170 40 C180 37 185 50 200 50 C220 50 225 15 240 15 C255 15 255 45 270 40 C280 37 285 50 300 50" fill="none" stroke="#ff8a3d" stroke-width="4"/></svg>
+   <div class="l" style="margin-top:4px">FiO₂ 0,21 · ar ambiente</div></div>
+  <div style="position:absolute;left:70px;width:540px;top:150px">
+    <span class="step">PASSO 5</span>
+    <h2 style="margin-top:24px">Não esqueça a <span class="or">oxigenação</span></h2>
+    <p style="margin-top:16px;font-size:29px">PaO₂ isolada engana: depende do O₂ ofertado.</p>
+  </div>
+  <div style="position:absolute;left:70px;right:70px;top:540px">
+    <div class="k" style="font-size:21px;color:var(--or)">RELAÇÃO P/F</div>
+    <div class="formula" style="margin-top:14px;border-color:var(--or)">P/F = PaO₂ ÷ FiO₂ <span style="font-size:28px;color:var(--mu)">(FiO₂ em decimal)</span></div>
+  </div>
+  <div class="pn" style="left:70px;right:70px;top:760px;padding:8px 32px">
+    <div class="row"><span class="pill mono" style="background:rgba(56,232,143,.15);color:var(--gr);width:170px;text-align:center">&gt; 300</span><div class="t" style="font-size:29px">Troca gasosa preservada</div></div>
+    <div class="row"><span class="pill mono" style="background:rgba(255,210,63,.15);color:var(--ye);width:170px;text-align:center">≤ 300</span><div class="t" style="font-size:29px">SDRA leve*</div></div>
+    <div class="row"><span class="pill mono" style="background:rgba(255,138,61,.18);color:var(--or);width:170px;text-align:center">≤ 200</span><div class="t" style="font-size:29px">SDRA moderada*</div></div>
+    <div class="row"><span class="pill mono" style="background:rgba(255,45,61,.2);color:var(--rd);width:170px;text-align:center">≤ 100</span><div class="t" style="font-size:29px">SDRA grave*</div></div>
+  </div>
+  <div class="t" style="position:absolute;left:70px;right:70px;top:1150px;font-size:21px;color:var(--mu)">*Critérios de Berlim (2012): exigem também PEEP ≥ 5, início agudo e infiltrado bilateral sem explicação cardíaca. Ar ambiente: FiO₂ = 0,21.</div>
+  <div class="bot"><span>GASOMETRIA EM 5 PASSOS</span><span>7/10</span></div>
+</div>
+
+<!-- 8 · CASO -->
+<div class="s">
+  <div class="fr"></div>
+  <div class="top"><div class="tag"><span class="dot"></span>CASO CLÍNICO</div><div class="hdl">@marceloeduardo.med</div></div>
+  <div class="cell" style="position:absolute;left:70px;right:70px;top:130px;height:330px;padding:20px 28px;border-color:var(--rd);box-shadow:0 0 24px rgba(255,45,61,.3)">
+   <div style="display:flex;justify-content:space-between"><div class="l">MONITOR · LEITO 3</div><div class="l rd">● ALARME</div></div>
+   <svg viewBox="0 0 900 90" preserveAspectRatio="none" style="width:100%;height:90px;margin-top:8px"><path d="M0 55 H70 L82 55 L90 25 L100 80 L110 8 L120 65 L130 55 H220 L232 55 L240 25 L250 80 L260 8 L270 65 L280 55 H370 L382 55 L390 25 L400 80 L410 8 L420 65 L430 55 H520 L532 55 L540 25 L550 80 L560 8 L570 65 L580 55 H670 L682 55 L690 25 L700 80 L710 8 L720 65 L730 55 H820 L832 55 L840 25 L850 80 L860 8 L870 65 L880 55 H900" fill="none" stroke="#38e88f" stroke-width="3"/></svg>
+   <div style="display:flex;justify-content:space-between;margin-top:14px">
+     <div><div class="l">FC</div><div class="v gr" style="font-size:64px">118</div></div>
+     <div><div class="l">FR</div><div class="v rd" style="font-size:64px">32</div></div>
+     <div><div class="l">SpO₂</div><div class="v or" style="font-size:64px">97</div></div>
+     <div><div class="l">PA</div><div class="v cy" style="font-size:52px;margin-top:10px">104/66</div></div>
+   </div></div>
+  <div style="position:absolute;left:70px;right:70px;top:500px">
+    <div class="k">TESTE AGORA</div>
+    <p style="margin-top:12px;font-size:30px">Jovem com diabetes tipo 1, vômitos e respiração rápida e profunda. Gasometria arterial em ar ambiente:</p>
+  </div>
+  <div class="mon" style="position:absolute;left:70px;right:70px;top:680px;grid-template-columns:1fr 1fr 1fr">
+    <div class="cell"><div class="l">pH</div><div class="v rd">7,25</div></div>
+    <div class="cell"><div class="l">PaCO₂</div><div class="v cy">26</div></div>
+    <div class="cell"><div class="l">HCO₃⁻</div><div class="v ye">12</div></div>
+    <div class="cell"><div class="l">Na⁺</div><div class="v" style="color:#fff">138</div></div>
+    <div class="cell"><div class="l">Cl⁻</div><div class="v" style="color:#fff">100</div></div>
+    <div class="cell"><div class="l">PaO₂</div><div class="v or">98</div></div>
+  </div>
+  <div class="al" style="left:70px;right:70px;top:1050px;text-align:center"><div class="t" style="font-size:31px"><b>Qual o diagnóstico?</b> Faça os 5 passos e comente antes de arrastar.</div></div>
+  <div class="bot"><span>GASOMETRIA EM 5 PASSOS</span><span>8/10</span></div>
+</div>
+
+<!-- 9 · RESOLUÇÃO -->
+<div class="s">
+  <div class="fr"></div>
+  <div class="top"><div class="tag"><span class="dot"></span>RESOLUÇÃO</div><div class="hdl">@marceloeduardo.med</div></div>
+  <div style="position:absolute;left:70px;right:70px;top:140px"><h2>Resolvendo <span class="rd">passo a passo</span></h2></div>
+  <div class="pn" style="left:70px;right:70px;top:260px;padding:6px 32px">
+    <div class="row"><span class="step" style="font-size:20px;padding:8px 14px">1</span><div class="t" style="font-size:28px">pH <b class="mono rd">7,25</b> → <b>acidemia</b></div></div>
+    <div class="row"><span class="step" style="font-size:20px;padding:8px 14px">2</span><div class="t" style="font-size:28px">HCO₃⁻ <b class="mono ye">12</b> (baixo, mesmo sentido do pH) → <b>acidose metabólica</b></div></div>
+    <div class="row"><span class="step" style="font-size:20px;padding:8px 14px">3</span><div class="t" style="font-size:28px">Winter: 1,5 × 12 + 8 = <b class="mono">26 ± 2</b>. Medida <b class="mono cy">26</b> → <b>compensada</b></div></div>
+    <div class="row"><span class="step" style="font-size:20px;padding:8px 14px">4</span><div class="t" style="font-size:28px">AG = 138 − (100 + 12) = <b class="mono ye">26</b> → <b>AG elevado</b></div></div>
+    <div class="row"><span class="step" style="font-size:20px;padding:8px 14px">5</span><div class="t" style="font-size:28px">P/F = 98 ÷ 0,21 ≈ <b class="mono or">467</b> → <b>oxigenação preservada</b></div></div>
+  </div>
+  <div class="al" style="left:70px;right:70px;top:820px"><div class="h">DIAGNÓSTICO GASOMÉTRICO</div><div class="t" style="font-size:31px"><b>Acidose metabólica com ânion gap elevado, compensada.</b> No contexto, a principal hipótese é <b>cetoacidose diabética</b>, que se confirma com glicemia e cetonas.</div></div>
+  <div class="t" style="position:absolute;left:70px;right:70px;top:1170px;font-size:21px;color:var(--mu)">A respiração rápida e profunda (Kussmaul) é a compensação respiratória em ação. Caso fictício, para estudo. Não substitui avaliação médica.</div>
+  <div class="bot"><span>GASOMETRIA EM 5 PASSOS</span><span>9/10</span></div>
+</div>
+
+<!-- 10 · FINAL -->
+<div class="s">
+  <div class="fr"></div>
+  <div class="top"><div class="tag"><span class="dot"></span>RESUMO</div><div class="hdl">@marceloeduardo.med</div></div>
+  <div style="position:absolute;left:70px;right:70px;top:150px">
+    <div class="k">OS 5 PASSOS</div>
+    <div class="mono" style="margin-top:22px;font-weight:700;font-size:29px;line-height:2.1;width:560px">
+      <span class="rd">01</span> pH: acidemia ou alcalemia<br>
+      <span class="rd">02</span> Distúrbio primário (ROME)<br>
+      <span class="rd">03</span> Compensação (Winter)<br>
+      <span class="rd">04</span> Ânion gap<br>
+      <span class="rd">05</span> Oxigenação (P/F)
+    </div>
+  </div>
+  <div class="ph" style="right:70px;top:150px;width:330px;height:600px"><img src="img/corredor.jpg" style="object-position:50% 40%"></div>
+  <div style="position:absolute;left:70px;right:70px;top:830px;text-align:center">
+    <h2 style="font-size:62px">Salve para o <span class="rd">plantão</span></h2>
+    <p style="margin-top:16px">Mande para aquele amigo que trava na gasometria.</p>
+    <div style="display:inline-block;margin-top:36px;background:var(--rd);color:#fff;font-weight:900;font-size:40px;padding:22px 44px;border-radius:16px;box-shadow:0 0 30px rgba(255,45,61,.55)">Siga @marceloeduardo.med</div>
+  </div>
+  <div class="bot"><span>REVISADO EM DEZ/2026</span><span>10/10</span></div>
+</div>
+
+</body></html>
