@@ -1,7 +1,7 @@
 import json, subprocess, numpy as np, wave
 SR = 44100; W = json.load(open('build/words_rel.json'))
 WHO = {'m': 'edu', 'r': 'rafa'}
-ORDER = [('r1', 1.2), ('r2', 1.8), ('m1', 1.6), ('r3', .35), ('mi', 1.0), ('r4', .6), ('m9', .3)]
+ORDER = [('r1', 1.2), ('r2', 1.8), ('m1', 1.6), ('r3', .35), ('mi', 1.0), ('m9', .9)]
 def load(p): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout, np.int16).astype(np.float32) / 32768
 t = 0; segs = []; words = []; clips = []
 for sid, gap in ORDER:

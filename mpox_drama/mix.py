@@ -39,16 +39,14 @@ s = tt(2.0); rise = flt(nz(2.0), 2500) * (s / 2.0) ** 2; add(sfx, rise, Q['boom'
 # 4) "MPOX?!": impacto + reverb grave
 s = tt(1.6); add(sfx, (np.sin(2*np.pi*(45 + 40*np.exp(-s*8))*s) * np.exp(-s*3) + flt(nz(1.6), 900) * np.exp(-s*6)), Q['boom'] - .02, .45)
 s = tt(.12); add(sfx, flt(nz(.12), 5000, 'high') * np.exp(-s*30), Q['boom'] - .02, .2)
-# 5) info + final: groove leve (pop/lo-fi) em 100 bpm
-B = 60/100; prog = [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65]]; bass = [36, 33, 29, 31]; mel = [72, 76, 79, 76, 74, 72, 71, 74]
+# 5) info + final: trilha sóbria (pad + arpejo suave + pulso grave)
+B = 60/84; prog = [[57, 60, 64, 69], [53, 57, 60, 65], [48, 52, 55, 60], [55, 59, 62, 67]]; bass = [33, 29, 36, 31]
 t = T3 + .1; i = 0
 while t < TOTAL - .6:
-    ch = prog[i % 4]; add(mus, pad(ch, 4*B + .3), t, .022)
-    for k in range(4):
-        add(mus, kick(), t + k*B, .14 if k % 2 == 0 else .0); add(mus, clap(), t + k*B, .06 if k % 2 == 1 else 0)
-        add(mus, hat(), t + k*B + B/2, .05); add(mus, hat(), t + k*B, .03)
-        s = tt(B*.9); add(mus, np.sin(2*np.pi*mtof(bass[i % 4])*s) * np.exp(-s*3), t + k*B, .09)
-    for k in range(8): add(mus, pluck(mel[(k + i*3) % 8] if k % 3 != 2 else ch[k % 4] + 12, .5), t + k*B/2, .022)
+    ch = prog[i % 4]; add(mus, pad(ch, 4*B + .4), t, .03)
+    s = tt(4*B); add(mus, np.sin(2*np.pi*mtof(bass[i % 4])*s) * np.exp(-s*.8) * np.minimum(1, s/.05), t, .07)
+    add(mus, kick(), t, .06)
+    for k in range(8): add(mus, pluck(ch[[0, 1, 2, 3, 2, 1, 2, 3][k]] + 12, .9), t + k*B/2, .016)
     t += 4*B; i += 1
 mus *= np.clip((x - T3) / .3 + (x < T3 - .5), 0, 1).astype(np.float32) * np.clip((TOTAL - x) / 1.4, 0, 1).astype(np.float32)
 # ducking pela voz
