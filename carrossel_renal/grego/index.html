@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Carrossel · Fisiologia renal (estilo grego)</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource/cinzel/latin-400.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/cinzel/latin-600.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/cinzel/latin-700.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/cinzel/latin-900.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/cormorant-garamond/latin-500.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/cormorant-garamond/latin-600.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/cormorant-garamond/latin-700.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/cormorant-garamond/latin-500-italic.css">
+<link rel="stylesheet" href="../../node_modules/@fontsource/cormorant-garamond/latin-600-italic.css">
+<style>
+:root{--k:#1a1714;--tc:#c0562b;--tcd:#9c4120;--mb:#f4f0e8;--au:#a8843c;--ae:#1e4e79}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:11880px;height:1350px;position:relative;overflow:hidden;font-family:'Cormorant Garamond';color:var(--k)}
+.s{position:absolute;top:0;width:1080px;height:1350px;overflow:hidden;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1350'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.006 .018' numOctaves='5' seed='7'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 -2.2 1.35'/></filter><rect width='1080' height='1350' filter='url(%23m)' opacity='.35'/></svg>"),radial-gradient(ellipse at 50% 40%,#fbf8f2 40%,#e9e2d4 100%)}
+.s.bk{background:radial-gradient(ellipse at 50% 40%,#2a2420 0%,#14110f 100%);color:var(--mb)}
+.mq{position:absolute;left:0;right:0;height:48px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><path d='M0 3 H48 M0 45 H48 M6 45 V9 H42 V39 H14 V17 H34 V31 H22 V25' fill='none' stroke='%23c0562b' stroke-width='4'/></svg>");background-size:48px 48px}
+.bk .mq{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><path d='M0 3 H48 M0 45 H48 M6 45 V9 H42 V39 H14 V17 H34 V31 H22 V25' fill='none' stroke='%23c0562b' stroke-width='4'/></svg>")}
+.mq.t{top:40px}.mq.b{bottom:40px}
+.hd{position:absolute;top:112px;left:0;right:0;text-align:center;font-family:Cinzel;font-weight:600;font-size:19px;letter-spacing:7px;color:var(--tcd)}
+.ft{position:absolute;bottom:108px;left:90px;right:90px;display:flex;justify-content:space-between;font-family:Cinzel;font-weight:600;font-size:19px;letter-spacing:4px;color:var(--tcd)}
+.cz{font-family:Cinzel;font-weight:700;letter-spacing:2px;line-height:1.05}
+.it{font-style:italic}
+.tc{color:var(--tc)}
+.kick{font-family:Cinzel;font-weight:700;font-size:22px;letter-spacing:8px;color:var(--tc)}
+p,.tx{font-size:31px;line-height:1.38;font-weight:500}
+p b,.tx b{font-weight:700}
+.med{position:absolute;border-radius:50%;background:var(--tc);overflow:hidden;box-shadow:0 0 0 8px var(--mb),0 0 0 12px var(--k),0 20px 40px rgba(60,30,10,.25)}
+.med img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.5) brightness(1.05)}
+.arch{position:absolute;background:var(--tc);overflow:hidden;border-radius:260px 260px 0 0;box-shadow:0 0 0 8px var(--mb),0 0 0 12px var(--k)}
+.arch img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.6) brightness(1.08)}
+.tab{position:absolute;border:2px solid var(--k);padding:26px 30px;background:rgba(255,255,255,.35)}
+.tab::before{content:'';position:absolute;inset:6px;border:1px solid var(--k);pointer-events:none}
+.bk .tab{border-color:var(--tc);background:rgba(192,86,43,.08)}.bk .tab::before{border-color:var(--tc)}
+.tab h4{font-family:Cinzel;font-weight:700;font-size:26px;letter-spacing:2px;color:var(--tcd)}
+.bk .tab h4{color:var(--tc)}
+.tab p{font-size:28px;margin-top:8px}
+.gl{font-family:Cinzel;font-weight:900;color:var(--tc);font-size:44px;width:66px;flex:none;line-height:1}
+.li{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid rgba(26,23,20,.25)}
+.lead{display:flex;align-items:baseline;gap:14px;font-size:34px;font-weight:600;padding:16px 0;border-bottom:1px solid rgba(26,23,20,.25)}
+.lead .d{flex:1;border-bottom:2px dotted rgba(26,23,20,.4);transform:translateY(-8px)}
+.lead .v{font-family:Cinzel;font-weight:900;color:var(--tc);font-size:34px}
+.dc .li{padding:40px 0}.dc p{font-size:34px}.orn{text-align:center;font-family:Cinzel;color:var(--tc);font-size:26px;letter-spacing:12px}
+.col{position:absolute;top:190px;bottom:200px;width:56px;background:repeating-linear-gradient(90deg,#e6dfd1 0 7px,#cfc6b4 7px 9px,#f3efe6 9px 14px);border-left:2px solid #b9ae98;border-right:2px solid #b9ae98}
+.col::before,.col::after{content:'';position:absolute;left:-14px;right:-14px;height:26px;background:#e2d9c7;border:2px solid #b9ae98}
+.col::before{top:-26px}.col::after{bottom:-26px}
+</style></head><body>
+
+<!-- I · CAPA -->
+<div class="s">
+  <div class="mq t"></div><div class="mq b"></div>
+  <div class="hd">@MARCELOEDUARDO.MED</div>
+  <div class="col" style="left:70px"></div><div class="col" style="right:70px"></div>
+  <div class="med" style="left:250px;top:190px;width:580px;height:580px"><img src="../img/gray1120.png" style="object-position:50% 32%;transform:scale(1.15)"></div>
+  <div style="position:absolute;left:160px;right:160px;top:830px;text-align:center">
+    <div class="cz tc" style="font-size:40px;letter-spacing:22px">ΝΕΦΡΟΣ</div>
+    <div class="it" style="font-size:30px;margin-top:4px">nephrós: “rim”, em grego</div>
+    <div class="cz" style="font-size:92px;margin-top:22px">Fisiologia<br>Renal</div>
+    <div class="it" style="font-size:36px;margin-top:16px;font-weight:600">uma revisão à moda grega</div>
+  </div>
+  <div class="ft"><span>I · XI</span><span>ARRASTA →</span></div>
+</div>
+
+<!-- II · HISTÓRIA -->
+<div class="s">
+  <div class="mq t"></div><div class="mq b"></div>
+  <div class="hd">PRÓLOGO</div>
+  <div style="position:absolute;left:90px;top:180px;width:560px">
+    <div class="kick">HÁ MAIS DE 2.400 ANOS</div>
+    <div class="cz" style="font-size:58px;margin-top:18px">os gregos já olhavam a <span class="tc">urina</span></div>
+  </div>
+  <div style="position:absolute;right:90px;top:170px;width:300px;height:470px;border:2px solid var(--k);padding:8px;background:#fff"><img src="../img/galeno.jpg" style="width:100%;height:100%;object-fit:cover;filter:sepia(.35)"></div>
+  <div class="it" style="position:absolute;right:90px;top:650px;width:300px;text-align:center;font-size:21px">Galeno, em gravura do séc. XVIII</div>
+  <div style="position:absolute;left:90px;width:560px;top:440px">
+    <p><b class="tc">Hipócrates</b> <span class="it">(séc. V–IV a.C.)</span> examinava a cor, o cheiro e o sedimento da urina. Nos <i>Aforismos</i>: <b>bolhas na superfície da urina</b> indicam doença dos rins.</p>
+  </div>
+  <div style="position:absolute;left:90px;right:90px;top:730px">
+    <p><b class="tc">Galeno</b> <span class="it">(séc. II d.C.)</span> ligou os ureteres de animais e viu que a bexiga não enchia: a urina <b>vem dos rins</b>.</p>
+  </div>
+  <div class="tab" style="left:90px;right:90px;top:930px;text-align:center">
+    <p style="margin:0;font-size:29px">Hoje sabemos: urina espumosa pode sugerir <b>proteinúria</b>. A observação era antiga; a fisiologia veio depois.</p>
+  </div>
+  <div class="ft"><span>II · XI</span><span>ARRASTA →</span></div>
+</div>
+
+<!-- III · FUNÇÕES -->
+<div class="s">
+  <div class="mq t"></div><div class="mq b"></div>
+  <div class="hd">CAPÍTULO I</div>
+  <div style="position:absolute;left:90px;right:90px;top:180px;text-align:center">
+    <div class="kick">ΕΡΓΑ · AS FUNÇÕES</div>
+    <div class="cz" style="font-size:70px;margin-top:16px">Para que serve<br><span class="tc">o rim?</span></div>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;top:470px">
+    <div class="li"><span class="gl">Α</span><span class="tx">Equilíbrio de água e volume</span></div>
+    <div class="li"><span class="gl">Β</span><span class="tx">Eletrólitos: Na⁺, K⁺, Ca²⁺, fosfato</span></div>
+    <div class="li"><span class="gl">Γ</span><span class="tx">Equilíbrio ácido-base</span></div>
+    <div class="li"><span class="gl">Δ</span><span class="tx">Controle da pressão arterial</span></div>
+    <div class="li"><span class="gl">Ε</span><span class="tx">Excreção: ureia, creatinina, fármacos</span></div>
+    <div class="li"><span class="gl">Ζ</span><span class="tx">Hormônios: eritropoetina e vitamina D ativa</span></div>
+  </div>
+  <div class="ft"><span>III · XI</span><span>ARRASTA →</span></div>
+</div>
+
+<!-- IV · NÉFRON -->
+<div class="s">
+  <div class="mq t"></div><div class="mq b"></div>
+  <div class="hd">CAPÍTULO II</div>
+  <div style="position:absolute;left:90px;top:180px">
+    <div class="kick">A UNIDADE FUNCIONAL</div>
+    <div class="cz" style="font-size:80px;margin-top:14px">O <span class="tc">néfron</span></div>
+  </div>
+  <div class="arch" style="left:90px;top:380px;width:520px;height:640px"><img src="../img/gray1128.png" style="object-fit:cover;object-position:40% 50%"></div>
+  <div class="it" style="position:absolute;left:90px;top:1045px;width:520px;text-align:center;font-size:22px">Gray's Anatomy, 1918</div>
+  <div style="position:absolute;left:660px;right:90px;top:390px">
+    <div class="tx" style="font-size:28px"><b class="tc">Ι · Glomérulo</b><br><span class="it">filtra o plasma</span></div>
+    <div class="tx" style="font-size:28px;margin-top:22px"><b class="tc">ΙΙ · Túbulo proximal</b><br><span class="it">reabsorve a maior parte</span></div>
+    <div class="tx" style="font-size:28px;margin-top:22px"><b class="tc">ΙΙΙ · Alça de Henle</b><br><span class="it">concentra a medula</span></div>
+    <div class="tx" style="font-size:28px;margin-top:22px"><b class="tc">ΙV · Túbulo distal</b><br><span class="it">ajuste fino</span></div>
+    <div class="tx" style="font-size:28px;margin-top:22px"><b class="tc">V · Ducto coletor</b><br><span class="it">ADH e aldosterona</span></div>
+  </div>
+  <div class="ft"><span>IV · XI</span><span>≈ 1 MILHÃO POR RIM</span></div>
+</div>
+
+<!-- V · FILTRAÇÃO -->
+<div class="s">
+  <div class="mq t"></div><div class="mq b"></div>
+  <div class="hd">CAPÍTULO III</div>
+  <div class="med" style="right:90px;top:170px;width:330px;height:330px"><img src="../img/gray1129.png" style="object-fit:contain;transform:scale(1.1)"></div>
+  <div style="position:absolute;left:90px;top:180px;width:560px">
+    <div class="kick">O GLOMÉRULO</div>
+    <div class="cz" style="font-size:70px;margin-top:14px">Filtração<br><span class="tc">glomerular</span></div>
+  </div>
+  <div style="position:absolute;left:90px;right:90px;top:560px;display:flex;justify-content:space-around;text-align:center">
+    <div><div class="cz tc" style="font-size:96px">~125</div><div class="it" style="font-size:28px">mL/min de TFG<br>(≈ 180 L por dia)</div></div>
+    <div style="border-left:2px solid var(--k)"></div>
+    <div><div class="cz tc" style="font-size:96px">~20%</div><div class="it" style="font-size:28px">fração de<br>filtração</div></div>
+  </div>
+  <div class="tab" style="left:90px;right:90px;top:860px;text-align:center">
+    <h4>As forças de Starling</h4>
+    <div style="font-size:44px;font-weight:700;margin-top:8px">TFG = K<sub style="font-size:26px">f</sub> × (P<sub style="font-size:26px">CG</sub> − P<sub style="font-size:26px">B</sub> − π<sub style="font-size:26px">CG</sub>)</div>
+    <p style="font-size:26px">A pressão no capilar <b>empurra</b>; a cápsula de Bowman e a oncótica <b>seguram</b>.</p>
+  </div>
+  <div class="ft"><span>V · XI</span><span>ARRASTA →</span></div>
+</div>
+
+<!-- VI · AUTORREGULAÇÃO -->
+<div class="s bk">
+  <div class="mq t"></div><div class="mq b"></div>
+  <div class="hd" style="color:var(--tc)">CAPÍTULO IV</div>
+  <div style="position:absolute;left:90px;right:90px;top:180px;text-align:center">
+    <div class="kick">ΙΣΟΡΡΟΠΙΑ · EQUILÍBRIO</div>
+    <div class="cz" style="font-size:74px;margin-top:16px">Autorregu<span class="tc">lação</span></div>
+    <div class="it" style="font-size:34px;margin-top:12px;opacity:.85">A TFG fica estável mesmo quando a pressão arterial varia.</div>
+  </div>
+  <div class="tab" style="left:90px;width:438px;top:500px;height:280px"><h4>Miogênico</h4><p>A pressão sobe, a arteríola <b>aferente</b> estira e se contrai.</p></div>
+  <div class="tab" style="left:552px;width:438px;top:500px;height:280px"><h4>Tubuloglomerular</h4><p>Muito NaCl na <b>mácula densa</b>: a aferente se contrai.</p></div>
+  <div class="tab" style="left:90px;right:90px;top:830px;background:var(--tc);color:var(--k);border-color:var(--tc)">
+    <h4 style="color:var(--k)">Lição clínica</h4>
+    <p style="font-size:29px"><b>Angiotensina II</b> contrai a <b>eferente</b>; <b>prostaglandinas</b> dilatam a <b>aferente</b>. Por isso IECA/BRA + AINE no paciente desidratado pode derrubar a TFG.</p>
+  </div>
+  <div class="ft" style="color:var(--tc)"><span>VI · XI</span><span>ARRASTA →</span></div>
+</div>
+
+<!-- VII · TCP -->
+<div class="s">
+  <div class="mq t"></div><div class="mq b"></div>
+  <div class="hd">CAPÍTULO V</div>
+  <div class="med" style="right:90px;top:170px;width:300px;height:300px"><img src="../img/tcp.png" style="transform:scale(1.2)"></div>
+  <div style="position:absolute;left:90px;top:180px;width:560px">
+    <div class="kick">O TRABALHADOR</div>
+    <div class="cz" style="font-size:70px;margin-top:14px">Túbulo<br><span class="tc">proximal</span></div>
+  </div>
+  <div style="position:absolute;left:90px;right:90px;top:540px">
+    <div class="lead">Sódio e água <span class="d"></span><span class="v">~65%</span></div>
+    <div class="lead">Glicose e aminoácidos <span class="d"></span><span class="v">~100%</span></div>
+    <div class="lead">Bicarbonato <span class="d"></span><span class="v">~80%</span></div>
+    <div class="lead">Secreta <span class="d"></span><span class="it" style="font-weight:500">ácidos, bases e fármacos</span></div>
+  </div>
+  <div class="tab" style="left:90px;right:90px;top:960px"><p style="margin:0;font-size:28px"><b class="tc">Fármacos:</b> as <b>glifozinas</b> bloqueiam o SGLT2; a <b>acetazolamida</b> inibe a anidrase carbônica.</p></div>
+  <div class="ft"><span>VII · XI</span><span>DO QUE FOI FILTRADO</span></div>
+</div>
+
+<!-- VIII · ALÇA -->
+<div class="s">
+  <div class="mq t"></div><div class="mq b"></div>
+  <div class="hd">CAPÍTULO VI</div>
+  <div style="position:absolute;left:90px;top:180px">
+    <div class="kick">O MULTIPLICADOR</div>
+    <div class="cz" style="font-size:72px;margin-top:14px">Alça de <span class="tc">Henle</span></div>
+  </div>
+  <svg style="position:absolute;left:80px;top:400px" width="320" height="660" font-family="Cinzel">
+    <path d="M90 20 L90 480 Q90 590 160 590 Q230 590 230 480 L230 20" fill="none" stroke="#1a1714" stroke-width="54"/>
+    <path d="M90 20 L90 480 Q90 590 160 590 Q230 590 230 480 L230 20" fill="none" stroke="#c0562b" stroke-width="42"/>
+    <path d="M90 20 L90 480 Q90 590 160 590 Q230 590 230 480 L230 20" fill="none" stroke="#1a1714" stroke-width="3" stroke-dasharray="14 10"/>
+    <text x="34" y="300" font-weight="700" font-size="20" letter-spacing="4" fill="#9c4120" transform="rotate(-90 34 300)" text-anchor="middle">ÁGUA SAI</text>
+    <text x="288" y="300" font-weight="700" font-size="20" letter-spacing="4" fill="#9c4120" transform="rotate(90 288 300)" text-anchor="middle">SAL SAI</text>
+    <text x="160" y="645" font-weight="700" font-size="20" letter-spacing="5" fill="#1a1714" text-anchor="middle">MEDULA</text>
+  </svg>
+  <div style="position:absolute;left:440px;right:90px;top:410px">
+    <div class="cz tc" style="font-size:30px">Ramo descendente fino</div>
+    <p style="margin-top:8px">Permeável à <b>água</b>, pouco permeável a solutos.</p>
+    <div class="orn" style="margin:24px 0">· · ·</div>
+    <div class="cz tc" style="font-size:30px">Ramo ascendente espesso</div>
+    <p style="margin-top:8px"><b>Impermeável à água.</b> O <b>NKCC2</b> (Na⁺-K⁺-2Cl⁻) reabsorve sal: segmento diluidor.</p>
+  </div>
+  <div class="tab" style="left:440px;right:90px;top:960px;padding:20px 26px"><p style="margin:0"><b class="tc">Fármaco:</b> a <b>furosemida</b> bloqueia o NKCC2.</p></div>
+  <div class="ft"><span>VIII · XI</span><span>ARRASTA →</span></div>
+</div>
+
+<!-- IX · DISTAL + COLETOR -->
+<div class="s">
+  <div class="mq t"></div><div class="mq b"></div>
+  <div class="hd">CAPÍTULO VII</div>
+  <div style="position:absolute;left:90px;right:90px;top:180px;text-align:center">
+    <div class="kick">O AJUSTE FINO</div>
+    <div class="cz" style="font-size:66px;margin-top:14px">Distal e <span class="tc">coletor</span></div>
+  </div>
+  <div class="dc" style="position:absolute;left:90px;right:90px;top:470px">
+    <div class="li" style="align-items:flex-start"><span class="gl">Α</span><div><div class="cz tc" style="font-size:28px">Túbulo distal</div><p style="margin-top:6px">Cotransportador <b>NCC</b>; Ca²⁺ regulado pelo <b>PTH</b>. Os <b>tiazídicos</b> bloqueiam o NCC.</p></div></div>
+    <div class="li" style="align-items:flex-start"><span class="gl">Β</span><div><div class="cz tc" style="font-size:28px">Aldosterona</div><p style="margin-top:6px">Nas células principais, aumenta o <b>ENaC</b>: entra Na⁺, sai K⁺. A <b>espironolactona</b> a antagoniza.</p></div></div>
+    <div class="li" style="align-items:flex-start;border:none"><span class="gl">Γ</span><div><div class="cz tc" style="font-size:28px">ADH</div><p style="margin-top:6px">Pelo receptor V2, insere a <b>aquaporina-2</b>: reabsorve água e concentra a urina.</p></div></div>
+  </div>
+  <div class="ft"><span>IX · XI</span><span>ARRASTA →</span></div>
+</div>
+
+<!-- X · SRAA -->
+<div class="s">
+  <div class="mq t"></div><div class="mq b"></div>
+  <div class="hd">CAPÍTULO VIII</div>
+  <div style="position:absolute;left:90px;right:90px;top:180px;text-align:center">
+    <div class="kick">O EIXO HORMONAL</div>
+    <div class="cz" style="font-size:56px;margin-top:14px">Renina · Angiotensina<br><span class="tc">Aldosterona</span></div>
+  </div>
+  <div style="position:absolute;left:90px;right:90px;top:410px;text-align:center">
+    <div class="it" style="font-size:28px">queda da pressão ou do volume · pouco NaCl na mácula densa · simpático</div>
+    <div class="orn" style="margin:10px 0">▼</div>
+    <div style="font-size:40px;font-weight:700"><span class="tc">Renina</span> <span class="it" style="font-size:28px;font-weight:500">(células justaglomerulares)</span></div>
+    <div class="orn" style="margin:10px 0">▼</div>
+    <div style="font-size:40px;font-weight:700">Angiotensinogênio → Angiotensina I</div>
+    <div class="it" style="font-size:28px;margin-top:6px">pela ECA, sobretudo no pulmão</div>
+    <div class="orn" style="margin:10px 0">▼</div>
+    <div class="cz" style="display:inline-block;padding:14px 34px;background:var(--tc);color:var(--mb);font-size:40px;box-shadow:0 0 0 6px var(--mb),0 0 0 9px var(--k)">Angiotensina II</div>
+  </div>
+  <div style="position:absolute;left:110px;right:110px;top:1000px;display:grid;grid-template-columns:1fr 1fr;gap:6px 40px;font-size:29px;font-weight:600">
+    <div><span class="tc">◆</span> Vasoconstrição</div><div><span class="tc">◆</span> Aldosterona e ADH</div>
+    <div><span class="tc">◆</span> Mais Na⁺ no TCP</div><div><span class="tc">◆</span> Sede; contrai a eferente</div>
+  </div>
+  <div class="ft"><span>X · XI</span><span>↑ PRESSÃO E VOLUME</span></div>
+</div>
+
+<!-- XI · QUIZ -->
+<div class="s">
+  <div class="mq t"></div><div class="mq b"></div>
+  <div class="hd">EPÍLOGO</div>
+  <div style="position:absolute;left:90px;right:90px;top:180px;text-align:center">
+    <div class="kick">O ORÁCULO PERGUNTA</div>
+    <div class="cz" style="font-size:64px;margin-top:14px">Onde age cada<br><span class="tc">diurético?</span></div>
+  </div>
+  <div style="position:absolute;left:90px;right:90px;top:450px">
+    <div class="lead">Acetazolamida <span class="d"></span><span class="it tc">túbulo proximal</span></div>
+    <div class="lead">Furosemida <span class="d"></span><span class="it tc">alça de Henle</span></div>
+    <div class="lead">Hidroclorotiazida <span class="d"></span><span class="it tc">túbulo distal</span></div>
+    <div class="lead">Espironolactona <span class="d"></span><span class="it tc">ducto coletor</span></div>
+  </div>
+  <div style="position:absolute;left:90px;right:90px;top:870px;text-align:center">
+    <div class="it" style="font-size:32px">Salve para a prova e siga</div>
+    <div class="cz tc" style="font-size:46px;margin-top:8px">@marceloeduardo.med</div>
+  </div>
+  <div style="position:absolute;left:90px;right:90px;top:1060px;text-align:center;font-size:18px;line-height:1.45;font-style:italic;opacity:.8">Valores aproximados, para fins didáticos (Guyton & Hall; Costanzo). Gravuras: Gray's Anatomy, 1918 (domínio público); Galeno, gravura de G. P. Busch, via Wikimedia Commons.</div>
+  <div class="ft"><span>XI · XI</span><span>FIM</span></div>
+</div>
+
+</body></html>
