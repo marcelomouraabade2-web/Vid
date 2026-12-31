@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/latin-500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/latin-600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/latin-700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/latin-800.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/inter/latin-900.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/playfair-display/latin-700-italic.css">
+<style>
+:root{--y:#ffd60a;--r:#ff4545;--w:#f6f6f8;--bg:#07070b}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:Inter;color:var(--w)}
+#st{position:absolute;inset:0;overflow:hidden}
+#bg{position:absolute;inset:0}
+.glow{position:absolute;border-radius:50%;filter:blur(90px)}
+#parts svg{position:absolute}
+.sc{position:absolute;inset:0;visibility:hidden;z-index:10}
+.abs{position:absolute}
+.m{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.m>span{display:inline-block;will-change:transform}
+.lbl{font-weight:800;font-size:27px;letter-spacing:7px;text-transform:uppercase;color:var(--y);display:flex;align-items:center;gap:16px}
+.lbl:before{content:'';width:44px;height:4px;background:var(--y);border-radius:4px}
+.h{font-weight:900;font-size:100px;letter-spacing:-4px;line-height:.98}
+.it{font-family:'Playfair Display';font-style:italic;font-weight:700;letter-spacing:-1px;color:var(--y)}
+.card{position:absolute;border-radius:34px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:2px solid rgba(255,255,255,.13);box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15)}
+.chip{position:absolute;display:flex;align-items:center;gap:26px;padding:22px 34px 22px 22px;font-weight:800;font-size:48px;letter-spacing:-1px}
+.ic{width:84px;height:84px;border-radius:24px;background:var(--y);color:#111;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 10px 30px rgba(255,214,10,.35)}
+.ic svg{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.src{position:absolute;left:70px;top:1395px;font-size:23px;font-weight:600;color:rgba(255,255,255,.5);letter-spacing:1px}
+#cap{position:absolute;left:50px;right:50px;top:1480px;text-align:center;font-weight:900;font-size:62px;line-height:1.25;letter-spacing:-1.5px;z-index:20}
+#cap span{display:inline-block;margin:0 4px;padding:2px 14px;border-radius:16px;text-shadow:0 6px 22px rgba(0,0,0,.9)}
+#hud{position:absolute;left:0;right:0;top:0;z-index:30}
+#bar{position:absolute;left:60px;right:60px;top:70px;height:6px;border-radius:6px;background:rgba(255,255,255,.14)}
+#bar i{display:block;height:100%;border-radius:6px;background:var(--y);box-shadow:0 0 14px rgba(255,214,10,.7)}
+#sec{position:absolute;left:60px;top:100px;height:40px;overflow:hidden;font-weight:800;font-size:25px;letter-spacing:5px}
+#sec div{height:40px;display:flex;align-items:center;gap:14px;white-space:nowrap}
+#sec b{color:var(--y)}
+#hd{position:absolute;right:60px;top:104px;font-weight:700;font-size:26px;opacity:.8}
+#grain{position:absolute;inset:-50%;z-index:40;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+#vig{position:absolute;inset:0;z-index:35;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 50%,rgba(0,0,0,.6) 100%)}
+.wp{position:absolute;top:-300px;height:2520px;width:1500px;z-index:38;transform-origin:center}
+#vir{position:absolute;overflow:hidden;z-index:5}
+#vir img{width:100%;height:100%;object-fit:cover;display:block}
+.s1c{position:absolute;width:540px;height:640px;overflow:hidden}
+.s1c img{width:100%;height:100%;object-fit:cover;display:block}
+.tile{position:absolute;border-radius:26px;overflow:hidden;border:2px solid rgba(255,255,255,.2);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tl{position:absolute;font-weight:800;font-size:25px;text-align:center;width:300px}
+.ph{position:absolute;overflow:hidden;border-radius:34px;box-shadow:0 40px 90px rgba(0,0,0,.6);border:2px solid rgba(255,255,255,.18)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.st5{position:absolute;display:flex;flex-direction:column;align-items:center;gap:18px;width:150px}
+.st5 .d{width:104px;height:104px;border-radius:50%;box-shadow:0 0 0 6px #07070b,0 0 0 8px rgba(255,255,255,.25)}
+.st5 .n{font-weight:800;font-size:26px}
+.ck{position:absolute;left:70px;right:70px;display:flex;align-items:center;gap:30px;padding:30px 34px;font-weight:800;font-size:50px;letter-spacing:-1px;line-height:1.1}
+.ck .bx{width:92px;height:92px;border-radius:26px;border:4px solid rgba(255,214,10,.6);display:flex;align-items:center;justify-content:center;flex:none}
+.ck .bx svg{width:56px;height:56px;fill:none;stroke:#111;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.ck .sm{font-weight:600;font-size:30px;opacity:.65;letter-spacing:0;margin-top:8px}
+.btn{position:absolute;display:flex;align-items:center;justify-content:center;gap:16px;width:296px;height:124px;border-radius:34px;font-weight:900;font-size:42px}
+.btn svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body><div id="st">
+<div id="bg">
+  <div class="glow" id="g1" style="width:900px;height:900px;background:rgba(255,214,10,.16)"></div>
+  <div class="glow" id="g2" style="width:800px;height:800px;background:rgba(255,69,69,.13)"></div>
+  <div class="glow" id="g3" style="width:700px;height:700px;background:rgba(90,110,255,.10)"></div>
+  <div id="parts"></div>
+</div>
+<div id="vir"><img src="img/virion.png"></div>
+
+<!-- S1 -->
+<div class="sc" id="s1">
+  <div class="abs" id="s1pics" style="inset:0;overflow:hidden"><div class="s1c" style="left:-4px;top:-4px"><img src="img/maoA.jpg"></div><div class="s1c" style="left:540px;top:-4px"><img src="img/st3.jpg"></div><div class="s1c" style="left:-4px;top:640px"><img src="img/maoB.jpg"></div><div class="s1c" style="left:540px;top:640px"><img src="img/st4.jpg"></div><div class="s1c" style="left:-4px;top:1284px"><img src="img/maoC.jpg"></div><div class="s1c" style="left:540px;top:1284px"><img src="img/st5.jpg"></div></div>
+  <div class="abs" id="s1dim" style="inset:0;background:linear-gradient(180deg,rgba(7,7,11,.1) 0%,rgba(7,7,11,.6) 30%,rgba(7,7,11,.75) 55%,rgba(7,7,11,.95) 80%);z-index:6"></div>
+  <div class="abs" style="left:66px;top:560px;z-index:7">
+    <div id="s1news" style="display:inline-flex;align-items:center;gap:14px;background:var(--r);font-weight:900;font-size:30px;letter-spacing:5px;padding:14px 24px;border-radius:12px"><b id="s1dot" style="width:14px;height:14px;border-radius:50%;background:#fff"></b>DE VOLTA AO NOTICIÁRIO</div>
+    <div id="s1t" style="font-weight:900;font-size:300px;letter-spacing:-10px;line-height:1;margin-top:20px;color:var(--y);display:flex"><span class="m"><span>M</span></span><span class="m"><span>P</span></span><span class="m"><span>O</span></span><span class="m"><span>X</span></span></div>
+    <div id="s1u" style="height:10px;background:var(--y);border-radius:10px;width:0;margin-top:4px"></div>
+    <div id="s1q" class="h" style="font-size:96px;margin-top:40px"><span class="m"><span>Você sabe</span></span><span class="m"><span class="it" style="font-size:108px">reconhecer?</span></span></div>
+  </div>
+</div>
+
+<!-- S2 -->
+<div class="sc" id="s2">
+  <svg class="abs" id="s2svg" style="left:0;top:0;z-index:8" width="1080" height="1920"><circle id="s2ring" cx="520" cy="640" r="180" fill="none" stroke="#ffd60a" stroke-width="6"/><path id="s2ln" d="M650 770 L800 1000 L1010 1000" fill="none" stroke="#ffd60a" stroke-width="4"/></svg>
+  <div class="abs" id="s2tag" style="left:700px;top:940px;z-index:9;font-weight:900;font-size:40px;color:var(--y)">MPXV</div>
+  <div class="abs" id="s2l" style="left:70px;top:1110px;z-index:9">
+    <div class="lbl" id="s2lbl">O agente</div>
+    <div class="h" style="font-size:84px;margin-top:18px"><span class="m"><span>Um vírus da família</span></span><span class="m"><span>da <span class="it" style="font-size:94px">varíola</span></span></span></div>
+  </div>
+  <div class="src" style="z-index:9" id="s2src">Microscopia eletrônica (colorizada) · CDC · domínio público</div>
+</div>
+
+<!-- S3 -->
+<div class="sc" id="s3">
+  <div class="abs" style="left:70px;top:250px"><div class="lbl" id="s3lbl">Transmissão</div><div class="h" id="s3h" style="margin-top:20px"><span class="m"><span>Contato</span></span><span class="m"><span class="it" style="font-size:112px">pele com pele</span></span></div></div>
+  <svg class="abs" id="s3v" style="left:770px;top:240px" width="260" height="200" viewBox="0 0 260 200"><defs><clipPath id="cpa"><circle id="cA2" cx="90" cy="100" r="80"/></clipPath></defs><circle id="cB" cx="170" cy="100" r="80" fill="rgba(255,255,255,.06)" stroke="#f6f6f8" stroke-width="6"/><circle id="cA" cx="90" cy="100" r="80" fill="rgba(255,214,10,.08)" stroke="#ffd60a" stroke-width="6"/><circle id="cI" cx="170" cy="100" r="80" fill="#ffd60a" opacity=".55" clip-path="url(#cpa)"/></svg>
+  <svg class="abs" style="left:110px;top:640px" width="10" height="620"><line id="s3line" x1="5" y1="0" x2="5" y2="620" stroke="rgba(255,214,10,.45)" stroke-width="4" stroke-dasharray="620" stroke-dashoffset="620"/></svg>
+  <div class="card chip" id="c1" style="left:70px;top:610px"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M10 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/></svg></span>Abraço</div>
+  <div class="card chip" id="c2" style="left:70px;top:770px"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 12c3-4 6-5 8-3 1 1 3 1 4 0 2-2 5-1 8 3-4 5-16 5-20 0z"/><path d="M2 12h20"/></svg></span>Beijo</div>
+  <div class="card chip" id="c3" style="left:70px;top:930px"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg></span>Relação sexual</div>
+  <div class="abs" id="c4" style="left:70px;top:1075px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:34px;padding:14px 22px;border-radius:999px;background:var(--r);box-shadow:0 0 40px rgba(255,69,69,.45)">⚠ com lesões</div>
+  <div class="card chip" id="c5" style="left:70px;top:1185px;border-color:rgba(255,214,10,.55);background:linear-gradient(160deg,rgba(255,214,10,.16),rgba(255,214,10,.03))"><span class="ic" style="background:#fff"><svg viewBox="0 0 24 24"><path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M8 3v2M11 3v2"/></svg></span>Objetos contaminados</div>
+</div>
+
+<!-- S4 -->
+<div class="sc" id="s4">
+  <div class="abs" style="left:70px;top:250px"><div class="lbl" id="s4lbl">Sintomas</div><div class="h" id="s4h" style="font-size:88px;margin-top:20px"><span class="m"><span>Quando</span></span><span class="m"><span class="it" style="font-size:98px">aparecem?</span></span></div></div>
+  <div class="abs" id="s4tl" style="left:70px;top:520px;width:940px">
+    <div style="height:10px;border-radius:10px;background:rgba(255,255,255,.14);position:relative"><i id="s4fill" style="position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:linear-gradient(90deg,rgba(255,214,10,.3),var(--y))"></i><b id="s4dot" style="position:absolute;top:-13px;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:var(--y);box-shadow:0 0 0 8px rgba(255,214,10,.25),0 0 30px var(--y)"></b></div>
+    <div style="display:flex;justify-content:space-between;margin-top:26px;font-weight:800;font-size:34px"><span style="opacity:.7">exposição</span><span style="color:var(--y)">até 3 semanas</span></div>
+  </div>
+  <div class="card chip" id="y1" style="left:70px;top:680px;font-size:42px"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg></span>Febre</div>
+  <div class="card chip" id="y2" style="left:550px;top:680px;font-size:42px"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="11" r="6"/><path d="M9 21h6M12 17v4M4 4l2 2M20 4l-2 2M12 1v2"/></svg></span>Dor de cabeça</div>
+  <div class="card chip" id="y3" style="left:70px;top:830px;font-size:42px"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="M12 6v8M7 9h10M12 14l-3 7M12 14l3 7"/></svg></span>Dor no corpo</div>
+  <div class="card chip" id="y4" style="left:550px;top:830px;font-size:42px"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 3"/></svg></span>Ínguas</div>
+  <div class="tile" id="g1t" style="left:70px;top:985px;width:560px;height:395px"><img id="g1i" src="img/maoB.jpg"></div>
+  <div class="tile" id="g2t" style="left:650px;top:985px;width:360px;height:188px"><img id="g2i" src="img/st3.jpg"></div>
+  <div class="tile" id="g3t" style="left:650px;top:1192px;width:360px;height:188px"><img id="g3i" src="img/st4.jpg"></div>
+  <div class="abs" id="s4cap" style="left:96px;top:1010px;font-weight:900;font-size:36px;background:var(--y);color:#111;padding:12px 22px;border-radius:14px">Lesões na pele</div>
+  <div class="abs" id="s4cap2" style="left:96px;top:1318px;font-weight:800;font-size:30px;background:rgba(7,7,11,.8);padding:10px 18px;border-radius:12px;border:2px solid var(--y)">até palmas das mãos e plantas dos pés</div>
+  <div class="src" id="s4src">Fotos: CDC/EID (domínio público) · UKHSA</div>
+</div>
+
+<!-- S5 -->
+<div class="sc" id="s5">
+  <div class="abs" style="left:70px;top:250px"><div class="lbl" id="s5lbl">Até quando transmite?</div><div class="h" id="s5h" style="font-size:86px;margin-top:20px"><span class="m"><span>Até <span class="it" style="font-size:96px">todas</span> as</span></span><span class="m"><span>feridas cicatrizarem</span></span></div></div>
+  <div class="tile" id="e1" style="left:70px;top:560px;width:300px;height:290px"><img src="img/st1.jpg"></div>
+  <div class="tl" id="l1" style="left:70px;top:862px"><span style="color:#ffd60a">1</span> · Vesícula inicial</div>
+  <div class="tile" id="e2" style="left:390px;top:560px;width:300px;height:290px"><img src="img/st2.jpg"></div>
+  <div class="tl" id="l2" style="left:390px;top:862px"><span style="color:#ffd60a">2</span> · Pústula</div>
+  <div class="tile" id="e3" style="left:710px;top:560px;width:300px;height:290px"><img src="img/st3.jpg"></div>
+  <div class="tl" id="l3" style="left:710px;top:862px"><span style="color:#ffd60a">3</span> · Pústula umbilicada</div>
+  <div class="tile" id="e4" style="left:70px;top:910px;width:300px;height:290px"><img src="img/st4.jpg"></div>
+  <div class="tl" id="l4" style="left:70px;top:1212px"><span style="color:#ffd60a">4</span> · Úlcera</div>
+  <div class="tile" id="e5" style="left:390px;top:910px;width:300px;height:290px"><img src="img/st5.jpg"></div>
+  <div class="tl" id="l5" style="left:390px;top:1212px"><span style="color:#ffd60a">5</span> · Crosta</div>
+  <div class="tile" id="e6" style="left:710px;top:910px;width:300px;height:290px"><img src="img/st6.jpg"></div>
+  <div class="tl" id="l6" style="left:710px;top:1212px"><span style="color:#ffd60a">6</span> · Crosta se soltando</div>
+  <div class="card" id="s5ok" style="left:70px;right:70px;top:1270px;padding:22px 34px;display:flex;align-items:center;gap:28px;border-color:rgba(255,214,10,.6)"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><div style="font-weight:900;font-size:44px;letter-spacing:-1px;line-height:1.05">Só após a cicatrização completa deixa de transmitir</div></div>
+  <div class="src" style="top:1420px">Fotos: UKHSA · Fonte: OMS e Ministério da Saúde</div>
+</div>
+
+<!-- S6 -->
+<div class="sc" id="s6">
+  <div class="abs" style="left:70px;top:250px"><div class="lbl" id="s6lbl">Teve sintomas?</div><div class="h" id="s6h" style="margin-top:20px"><span class="m"><span>O que</span></span><span class="m"><span class="it" style="font-size:112px">fazer</span></span></div></div>
+  <div class="card ck" id="k1" style="top:590px"><span class="bx" id="kb1"><svg viewBox="0 0 24 24"><path id="kp1" d="M5 12l5 5L20 7" stroke-dasharray="24" stroke-dashoffset="24"/></svg></span><div>Procure uma unidade de saúde<div class="sm">para avaliação</div></div></div>
+  <div class="card ck" id="k2" style="top:820px"><span class="bx" id="kb2"><svg viewBox="0 0 24 24"><path id="kp2" d="M5 12l5 5L20 7" stroke-dasharray="24" stroke-dashoffset="24"/></svg></span><div>Fique em isolamento<div class="sm">cômodo separado e ventilado</div></div></div>
+  <div class="card ck" id="k3" style="top:1050px"><span class="bx" id="kb3"><svg viewBox="0 0 24 24"><path id="kp3" d="M5 12l5 5L20 7" stroke-dasharray="24" stroke-dashoffset="24"/></svg></span><div>Não compartilhe objetos<div class="sm">toalhas, roupas, talheres</div></div></div>
+  <div class="src" style="top:1300px">Fonte: Ministério da Saúde</div>
+</div>
+
+<!-- S7 -->
+<div class="sc" id="s7">
+  <svg class="abs" id="s7v" style="left:760px;top:200px" width="240" height="420" viewBox="0 0 300 520"><defs><clipPath id="vc"><path d="M78 112 H222 V468 Q222 492 198 492 H102 Q78 492 78 468 Z"/></clipPath></defs><rect x="95" y="20" width="110" height="60" rx="12" fill="#ffd60a"/><rect x="80" y="80" width="140" height="30" rx="8" fill="#d9dde6"/><g clip-path="url(#vc)"><rect id="s7liq" x="70" y="300" width="160" height="200" fill="#ffd60a"/><circle id="bb1" cx="120" cy="450" r="9" fill="rgba(255,255,255,.7)"/><circle id="bb2" cx="175" cy="470" r="6" fill="rgba(255,255,255,.7)"/><circle id="bb3" cx="150" cy="480" r="7" fill="rgba(255,255,255,.7)"/></g><path d="M70 110 H230 V470 Q230 500 200 500 H100 Q70 500 70 470 Z" fill="rgba(255,255,255,.06)" stroke="#f6f6f8" stroke-width="8"/><rect x="70" y="190" width="160" height="70" fill="#f6f6f8"/><text x="150" y="236" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="#111">VACINA</text></svg>
+  <div class="abs" style="left:70px;top:250px"><div class="lbl" id="s7lbl">E a vacina?</div><div class="h" id="s7h" style="font-size:92px;margin-top:20px"><span class="m"><span>Não é para</span></span><span class="m"><span class="it" style="font-size:102px">todo mundo</span></span></div></div>
+  <div class="card" id="v1" style="left:70px;right:70px;top:690px;padding:36px 40px"><div class="lbl" style="font-size:24px">No SUS · grupos de maior risco</div><div style="font-weight:800;font-size:48px;letter-spacing:-1px;line-height:1.15;margin-top:16px">Pessoas vivendo com HIV com imunidade baixa</div></div>
+  <div class="card" id="v2" style="left:70px;right:70px;top:990px;padding:36px 40px;border-color:rgba(255,214,10,.5)"><div class="lbl" style="font-size:24px">Pós-exposição</div><div style="font-weight:800;font-size:48px;letter-spacing:-1px;line-height:1.15;margin-top:16px">Pode ser indicada após contato de risco</div></div>
+  <div class="src" style="top:1300px">Fonte: Ministério da Saúde · dez/2026</div>
+</div>
+
+<!-- S8 -->
+<div class="sc" id="s8">
+  <div class="abs h" id="s8t" style="left:70px;top:360px;font-size:136px;letter-spacing:-6px"><span class="m"><span>Informação</span></span><span class="m"><span>também</span></span><span class="m"><span class="it" style="font-size:150px">protege.</span></span></div>
+  <div class="btn" id="b1" style="left:70px;top:960px;background:#fff;color:#111"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Salve</div>
+  <div class="btn" id="b2" style="left:392px;top:960px;background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.7)"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Envie</div>
+  <div class="btn" id="b3" style="left:714px;top:960px;background:var(--y);color:#111"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg>Siga</div>
+  <div class="abs" id="s8h" style="left:70px;top:1150px;font-weight:900;font-size:72px;letter-spacing:-2px;white-space:nowrap;overflow:hidden"></div>
+  <div class="abs" id="s8s" style="left:70px;top:1260px;font-weight:600;font-size:30px;opacity:.65">Estudante de medicina · conteúdo educativo,<br>não substitui avaliação profissional</div>
+</div>
+
+<div id="cap"></div>
+<div id="hud"><div id="bar"><i></i></div><div id="sec"><div id="secin"></div></div><div id="hd">@marceloeduardo.med</div></div>
+<div class="wp" id="w1" style="background:var(--y)"></div><div class="wp" id="w2" style="background:#111"></div>
+<div id="vig"></div><div id="grain"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const eo=x=>1-Math.pow(1-cl(x),3), eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, eb=x=>{x=cl(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const P=(t,a,d=.45)=>cl((t-a)/d);
+const T=[0,3.95,7.62,18.15,30.5,34.95,40.98,50.55,59.3], TOT=59.3;
+const WIPES=[7.62,18.15,30.5,34.95,40.98,50.55];
+const SEC=['','01 · O VÍRUS','02 · TRANSMISSÃO','03 · SINTOMAS','04 · CONTÁGIO','05 · O QUE FAZER','06 · VACINA','SIGA'];
+// partículas
+const PT=[];(function(){let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;const box=$('parts');for(let i=0;i<16;i++){const z=r();const sz=40+z*150;const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('width',sz);e.setAttribute('height',sz);e.setAttribute('viewBox','-50 -50 100 100');let sp='';for(let k=0;k<14;k++){const a=k/14*Math.PI*2;sp+=`<line x1="${Math.cos(a)*30}" y1="${Math.sin(a)*30}" x2="${Math.cos(a)*44}" y2="${Math.sin(a)*44}"/><circle cx="${Math.cos(a)*46}" cy="${Math.sin(a)*46}" r="3.5"/>`}e.innerHTML=`<g fill="${z>.6?'#ffd60a':'#f6f6f8'}" stroke="${z>.6?'#ffd60a':'#f6f6f8'}" stroke-width="3"><circle r="28" fill="none" stroke-width="5"/>${sp}</g>`;e.style.opacity=.05+z*.12;e.style.filter=`blur(${(1-z)*6}px)`;box.appendChild(e);PT.push({e,x:r()*1080,y:r()*1920,z,sz,ph:r()*6.28})}})();
+function rv(el,t,a,st=.09,d=.6){[...el.querySelectorAll('.m>span')].forEach((s,i)=>{const k=eo(P(t,a+i*st,d));s.style.transform=`translateY(${(1-k)*115}%)`})}
+function pop(el,t,a,dy=70){const k=P(t,a,.55);el.style.opacity=eo(k*1.6);el.style.transform=`translateY(${(1-eb(k))*dy}px) scale(${.9+.1*eb(k)})`}
+function slide(el,t,a,dx=160){const k=P(t,a,.55);el.style.opacity=eo(k*1.6);el.style.transform=`translateX(${(1-eb(k))*dx}px)`}
+function lbl(el,t,a){const k=eo(P(t,a,.5));el.style.opacity=k;el.style.transform=`translateX(${(1-k)*-40}px)`}
+let G=[];(function(){let g=[];WORDS.forEach(w=>{g.push(w);if(/[.,?:!…]$/.test(w.w)||g.length>=3){G.push(g);g=[]}});if(g.length)G.push(g)})();
+function caption(t){const c=$('cap');const i=G.findIndex((g,i)=>t>=g[0].s-.08&&t<(G[i+1]?G[i+1][0].s-.08:g[g.length-1].e+.5));
+ if(i<0||t>T[7]-.1){c.innerHTML='';return}const g=G[i];const k=eo(P(t,g[0].s-.08,.2));
+ c.style.transform=`translateY(${(1-k)*30}px) scale(${.92+.08*k})`;c.style.opacity=k;
+ c.innerHTML=g.map(w=>{const on=t>=w.s-.03,cur=on&&t<w.e+.1;return `<span style="background:${cur?'#ffd60a':'transparent'};color:${cur?'#111':'#fff'};text-shadow:${cur?'none':''};opacity:${on?1:.45}">${w.w.replace(/[.,:]$/,'')}</span>`}).join('')}
+window.render=function(t){
+ // fundo vivo
+ $('g1').style.transform=`translate(${-200+Math.sin(t*.25)*160}px,${100+Math.cos(t*.2)*200}px)`;
+ $('g2').style.transform=`translate(${500+Math.cos(t*.22)*180}px,${1100+Math.sin(t*.18)*220}px)`;
+ $('g3').style.transform=`translate(${300+Math.sin(t*.15+2)*250}px,${600+Math.cos(t*.27)*200}px)`;
+ PT.forEach(p=>{const y=((p.y-t*(15+p.z*45))%2100+2100)%2100-100;p.e.style.transform=`translate(${p.x+Math.sin(t*.5+p.ph)*30}px,${y}px) rotate(${t*(10+p.z*20)}deg)`});
+ // cenas
+ for(let i=1;i<=8;i++){const s=$('s'+i),a=T[i-1],b=T[i];const on=t>=a&&t<b;s.style.visibility=on?'visible':'hidden';
+  if(on){const k=eo(P(t,a,.8));const q=i<8?cl((t-(b-.35))/.35):0;s.style.transform=`scale(${1.04-.04*k+.05*q*q})`}}
+ // varredura
+ let wx=null;for(const c of WIPES){if(Math.abs(t-c)<.42){wx=c;break}}
+ ['w1','w2'].forEach((id,j)=>{const e=$(id);if(wx===null){e.style.display='none';return}e.style.display='block';const k=eio((t-wx+.42-j*.06)/.84);e.style.transform=`translateX(${-1700+k*3500}px) skewX(-14deg)`});
+ $('bar').firstChild.style.width=(cl(t/TOT)*100)+'%';
+ // seção
+ {let i=T.findIndex((a,j)=>t>=a&&t<T[j+1]);const prev=SEC[Math.max(0,i-1)],cur=SEC[i]||'';const k=eo(P(t,T[i]+.1,.5));$('secin').innerHTML=`<b>●</b>${cur}`;$('sec').firstChild.style.transform=`translateY(${(1-k)*40}px)`;$('sec').style.opacity=cur?k:0}
+ // imagem compartilhada do vírus
+ {const v=$('vir');let L,Tp,W,H,R,br,o=1;const A={L:0,T:0,W:1080,H:1920,R:0},B={L:70,T:250,W:940,H:800,R:34};
+  if(t<3.95){Object.assign(v.style,{left:'0px',top:'0px',width:'1080px',height:'1920px',borderRadius:'0px'});v.firstChild.style.transform=`scale(${1.35-.15*eo(t/4)}) rotate(${t*1.2}deg)`;v.firstChild.style.filter='brightness(.6) saturate(1.2)'}
+  else{const k=eio(P(t,3.95,.75));L=A.L+(B.L-A.L)*k;Tp=A.T+(B.T-A.T)*k;W=A.W+(B.W-A.W)*k;H=A.H+(B.H-A.H)*k;R=34*k;
+   if(t>7.25){const q=eio(P(t,7.25,.37));Tp-=q*300;o=1-q}
+   Object.assign(v.style,{left:L+'px',top:Tp+'px',width:W+'px',height:H+'px',borderRadius:R+'px'});v.style.boxShadow=`0 40px 90px rgba(0,0,0,${.6*k})`;v.style.border=k>.5?'2px solid rgba(255,255,255,.18)':'none';
+   v.firstChild.style.transform=`scale(${1.2-.15*k+.04*cl((t-4.7)/3)})`;v.firstChild.style.filter=`brightness(${.6+.45*k}) saturate(1.2)`}
+  v.style.opacity=t<7.62?o:0}
+ // S1 mosaico clínico
+ [...document.querySelectorAll('.s1c')].forEach((c,i)=>{const k=P(t,i*.1,.5);c.style.opacity=eo(k);c.firstChild.style.transform=`scale(${1.35-.25*eo(k)-.06*cl(t/4)})`;c.style.filter=`brightness(${.85-.1*cl((t-1)/3)})`});
+ // S1
+ {const k=P(t,.05,.5);$('s1news').style.opacity=eo(k);$('s1news').style.transform=`translateY(${(1-eb(k))*30}px)`;$('s1dot').style.opacity=.4+.6*Math.abs(Math.sin(t*5))}
+ rv($('s1t'),t,.15,.07,.55);$('s1u').style.width=(eio(P(t,.9,.8))*560)+'px';rv($('s1q'),t,2.45,.12);
+ $('s1dim').style.opacity=1-eo(P(t,3.95,.4));
+ // S2
+ {const k=eo(P(t,4.7,.7));$('s2ring').setAttribute('r',180+ (1-k)*120);$('s2ring').style.opacity=k;const L=$('s2ln');L.setAttribute('stroke-dasharray',600);L.setAttribute('stroke-dashoffset',600*(1-eo(P(t,5.2,.6))));$('s2tag').style.opacity=eo(P(t,5.6,.4));$('s2tag').style.transform=`translateX(${(1-eo(P(t,5.6,.4)))*-30}px)`}
+ lbl($('s2lbl'),t,4.4);rv($('s2l'),t,4.55);$('s2src').style.opacity=eo(P(t,5,.5))*.9;
+ // S3
+ lbl($('s3lbl'),t,7.75);rv($('s3h'),t,7.85);
+ {const k=eio(P(t,9.5,1.1));const d=40*(1-k);$('cA').setAttribute('cx',90-d);$('cA2').setAttribute('cx',90-d);$('cB').setAttribute('cx',170+d);$('cI').setAttribute('cx',170+d);$('cI').style.opacity=.2+.5*k;$('s3v').style.opacity=eo(P(t,8.4,.5))}
+ $('s3line').setAttribute('stroke-dashoffset',620*(1-eio(P(t,11.4,4.2))));
+ slide($('c1'),t,11.6);slide($('c2'),t,12.48);slide($('c3'),t,13.04);
+ {const k=P(t,14.4,.45);$('c4').style.opacity=eo(k*1.5);$('c4').style.transform=`scale(${.4+.6*eb(k)}) rotate(${-6+6*eo(k)}deg)`;$('c4').style.boxShadow=`0 0 ${30+20*Math.sin(t*6)}px rgba(255,69,69,.5)`}
+ pop($('c5'),t,15.36);
+ // S4
+ lbl($('s4lbl'),t,18.3);rv($('s4h'),t,18.4);pop($('s4tl'),t,18.9,30);
+ {const k=eio(P(t,19.5,2));$('s4fill').style.width=(k*100)+'%';$('s4dot').style.left=(k*100)+'%'}
+ slide($('y1'),t,22.32,-120);slide($('y2'),t,23.12);slide($('y3'),t,24.4,-120);slide($('y4'),t,25.2);
+ [['g1t','g1i',26.05],['g2t','g2i',26.4],['g3t','g3i',26.7]].forEach(([a,b,t0])=>{const k=eio(P(t,t0,.6));const e=$(a);e.style.opacity=cl(k*2);e.style.clipPath=`inset(${(1-k)*100}% 0 0 0 round 26px)`;$(b).style.transform=`scale(${1.3-.2*k+.08*cl((t-t0-.6)/3.5)})`});
+ pop($('s4cap'),t,26.5,20);pop($('s4cap2'),t,28.0,20);$('s4src').style.opacity=eo(P(t,26.6))*.9;
+ // S5
+ lbl($('s5lbl'),t,30.6);rv($('s5h'),t,30.7);
+ for(let k=1;k<=6;k++){const a=30.9+(k-1)*.42;const q=P(t,a,.5);const e=$('e'+k);e.style.opacity=eo(q*1.5);e.style.transform=`translateY(${(1-eb(q))*50}px) scale(${.9+.1*eb(q)})`;$('l'+k).style.opacity=eo(P(t,a+.2,.4))}
+ pop($('s5ok'),t,33.5,40);
+ // S6
+ lbl($('s6lbl'),t,35.05);rv($('s6h'),t,35.15);
+ [['k1',36.16],['k2',38.05],['k3',39.4]].forEach(([id,a],i)=>{slide($(id),t,a-.1);const q=eo(P(t,a+.35,.35));const bx=$('kb'+(i+1));bx.style.background=`rgba(255,214,10,${q})`;bx.style.transform=`scale(${1+.18*Math.sin(Math.PI*cl((t-a-.35)/.35))})`;$('kp'+(i+1)).setAttribute('stroke-dashoffset',24*(1-q))});
+ // S7
+ lbl($('s7lbl'),t,41.1);rv($('s7h'),t,41.2);
+ {const k=P(t,41.3,.7);$('s7v').style.opacity=eo(k);$('s7v').style.transform=`translateY(${(1-eb(k))*120}px) rotate(${(1-eo(k))*15+Math.sin(t*1.5)*2}deg)`;const f=eio(P(t,41.8,1.6));$('s7liq').setAttribute('y',492-192*f+Math.sin(t*4)*3);
+  [['bb1',0],['bb2',.4],['bb3',.8]].forEach(([id,o])=>{const y=490-((t*60+o*200)%180);$(id).setAttribute('cy',Math.max(y,492-192*f+12))})}
+ pop($('v1'),t,43.0,60);pop($('v2'),t,47.6,60);
+ // S8
+ rv($('s8t'),t,50.65,.12,.7);
+ [['b1',52.8],['b2',53.44],['b3',54.4]].forEach(([id,a])=>{const e=$(id);const k=P(t,a-.25,.5);const press=Math.sin(Math.PI*cl((t-a)/.25));e.style.opacity=eo(k*1.5);e.style.transform=`translateY(${(1-eb(k))*60}px) scale(${1-.08*press})`});
+ {const s='@marceloeduardo.med';const n=Math.floor(cl((t-54.9)/1.5)*s.length);$('s8h').innerHTML=s.slice(0,n)+(t>54.9&&t<57.5&&Math.floor(t*3)%2?'<span style="color:#ffd60a">|</span>':'')}
+ pop($('s8s'),t,56.6,20);
+ caption(t);
+ $('grain').style.transform=`translate(${(Math.sin(t*91)*40)|0}px,${(Math.cos(t*77)*40)|0}px)`;
+};
+window.ready=true;
+</script></body></html>
