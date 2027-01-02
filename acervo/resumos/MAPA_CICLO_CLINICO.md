@@ -75,7 +75,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 DPOC ✅
 - 🔴 Pneumonia adquirida na comunidade ✅
 - 🔴 Tromboembolismo pulmonar ✅
-- 🔴 Tuberculose
+- 🔴 Tuberculose ✅
 - 🟡 Derrame pleural
 - 🟡 Nódulo pulmonar e câncer de pulmão
 - 🟡 Espirometria
@@ -103,9 +103,9 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - ⚪ Insuficiência hepática aguda
 
 ### Nefrologia
-- 🔴 Lesão renal aguda
-- 🔴 Doença renal crônica
-- 🔴 Distúrbios do sódio
+- 🔴 Lesão renal aguda ✅
+- 🔴 Doença renal crônica ✅
+- 🔴 Distúrbios do sódio ✅
 - 🔴 Distúrbios do potássio
 - 🔴 Distúrbios ácido-base
 - 🔴 Síndrome nefrótica e nefrítica
@@ -114,11 +114,11 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🟡 Doença renal do diabetes
 
 ### Endocrinologia e Metabologia
-- 🔴 Diabetes mellitus tipo 2: diagnóstico e tratamento
+- 🔴 Diabetes mellitus tipo 2: diagnóstico e tratamento ✅
 - 🔴 Diabetes tipo 1 e insulinoterapia
 - 🔴 Cetoacidose e estado hiperosmolar
-- 🔴 Hipotireoidismo
-- 🔴 Hipertireoidismo
+- 🔴 Hipotireoidismo ✅
+- 🔴 Hipertireoidismo ✅
 - 🔴 Obesidade
 - 🟡 Nódulo de tireoide
 - 🟡 Insuficiência adrenal
@@ -158,12 +158,12 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🟡 Artrite séptica
 
 ### Infectologia
-- 🔴 Sepse e choque séptico
+- 🔴 Sepse e choque séptico ✅
 - 🔴 HIV/aids
-- 🔴 Dengue, chikungunya e zika
-- 🔴 Meningites
-- 🔴 Sífilis
-- 🔴 Tuberculose (tratamento)
+- 🔴 Dengue, chikungunya e zika ✅
+- 🔴 Meningites ✅
+- 🔴 Sífilis ✅
+- 🔴 Tuberculose (tratamento) ✅
 - 🔴 Hanseníase
 - 🔴 Profilaxia pós-exposição
 - 🟡 Infecções relacionadas à assistência
@@ -399,7 +399,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 ### Urgência e Emergência
 - 🔴 Parada cardiorrespiratória (SBV e SAV)
 - 🔴 Atendimento inicial ao politraumatizado (ABCDE)
-- 🔴 Choque
+- 🔴 Choque ✅
 - 🔴 Anafilaxia
 - 🔴 Intoxicações exógenas
 - 🔴 Emergências hipertensivas

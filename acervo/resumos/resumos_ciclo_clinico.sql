@@ -819,6 +819,1144 @@ b) Varfarina
 d) Trombólise de rotina
 e) Apenas observação
 > Na gestação, a HBPM é a escolha. Varfarina é teratogênica e DOACs não são recomendados.$rs$, true, true);
+delete from public.materials where kind = 'resumo' and title = 'Diabetes mellitus tipo 2';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Diabetes mellitus tipo 2', 'Ciclo Clínico › Endocrinologia e Metabologia', 'resumo', 'Diagnóstico, metas e escolha do tratamento conforme as comorbidades.', $rs$## Diagnóstico
+| Exame | Pré-diabetes | Diabetes |
+|---|---|---|
+| Glicemia de jejum | 100 a 125 mg/dL | ≥ 126 mg/dL |
+| HbA1c | 5,7 a 6,4% | ≥ 6,5% |
+| TOTG (2 h após 75 g) | 140 a 199 mg/dL | ≥ 200 mg/dL |
+| Glicemia ao acaso + sintomas | — | ≥ 200 mg/dL |
+
+- **Sem sintomas:** confirme com um **segundo exame alterado**, que pode ser o mesmo repetido ou outro.
+- **Glicemia de 1 hora no TOTG:** a SBD passou a aceitar esse critério. Confira os pontos de corte na diretriz vigente.
+- **Rastreamento:** adultos com sobrepeso e fator de risco, e todos a partir dos **35 anos** (ADA).
+
+![DM2: escolha do tratamento](img/resumos/diabetes-mellitus-tipo-2.svg)
+
+## Tratamento
+- **Estilo de vida:** dieta, atividade física, perda de peso e cessação do tabagismo.
+- **Metformina:** primeira linha na maioria.
+  - Efeitos adversos: gastrointestinais e deficiência de **vitamina B12**.
+  - **Suspender se TFG < 30**; reduzir a dose entre 30 e 45.
+- **Proteção cardiorrenal (ADA e SBD):** use **iSGLT2** (dapagliflozina, empagliflozina) ou **aGLP-1** (semaglutida, liraglutida, dulaglutida) **independentemente da HbA1c** quando houver:
+  - doença cardiovascular aterosclerótica;
+  - insuficiência cardíaca (iSGLT2);
+  - doença renal crônica (iSGLT2; aGLP-1 como alternativa ou associação).
+- **Obesidade:** aGLP-1 ou agonista duplo GIP/GLP-1 (tirzepatida) têm grande efeito no peso.
+- **Insulina:** considerar quando:
+  - **HbA1c ≥ 10%** ou glicemia ≥ 300 mg/dL com sintomas;
+  - **catabolismo** (perda de peso, cetose);
+  - falha das outras classes.
+  Geralmente começa com **insulina basal** à noite (ex.: 10 UI ou 0,1 a 0,2 UI/kg) e ajuste pela glicemia de jejum.
+
+### Classes e o que cai
+| Classe | Ponto-chave |
+|---|---|
+| Sulfonilureias | Baratas; risco de **hipoglicemia** e ganho de peso |
+| iSGLT2 | Infecção genital, risco de **cetoacidose euglicêmica**; protegem coração e rim |
+| aGLP-1 | Náusea; perda de peso; evitar se houver história pessoal ou familiar de carcinoma medular de tireoide ou NEM 2 |
+| Pioglitazona | Retenção hídrica; **contraindicada na IC** |
+| iDPP-4 | Neutros no peso; saxagliptina associada a internação por IC |
+
+## Metas e acompanhamento
+- **HbA1c < 7%** para a maioria, individualizando (metas menos rígidas em idosos frágeis ou com hipoglicemias).
+- **PA < 130/80** e LDL conforme o risco (estatina para a maioria dos diabéticos de 40 a 75 anos).
+- **Rastreio anual das complicações:**
+  - fundo de olho;
+  - TFG e relação albumina/creatinina;
+  - exame dos pés com monofilamento.
+
+## ⚠️ Pegadinhas
+- **Metformina e contraste iodado:** suspenda em TFG reduzida ou em risco de lesão renal aguda, conforme o protocolo.
+- **Cetoacidose em usuário de iSGLT2** pode ocorrer com **glicemia quase normal**.
+- **HbA1c não é confiável** em anemias, hemoglobinopatias, gestação e DRC avançada.
+
+## 🎯 Como cai na prova
+Diabético de 60 anos com infarto prévio, HbA1c de 7,2% e em uso de metformina. Resposta: **associar iSGLT2 ou aGLP-1 com benefício cardiovascular**, mesmo com HbA1c perto da meta.
+
+## 📚 Referências
+- American Diabetes Association. Standards of Care in Diabetes — 2026 e 2027. Diabetes Care (suplemento anual).
+- Diretriz da Sociedade Brasileira de Diabetes (edição vigente, diretriz.diabetes.org.br).$rs$, false, true);
+delete from public.materials where kind = 'flashcards' and title = 'Flashcards: Diabetes mellitus tipo 2';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Flashcards: Diabetes mellitus tipo 2', 'Ciclo Clínico › Endocrinologia e Metabologia', 'flashcards', 'Revisão rápida de diabetes mellitus tipo 2.', $rs$# Diabetes mellitus tipo 2
+Glicemia de jejum diagnóstica de DM :: ≥ 126 mg/dL
+HbA1c diagnóstica de DM :: ≥ 6,5%
+TOTG de 2 h diagnóstico de DM :: ≥ 200 mg/dL
+Faixa de pré-diabetes na HbA1c :: 5,7 a 6,4%
+Primeira linha no DM2 (maioria) :: Metformina + estilo de vida
+Metformina: quando suspender :: TFG < 30 mL/min
+DM2 com infarto prévio: o que associar :: iSGLT2 ou aGLP-1 com benefício cardiovascular
+DM2 com IC: classe preferida :: iSGLT2
+Efeito adverso grave e raro do iSGLT2 :: Cetoacidose euglicêmica
+Antidiabético contraindicado na IC :: Pioglitazona
+Meta geral de HbA1c :: < 7%
+Quando considerar insulina no DM2 :: HbA1c ≥ 10%, glicemia ≥ 300 com sintomas ou catabolismo$rs$, true, true);
+delete from public.materials where kind = 'questoes' and title = 'Questões: Diabetes mellitus tipo 2';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Questões: Diabetes mellitus tipo 2', 'Ciclo Clínico › Endocrinologia e Metabologia', 'questoes', 'Questões comentadas de diabetes mellitus tipo 2.', $rs$# Diabetes mellitus tipo 2
+1. Mulher de 52 anos, assintomática, tem glicemia de jejum de 132 mg/dL. Qual é a conduta diagnóstica?
+a) Diagnosticar DM e iniciar insulina
+*b) Confirmar com um segundo exame (repetir a glicemia ou dosar HbA1c)
+c) Diagnosticar pré-diabetes
+d) Nenhuma, o valor é normal
+e) Pedir apenas peptídeo C
+> Em assintomáticos, o diagnóstico exige dois resultados alterados, no mesmo exame repetido ou em exames diferentes.
+
+2. Homem de 63 anos com DM2, IC com FEVE de 35% e HbA1c de 7,6%, em uso de metformina. Qual medicamento traz benefício adicional na IC?
+a) Glibenclamida
+b) Pioglitazona
+*c) Dapagliflozina
+d) Saxagliptina
+e) Insulina NPH
+> O iSGLT2 reduz hospitalização por IC e mortalidade cardiovascular.
+> A pioglitazona é contraindicada na IC, e a saxagliptina foi associada a internação por IC.
+
+3. Paciente com DM2, glicemias acima de 350 mg/dL, poliúria, perda de 6 kg e HbA1c de 12%. Qual é a melhor conduta?
+a) Apenas metformina
+b) Apenas dieta por 3 meses
+*c) Iniciar insulina, além das outras medidas
+d) Sulfonilureia isolada
+e) Acarbose
+> HbA1c muito elevada com sintomas e catabolismo indica insulinoterapia.$rs$, true, true);
+delete from public.materials where kind = 'resumo' and title = 'Cetoacidose diabética e estado hiperosmolar';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Cetoacidose diabética e estado hiperosmolar', 'Ciclo Clínico › Endocrinologia e Metabologia', 'resumo', 'Critérios, hidratação, potássio e insulina: a ordem que salva.', $rs$## Critérios (adulto)
+| | Cetoacidose (CAD) | Estado hiperosmolar (EHH) |
+|---|---|---|
+| Glicemia | ≥ 200 mg/dL ou diabetes conhecido* | > 600 mg/dL |
+| pH | < 7,3 | > 7,3 |
+| HCO₃⁻ | < 18 mEq/L | > 18 mEq/L |
+| Cetonas | Positivas (β-hidroxibutirato ≥ 3 mmol/L) | Ausentes ou discretas |
+| Osmolalidade | Variável | > 300 a 320 mOsm/kg |
+| Perfil típico | Jovem com DM1, instalação rápida | Idoso com DM2, instalação lenta, mais desidratado |
+
+*O consenso de 2024 incluiu a **cetoacidose euglicêmica**, como a associada ao iSGLT2.
+
+## Gatilhos
+- **Infecção:** o mais comum.
+- Omissão de insulina.
+- Abertura do quadro de DM1.
+- Infarto, AVC, pancreatite.
+- Drogas: corticoide e iSGLT2.
+
+![Cetoacidose: ordem do tratamento](img/resumos/cetoacidose-diabetica-e-estado-hiperosmolar.svg)
+
+## Tratamento em detalhe
+1. **Volume:** cristaloide isotônico na 1ª hora e depois conforme a volemia e o sódio corrigido.
+2. **Potássio:** a insulina leva o K para dentro da célula e pode causar **hipocalemia fatal**.
+   - Com K < 3,3, **reponha antes** de iniciar a insulina.
+3. **Insulina regular IV:** infusão contínua.
+   - Quando a glicemia cair abaixo de cerca de 250 mg/dL (CAD), **acrescente glicose** e reduza a infusão.
+   - **Não suspenda a insulina** enquanto a cetose não resolver.
+4. **Bicarbonato:** **não é rotina**. Fica reservado para acidose extrema (pH < 7,0 no consenso de 2024).
+5. **Resolução da CAD:** pH ≥ 7,3, HCO₃⁻ ≥ 18 e cetonemia < 0,6 mmol/L.
+   - Transição para insulina subcutânea: dê a basal **1 a 2 h antes** de desligar a bomba.
+6. **Ânion gap:** costuma estar **elevado**. Acompanhe a queda junto com a cetonemia.
+
+## ⚠️ Pegadinhas
+- **Sódio corrigido:** some cerca de **1,6 mEq/L para cada 100 mg/dL** de glicose acima de 100. Algumas referências usam 2,4.
+- **Dor abdominal** é comum na CAD e pode ser só da acidose. Investigue se não melhorar.
+- **Criança com CAD:** risco de **edema cerebral**. Hidratação mais cautelosa, sem bolus de insulina. Sinais: cefaleia, bradicardia, rebaixamento.
+- **No EHH**, a prioridade é a **hidratação**. A queda da glicemia deve ser gradual.
+
+## 🎯 Como cai na prova
+CAD com K = 3,0 mEq/L. A pergunta é o que fazer antes da insulina. Resposta: **repor potássio**.
+
+## 📚 Referências
+- Umpierrez GE et al. Hyperglycemic crises in adults with diabetes: a consensus report (ADA, EASD, JBDS, AACE, DTS). Diabetes Care, 2024. Conferir doses no texto oficial.
+- Diretriz da Sociedade Brasileira de Diabetes, capítulo de complicações agudas (edição vigente).$rs$, false, true);
+delete from public.materials where kind = 'flashcards' and title = 'Flashcards: Cetoacidose diabética e estado hiperosmolar';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Flashcards: Cetoacidose diabética e estado hiperosmolar', 'Ciclo Clínico › Endocrinologia e Metabologia', 'flashcards', 'Revisão rápida de cetoacidose diabética e estado hiperosmolar.', $rs$# Cetoacidose diabética e estado hiperosmolar
+Critérios de CAD (pH e HCO₃⁻) :: pH < 7,3 e HCO₃⁻ < 18 mEq/L
+Glicemia típica do estado hiperosmolar :: > 600 mg/dL
+Primeiro passo no tratamento da CAD :: Hidratação com cristaloide isotônico
+K < 3,3 na CAD :: Repor potássio e adiar a insulina
+K > 5,2 na CAD :: Não repor; dosar a cada 2 h
+Quando acrescentar glicose ao soro na CAD :: Glicemia abaixo de cerca de 250 mg/dL
+Bicarbonato na CAD :: Não é rotina; só em acidose extrema (pH < 7,0)
+Gatilho mais comum da CAD :: Infecção
+Complicação temida da CAD na criança :: Edema cerebral
+Droga associada à cetoacidose euglicêmica :: iSGLT2$rs$, true, true);
+delete from public.materials where kind = 'questoes' and title = 'Questões: Cetoacidose diabética e estado hiperosmolar';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Questões: Cetoacidose diabética e estado hiperosmolar', 'Ciclo Clínico › Endocrinologia e Metabologia', 'questoes', 'Questões comentadas de cetoacidose diabética e estado hiperosmolar.', $rs$# Cetoacidose diabética e estado hiperosmolar
+1. Jovem com DM1 chega com vômitos e taquipneia. Glicemia 480, pH 7,12, HCO₃⁻ 8, cetonas positivas e K 3,0 mEq/L. Após iniciar soro fisiológico, qual é o próximo passo?
+a) Insulina regular 0,1 UI/kg em bolus imediatamente
+*b) Repor potássio e adiar a insulina até K ≥ 3,3
+c) Bicarbonato de sódio
+d) Glicose 5% imediatamente
+e) Furosemida
+> A insulina leva o potássio para dentro da célula. Com K < 3,3, o risco de arritmia fatal obriga a repor antes.
+
+2. Sobre o estado hiperosmolar hiperglicêmico, é correto afirmar:
+a) É típico de jovens com DM1 e pH muito baixo
+*b) Cursa com glicemia muito alta, hiperosmolaridade e desidratação intensa, sem cetoacidose importante
+c) O tratamento inicial é bicarbonato
+d) A glicemia deve cair o mais rápido possível
+e) Não exige hidratação
+> No EHH predominam a desidratação e a hiperosmolaridade, geralmente em idosos com DM2.
+
+3. Na CAD, quando a glicemia chega a 230 mg/dL e o pH ainda é 7,20, a conduta é:
+a) Suspender a insulina
+*b) Manter a insulina (em taxa menor) e acrescentar glicose ao soro
+c) Aumentar a insulina
+d) Dar alta com insulina subcutânea
+e) Iniciar bicarbonato
+> A insulina é mantida até a cetoacidose resolver. A glicose no soro evita a hipoglicemia.$rs$, true, true);
+delete from public.materials where kind = 'resumo' and title = 'Hipotireoidismo e hipertireoidismo';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Hipotireoidismo e hipertireoidismo', 'Ciclo Clínico › Endocrinologia e Metabologia', 'resumo', 'TSH como ponto de partida, causas principais e tratamento.', $rs$## Comece pelo TSH
+O TSH é o melhor exame inicial para a **disfunção primária**. O T4 livre confirma e classifica.
+
+![Tireoide: como ler TSH e T4 livre](img/resumos/hipotireoidismo-e-hipertireoidismo.svg)
+
+## Hipotireoidismo
+- **Causa mais comum (em áreas com iodo suficiente):** tireoidite de **Hashimoto**, com **anti-TPO** positivo.
+- **Quadro:** cansaço, frio, ganho de peso, constipação, pele seca, bradicardia, hiporreflexia e alteração menstrual.
+- **Laboratório:** pode haver hipercolesterolemia, anemia, hiponatremia e CK elevada.
+- **Tratamento: levotiroxina.**
+  - Dose plena de cerca de **1,6 µg/kg/dia** em adultos jovens.
+  - Em **idosos e coronariopatas**, comece com **12,5 a 25 µg** e aumente devagar.
+  - Tome **em jejum**, 30 a 60 min antes do café, longe de cálcio, ferro e omeprazol.
+  - Reavalie o TSH em **6 a 8 semanas**.
+- **Gestação:** costuma exigir **aumento de cerca de 25 a 30%** da dose logo no início.
+- **Subclínico (TSH alto com T4L normal):** trate se TSH ≥ 10, na gestação ou se houver desejo de engravidar. Nos demais casos, individualize.
+- **Coma mixedematoso:**
+  - quadro: hipotermia, rebaixamento, bradicardia e hiponatremia;
+  - tratamento: levotiroxina IV e **hidrocortisona** (até afastar insuficiência adrenal).
+
+## Hipertireoidismo
+| Causa | Pistas | Captação do iodo radioativo |
+|---|---|---|
+| Doença de Graves | Bócio difuso, **oftalmopatia**, dermopatia, **TRAb** positivo | Alta e difusa |
+| Bócio multinodular tóxico | Idoso, nódulos | Alta e heterogênea |
+| Adenoma tóxico (Plummer) | Nódulo único "quente" | Alta no nódulo |
+| Tireoidite subaguda (de Quervain) | **Dor** na tireoide, pós-viral, VHS alto | **Baixa** |
+| Tireoidite pós-parto ou silenciosa | Indolor, transitória | **Baixa** |
+
+### Tratamento
+- **Betabloqueador** para os sintomas adrenérgicos, em quase todos.
+- **Antitireoidianos:**
+  - **metimazol** é o preferido;
+  - **propiltiouracil (PTU)** no **1º trimestre da gestação** e na **crise tireotóxica**.
+  - Efeito grave: **agranulocitose**. Febre ou dor de garganta obrigam a fazer hemograma e suspender.
+- **Iodo radioativo:** contraindicado na gestação e na amamentação. Pode piorar a oftalmopatia.
+- **Cirurgia:** bócios grandes, suspeita de câncer, oftalmopatia grave e gestantes que não toleram a medicação.
+- **Tireoidites com captação baixa:** **não use antitireoidiano**. Trate com betabloqueador (e anti-inflamatório na subaguda).
+
+### Crise tireotóxica
+- **Quadro:** febre alta, taquiarritmia, agitação e disfunção de órgãos.
+- **Tratamento:**
+  - PTU;
+  - **iodo só 1 h depois** do antitireoidiano;
+  - corticoide;
+  - betabloqueador;
+  - suporte.
+
+## ⚠️ Pegadinhas
+- Na **tireoidite**, o hormônio "vaza" da glândula inflamada. Antitireoidiano **não funciona**.
+- **Hipotireoidismo central:** o TSH pode ser normal. Siga pelo **T4 livre**.
+- **Amiodarona** pode causar hipo ou hipertireoidismo.
+
+## 🎯 Como cai na prova
+Mulher com hipertireoidismo, dor cervical após gripe e VHS elevado. Resposta:
+- **tireoidite subaguda**;
+- captação baixa;
+- tratamento com **AINE e betabloqueador**, sem metimazol.
+
+## 📚 Referências
+- American Thyroid Association. Guidelines for the diagnosis and management of hyperthyroidism and other causes of thyrotoxicosis, 2016.
+- Jonklaas J et al. Guidelines for the treatment of hypothyroidism (ATA). Thyroid, 2014.
+- Consensos da SBEM (conferir atualizações vigentes).$rs$, false, true);
+delete from public.materials where kind = 'flashcards' and title = 'Flashcards: Hipotireoidismo e hipertireoidismo';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Flashcards: Hipotireoidismo e hipertireoidismo', 'Ciclo Clínico › Endocrinologia e Metabologia', 'flashcards', 'Revisão rápida de hipotireoidismo e hipertireoidismo.', $rs$# Hipotireoidismo e hipertireoidismo
+Melhor exame inicial para disfunção tireoidiana primária :: TSH
+Causa mais comum de hipotireoidismo :: Tireoidite de Hashimoto (anti-TPO)
+Dose plena de levotiroxina (adulto jovem) :: Cerca de 1,6 µg/kg/dia
+Levotiroxina em idoso coronariopata :: Começar com 12,5 a 25 µg e subir devagar
+Quando tratar hipotireoidismo subclínico :: TSH ≥ 10, gestação ou desejo de gestar
+Anticorpo típico da doença de Graves :: TRAb (anticorpo antirreceptor de TSH)
+Antitireoidiano no 1º trimestre da gestação :: Propiltiouracil
+Efeito adverso grave dos antitireoidianos :: Agranulocitose
+Captação baixa com hipertireoidismo e dor cervical :: Tireoidite subaguda (de Quervain)
+Na crise tireotóxica, quando dar iodo :: 1 h após o antitireoidiano$rs$, true, true);
+delete from public.materials where kind = 'questoes' and title = 'Questões: Hipotireoidismo e hipertireoidismo';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Questões: Hipotireoidismo e hipertireoidismo', 'Ciclo Clínico › Endocrinologia e Metabologia', 'questoes', 'Questões comentadas de hipotireoidismo e hipertireoidismo.', $rs$# Hipotireoidismo e hipertireoidismo
+1. Mulher de 34 anos com palpitação, perda de peso, exoftalmia e bócio difuso. TSH suprimido e T4L elevado. Qual é o diagnóstico mais provável?
+*a) Doença de Graves
+b) Tireoidite de Hashimoto
+c) Adenoma tóxico
+d) Tireoidite subaguda
+e) Hipotireoidismo central
+> Bócio difuso com oftalmopatia é típico de Graves, doença autoimune com TRAb positivo.
+
+2. Paciente em uso de metimazol apresenta febre de 38,8 °C e dor de garganta. Qual é a conduta?
+a) Manter a dose e prescrever antitérmico
+*b) Suspender o metimazol e solicitar hemograma com urgência
+c) Dobrar a dose
+d) Trocar por iodo radioativo no mesmo dia
+e) Iniciar corticoide
+> Febre e odinofagia em usuário de antitireoidiano sugerem agranulocitose até prova em contrário.
+
+3. Mulher de 70 anos, coronariopata, com hipotireoidismo primário recém-diagnosticado (TSH 38). Como iniciar a levotiroxina?
+a) Dose plena de 1,6 µg/kg/dia
+*b) Dose baixa (12,5 a 25 µg/dia), com aumentos lentos
+c) Não tratar, pois é idosa
+d) Iniciar T3 isolado
+e) Levotiroxina IV
+> Em idosos e coronariopatas, a reposição rápida pode precipitar isquemia. Comece com dose baixa.$rs$, true, true);
+delete from public.materials where kind = 'resumo' and title = 'Lesão renal aguda';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Lesão renal aguda', 'Ciclo Clínico › Nefrologia', 'resumo', 'Critérios KDIGO, pré-renal × renal × pós-renal e indicações de diálise.', $rs$## Definição (KDIGO)
+Há LRA se houver **qualquer um** destes critérios:
+- aumento da creatinina **≥ 0,3 mg/dL em 48 h**;
+- aumento **≥ 1,5 vez o basal** em 7 dias;
+- diurese **< 0,5 mL/kg/h por 6 h**.
+
+| Estágio | Creatinina | Diurese |
+|---|---|---|
+| 1 | 1,5 a 1,9 × basal ou ↑ ≥ 0,3 | < 0,5 mL/kg/h por 6 a 12 h |
+| 2 | 2,0 a 2,9 × basal | < 0,5 mL/kg/h por ≥ 12 h |
+| 3 | ≥ 3,0 × basal, ou ≥ 4,0 mg/dL, ou início de diálise | < 0,3 mL/kg/h por ≥ 24 h ou anúria ≥ 12 h |
+
+![LRA: onde está o problema?](img/resumos/lesao-renal-aguda.svg)
+
+## Abordagem
+1. **Volemia e hemodinâmica:** o paciente está desidratado, congesto ou em choque?
+2. **Remédios:** suspenda os nefrotóxicos e ajuste as doses.
+   - Nefrotóxicos: AINE, aminoglicosídeo, vancomicina, contraste.
+   - Em contexto de LRA, avalie também IECA, BRA e diurético.
+3. **Urina tipo 1 e sedimento:**
+   - **cilindros hemáticos** sugerem glomerulonefrite;
+   - **cilindros leucocitários** sugerem nefrite intersticial ou pielonefrite.
+4. **Ultrassom de vias urinárias:** afasta obstrução.
+5. **Índices urinários:** FENa e FEureia ajudam a separar pré-renal de NTA.
+
+## Indicações de diálise de urgência ("AEIOU")
+- **A**cidose metabólica grave refratária.
+- **E**letrólitos: **hipercalemia** refratária.
+- **I**ntoxicação dialisável (lítio, metanol, etilenoglicol, salicilato).
+- **O**verload: **hipervolemia** refratária, como edema agudo de pulmão que não responde a diurético.
+- **U**remia sintomática: **pericardite**, encefalopatia, sangramento.
+
+## ⚠️ Pegadinhas
+- **FENa engana em quem usa diurético.** Use a **FEureia** (< 35% sugere pré-renal).
+- **Rabdomiólise:** urina com sangue na fita e poucas hemácias no sedimento (mioglobina), com CK muito alta. Tratamento: **volume vigoroso**.
+- **Nefropatia por contraste:** a prevenção é **hidratação** em quem tem risco. N-acetilcisteína não tem benefício consistente.
+- **Sonda vesical:** resolve só a obstrução baixa. Cálculo ureteral bilateral exige desobstrução alta.
+
+## 🎯 Como cai na prova
+Idoso com HPB, oligúria e bexiga palpável. Resposta:
+- **pós-renal**;
+- sondagem vesical;
+- ultrassom.
+
+## 📚 Referências
+- KDIGO Clinical Practice Guideline for Acute Kidney Injury. Kidney Int Suppl, 2012 (conferir atualização em andamento).$rs$, false, true);
+delete from public.materials where kind = 'flashcards' and title = 'Flashcards: Lesão renal aguda';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Flashcards: Lesão renal aguda', 'Ciclo Clínico › Nefrologia', 'flashcards', 'Revisão rápida de lesão renal aguda.', $rs$# Lesão renal aguda
+Critério KDIGO de LRA pela creatinina em 48 h :: Aumento ≥ 0,3 mg/dL
+Critério KDIGO pela diurese :: < 0,5 mL/kg/h por 6 h
+FENa do pré-renal :: < 1%
+FENa na necrose tubular aguda :: > 2%
+Índice urinário em quem usa diurético :: FEureia (< 35% sugere pré-renal)
+Cilindros da NTA :: Granulosos "marrom-barrento"
+Cilindros hemáticos sugerem :: Glomerulonefrite
+Indicações de diálise de urgência (AEIOU) :: Acidose, eletrólitos (K), intoxicação, hipervolemia, uremia
+Prevenção da nefropatia por contraste :: Hidratação em pacientes de risco
+Urina com sangue na fita e sedimento sem hemácias :: Mioglobinúria (rabdomiólise)$rs$, true, true);
+delete from public.materials where kind = 'questoes' and title = 'Questões: Lesão renal aguda';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Questões: Lesão renal aguda', 'Ciclo Clínico › Nefrologia', 'questoes', 'Questões comentadas de lesão renal aguda.', $rs$# Lesão renal aguda
+1. Idoso com diarreia há 3 dias, creatinina de 2,4 mg/dL (basal 1,0), ureia elevada, urina concentrada e FENa de 0,5%. Qual é o tipo de LRA e a conduta?
+*a) Pré-renal: reposição volêmica
+b) NTA: diálise imediata
+c) Pós-renal: nefrostomia
+d) Glomerulonefrite: corticoide
+e) Nefrite intersticial: suspender antibiótico
+> Perda de volume com FENa < 1% e urina concentrada indica pré-renal, que costuma reverter com volume.
+
+2. Paciente com LRA tem K de 7,2 mEq/L refratário ao tratamento clínico, pH 7,08 e oligúria. Qual é a conduta?
+a) Apenas furosemida em dose alta
+*b) Diálise de urgência
+c) Bicarbonato e alta
+d) Aguardar 24 h
+e) Restrição hídrica isolada
+> Hipercalemia e acidose refratárias são indicações de diálise de urgência.
+
+3. Homem de 72 anos com dificuldade para urinar, anúria há 12 h, dor suprapúbica e globo vesical palpável. Qual é a conduta inicial?
+a) Hidratação vigorosa
+*b) Sondagem vesical de alívio
+c) Diurético de alça
+d) Biópsia renal
+e) Diálise imediata
+> É LRA pós-renal por obstrução infravesical (provavelmente HPB). A desobstrução é a prioridade.$rs$, true, true);
+delete from public.materials where kind = 'resumo' and title = 'Doença renal crônica';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Doença renal crônica', 'Ciclo Clínico › Nefrologia', 'resumo', 'Estadiamento por TFG e albuminúria, proteção renal e complicações.', $rs$## Definição
+Alteração da **estrutura ou da função renal por mais de 3 meses**, com implicação para a saúde. Por exemplo:
+- TFG < 60 mL/min/1,73 m²;
+- albuminúria ≥ 30 mg/g;
+- alterações no sedimento ou na imagem.
+
+- **Causas principais:** **diabetes** e **hipertensão**.
+- **Estimativa da TFG:** **CKD-EPI 2021** (sem fator de raça). A cistatina C ajuda em casos duvidosos.
+
+![DRC: estadiamento KDIGO](img/resumos/doenca-renal-cronica.svg)
+
+## Tratamento para frear a progressão
+- **PA:** meta rígida conforme a tolerância (KDIGO sugere PAS < 120 quando tolerado; diretrizes brasileiras usam < 130/80).
+- **IECA ou BRA** na dose máxima tolerada se houver **albuminúria**. Creatinina que sobe até **30%** é aceitável.
+- **iSGLT2:** a KDIGO 2024 recomenda para a maioria dos pacientes com DRC e TFG ≥ 20.
+- **Finerenona:** no DM2 com albuminúria, apesar de IECA ou BRA.
+- **Estatina** e controle glicêmico.
+- **Evite AINE e contraste desnecessário**, e ajuste as doses dos medicamentos.
+
+## Complicações e o que fazer
+| Complicação | Conduta |
+|---|---|
+| Anemia (falta de eritropoetina) | Repor ferro primeiro; depois agente estimulador da eritropoese |
+| Distúrbio mineral e ósseo | Fósforo alto, PTH alto, vitamina D baixa: dieta, quelantes, vitamina D |
+| Acidose metabólica | Bicarbonato oral se HCO₃⁻ < 18 (ou conforme a diretriz) |
+| Hipercalemia | Dieta, revisar remédios, quelantes de potássio |
+| Hipervolemia | Restrição de sal e diurético |
+
+## Terapia renal substitutiva
+- **Encaminhe ao nefrologista** com TFG < 30, albuminúria A3 ou progressão rápida.
+- **Prepare a fístula arteriovenosa com antecedência**, com TFG próxima de 15 a 20.
+- **Diálise:** indicada por **sintomas ou complicações refratárias** (em geral com TFG < 10 a 15), não por um número isolado.
+- **Opções:** hemodiálise, diálise peritoneal e **transplante**. O transplante é o melhor para quem pode.
+
+## ⚠️ Pegadinhas
+- **Metformina:** suspender com TFG < 30.
+- **Gadolínio** na DRC avançada: risco de fibrose nefrogênica sistêmica.
+- **Rins pequenos no ultrassom** sugerem cronicidade. Exceções com rins normais ou grandes: diabetes, amiloidose e doença policística.
+
+## 🎯 Como cai na prova
+Diabético com TFG de 50 e albuminúria de 400 mg/g. Classificação **G3a A3**. Resposta:
+- IECA ou BRA;
+- iSGLT2;
+- considerar finerenona.
+
+## 📚 Referências
+- KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int, 2024.$rs$, false, true);
+delete from public.materials where kind = 'flashcards' and title = 'Flashcards: Doença renal crônica';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Flashcards: Doença renal crônica', 'Ciclo Clínico › Nefrologia', 'flashcards', 'Revisão rápida de doença renal crônica.', $rs$# Doença renal crônica
+Definição de DRC :: Alteração renal estrutural ou funcional por mais de 3 meses
+Equação recomendada para TFG :: CKD-EPI 2021, sem fator de raça
+Estágio G3b :: TFG de 30 a 44
+Albuminúria A3 :: > 300 mg/g
+Causas principais de DRC :: Diabetes e hipertensão
+Aumento aceitável da creatinina após IECA/BRA :: Até 30%
+iSGLT2 na DRC (KDIGO 2024) :: Para a maioria com TFG ≥ 20
+Primeiro passo na anemia da DRC :: Repor ferro e depois agente estimulador da eritropoese
+Quando encaminhar ao nefrologista :: TFG < 30, albuminúria A3 ou progressão rápida
+Melhor terapia renal substitutiva para quem pode :: Transplante renal$rs$, true, true);
+delete from public.materials where kind = 'questoes' and title = 'Questões: Doença renal crônica';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Questões: Doença renal crônica', 'Ciclo Clínico › Nefrologia', 'questoes', 'Questões comentadas de doença renal crônica.', $rs$# Doença renal crônica
+1. Diabético de 58 anos com TFG de 52 mL/min e relação albumina/creatinina de 420 mg/g, em uso de losartana em dose máxima. O que acrescentar para proteção renal?
+a) AINE para dor lombar
+*b) Inibidor de SGLT2
+c) Enalapril junto com a losartana
+d) Espironolactona em dose alta sem monitorização
+e) Nada, pois a TFG é > 30
+> O iSGLT2 reduz a progressão da DRC. IECA com BRA não deve ser associado.
+
+2. Após iniciar IECA, a creatinina de um paciente com DRC passou de 1,8 para 2,1 mg/dL (17%), com K de 4,8. Qual é a conduta?
+*a) Manter o IECA e monitorar
+b) Suspender o IECA definitivamente
+c) Iniciar diálise
+d) Trocar por AINE
+e) Associar BRA
+> Aumento de até 30% da creatinina é esperado pela redução da pressão intraglomerular e não indica suspensão.
+
+3. Qual é a causa da anemia na DRC e o primeiro passo do tratamento?
+a) Hemólise; corticoide
+*b) Deficiência de eritropoetina; corrigir a reserva de ferro antes do agente estimulador
+c) Deficiência de B12; vitamina B12 IM
+d) Sangramento oculto; colonoscopia em todos
+e) Aplasia; transplante de medula
+> A anemia da DRC decorre principalmente da menor produção de eritropoetina.$rs$, true, true);
+delete from public.materials where kind = 'resumo' and title = 'Distúrbios do sódio e do potássio';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Distúrbios do sódio e do potássio', 'Ciclo Clínico › Nefrologia', 'resumo', 'Hiponatremia e hipercalemia: classificação, urgência e velocidade de correção.', $rs$## Hiponatremia (Na < 135 mEq/L)
+### Passo a passo
+1. **Osmolalidade sérica:**
+   - **normal** (pseudo-hiponatremia por lipídeos ou proteínas);
+   - **alta** (hiperglicemia, manitol);
+   - **baixa:** é a hiponatremia verdadeira (hipotônica).
+2. **Osmolalidade urinária:**
+   - **< 100 mOsm/kg:** o rim está diluindo. Causas: polidipsia primária, dieta pobre em solutos ("potomania").
+   - **> 100 mOsm/kg:** há ação de ADH.
+3. **Volemia e sódio urinário:**
+   - **Hipovolêmica:**
+     - Na urinário < 20: perdas extrarrenais (vômitos, diarreia);
+     - Na urinário > 20: perda renal (diurético, insuficiência adrenal).
+   - **Euvolêmica:** **SIADH**, hipotireoidismo, insuficiência adrenal (déficit de cortisol).
+   - **Hipervolêmica:** **IC, cirrose, síndrome nefrótica.**
+
+### Tratamento
+- **Sintomas graves** (convulsão, rebaixamento, vômitos):
+  - **salina hipertônica 3%** em bolus (ex.: 150 mL em 20 min, repetir se preciso);
+  - objetivo inicial: **subir 4 a 6 mEq/L**.
+- **Limite de correção: não subir mais que 8 a 10 mEq/L em 24 h** (8 nos pacientes de risco).
+  - Risco de **síndrome de desmielinização osmótica**.
+  - Pacientes de risco: alcoolistas, desnutridos, hipocalêmicos e hepatopatas.
+- **SIADH:**
+  - **restrição hídrica**;
+  - trate a causa (pulmão, SNC, drogas como ISRS e carbamazepina, dor, pós-operatório);
+  - opções: ureia oral e tolvaptana.
+- **Hipovolêmica:** soro fisiológico. **Hipervolêmica:** restrição e diurético de alça.
+
+## Hipercalemia (K > 5,5 mEq/L)
+- **Causas:**
+  - DRC e LRA;
+  - drogas (IECA, BRA, espironolactona, AINE, trimetoprima, heparina);
+  - insuficiência adrenal;
+  - acidose;
+  - rabdomiólise e lise tumoral.
+- **ECG, em ordem de gravidade:**
+  1. onda T apiculada;
+  2. PR longo e perda da onda P;
+  3. QRS largo;
+  4. onda sinusoidal;
+  5. FV ou assistolia.
+
+![Hipercalemia: tratamento em 3 tempos](img/resumos/disturbios-do-sodio-e-do-potassio.svg)
+
+- **Gluconato de cálcio 10%:** age em minutos e **não baixa o potássio**, só protege o coração. Repita se o ECG não melhorar.
+- **Insulina regular + glicose:** o efeito aparece em 15 a 30 min. Monitore a glicemia.
+
+## Hipocalemia (K < 3,5)
+- **Causas:** perdas digestivas, diuréticos, alcalose, insulina e hipomagnesemia.
+- **ECG:** onda U, achatamento de T e arritmias.
+- **Tratamento:**
+  - reponha por via oral se possível;
+  - IV com limite de velocidade (em geral até 10 a 20 mEq/h, conforme o acesso e a monitorização);
+  - **corrija o magnésio**, senão o potássio não sobe.
+
+## ⚠️ Pegadinhas
+- **Pseudo-hipercalemia:** hemólise na coleta, leucocitose ou plaquetose extremas. **Repita o exame** se não combinar com o quadro.
+- **Hiperglicemia "dilui" o sódio.** Corrija: cerca de +1,6 a 2,4 para cada 100 mg/dL de glicose acima de 100.
+- **Corrigir hiponatremia crônica rápido demais** é erro grave de prova e de plantão.
+
+## 🎯 Como cai na prova
+- **Pós-operatório com Na de 118 e convulsão:** salina 3% em bolus, subindo 4 a 6 mEq/L, com limite de 8 a 10 em 24 h.
+- **K de 7,5 com QRS largo:** **gluconato de cálcio primeiro**.
+
+## 📚 Referências
+- Spasovski G et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia (ESE/ESICM/ERBP). Eur J Endocrinol, 2014.
+- KDIGO Controversies Conference on potassium management (2020) e protocolos institucionais (conferir doses do serviço).$rs$, false, true);
+delete from public.materials where kind = 'flashcards' and title = 'Flashcards: Distúrbios do sódio e do potássio';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Flashcards: Distúrbios do sódio e do potássio', 'Ciclo Clínico › Nefrologia', 'flashcards', 'Revisão rápida de distúrbios do sódio e do potássio.', $rs$# Distúrbios do sódio e do potássio
+Primeiro passo na hiponatremia :: Medir a osmolalidade sérica
+Causas de hiponatremia hipervolêmica :: IC, cirrose e síndrome nefrótica
+Tratamento da hiponatremia com convulsão :: Salina 3% em bolus, subindo 4 a 6 mEq/L
+Limite de correção do sódio em 24 h :: 8 a 10 mEq/L (8 nos pacientes de risco)
+Complicação da correção rápida do sódio :: Síndrome de desmielinização osmótica
+Tratamento base da SIADH :: Restrição hídrica e tratar a causa
+Primeiro achado de hipercalemia no ECG :: Onda T apiculada
+Primeira droga na hipercalemia com ECG alterado :: Gluconato de cálcio IV
+Gluconato de cálcio baixa o potássio? :: Não, só estabiliza a membrana
+Hipocalemia que não corrige: pensar em :: Hipomagnesemia
+Onda U no ECG sugere :: Hipocalemia$rs$, true, true);
+delete from public.materials where kind = 'questoes' and title = 'Questões: Distúrbios do sódio e do potássio';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Questões: Distúrbios do sódio e do potássio', 'Ciclo Clínico › Nefrologia', 'questoes', 'Questões comentadas de distúrbios do sódio e do potássio.', $rs$# Distúrbios do sódio e do potássio
+1. Mulher de 45 anos no 2º dia de pós-operatório apresenta convulsão. Na = 116 mEq/L. Qual é a conduta inicial?
+a) Restrição hídrica isolada
+*b) Salina hipertônica 3% em bolus, buscando elevar o sódio em 4 a 6 mEq/L
+c) Soro fisiológico 0,9% a 250 mL/h até normalizar o sódio
+d) Tolvaptana oral
+e) Aguardar correção espontânea
+> Hiponatremia com sintomas graves pede salina 3% em bolus. O objetivo inicial é modesto, respeitando o limite de 24 h.
+
+2. Homem com DRC e K de 7,4 mEq/L, com QRS alargado no ECG. Qual é a primeira medida?
+a) Poliestirenossulfonato de cálcio oral
+b) Furosemida
+*c) Gluconato de cálcio intravenoso
+d) Diálise antes de qualquer medicação
+e) Repetir o exame em 24 h
+> Com alteração no ECG, a prioridade é proteger o miocárdio com cálcio IV. Depois, desloque e retire o potássio.
+
+3. Paciente com câncer de pulmão, euvolêmico, com Na de 126, osmolalidade sérica baixa, osmolalidade urinária de 480 mOsm/kg e Na urinário de 60. Qual é o diagnóstico mais provável?
+a) Polidipsia primária
+b) Desidratação por vômitos
+*c) SIADH
+d) Insuficiência cardíaca
+e) Pseudo-hiponatremia
+> Euvolemia, urina inapropriadamente concentrada e Na urinário alto em paciente com câncer de pulmão indicam SIADH.$rs$, true, true);
+delete from public.materials where kind = 'resumo' and title = 'Sepse e choque séptico';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Sepse e choque séptico', 'Ciclo Clínico › Infectologia', 'resumo', 'Sepse-3, pacote da primeira hora e o que mudou na Surviving Sepsis 2026.', $rs$## Definições (Sepse-3)
+- **Sepse:** disfunção orgânica ameaçadora à vida causada por resposta desregulada à infecção. Operacionalmente, **aumento ≥ 2 pontos no SOFA**.
+- **Choque séptico:** sepse que precisa de **vasopressor para manter PAM ≥ 65 mmHg**, com **lactato > 2 mmol/L** apesar de volume adequado.
+- **qSOFA (FR ≥ 22, confusão, PAS ≤ 100):** prevê pior desfecho. A Surviving Sepsis **não recomenda usá-lo isolado como triagem**.
+
+![Sepse: primeiras horas (adulto)](img/resumos/sepse-e-choque-septico.svg)
+
+## O que a Surviving Sepsis 2026 reforçou ou mudou
+- **Triagem:** prefira **NEWS/NEWS2, MEWS ou SIRS** ao qSOFA isolado.
+- **Antibiótico:**
+  - **imediato** (ideal ≤ 1 h) quando a sepse é provável ou definida, ou quando há choque;
+  - na sepse **possível sem choque**, faça uma investigação rápida e dê o antibiótico em **até 3 h** se a suspeita persistir.
+- **Volume:** pelo menos **30 mL/kg de cristaloide nas 3 primeiras horas** na hipoperfusão. Prefira **soluções balanceadas** e reavalie a resposta a volume.
+- **Vasopressor:**
+  - **noradrenalina** é a primeira escolha;
+  - pode começar por **acesso periférico**, sem esperar o acesso central;
+  - vasopressina é a segunda droga associada.
+- **Meta de PAM:**
+  - **65 mmHg**;
+  - em **≥ 65 anos**, a diretriz sugere **60 a 65 mmHg**.
+- **Controle do foco:** idealmente em **até 6 h** (drenar abscesso, retirar cateter infectado, operar).
+- **Antifúngico empírico:** **não de rotina**. Só com fatores de risco.
+- **Corticoide (hidrocortisona):** no choque com necessidade persistente de vasopressor (confira o critério exato no texto da diretriz).
+
+## Antibiótico empírico
+- **Cubra o foco provável** seguindo a **epidemiologia local**.
+- **Cobertura de MRSA ou de germe multirresistente:** só se houver risco.
+- **Descalone** com a cultura e reavalie a duração todos os dias.
+- **Procalcitonina:** pode ajudar a **suspender**, não a iniciar.
+
+## ⚠️ Pegadinhas
+- **Lactato alto sem hipotensão** também indica hipoperfusão e pede volume e reavaliação.
+- **A cultura não pode atrasar o antibiótico** no choque.
+- **Dopamina não é primeira escolha** (mais arritmias).
+- Sepse é **emergência tempo-dependente**, como infarto e AVC.
+
+## 🎯 Como cai na prova
+Idosa com pielonefrite, PA 80/40 e lactato 4,5. A prova pede a ordem:
+1. culturas;
+2. **antibiótico na 1ª hora**;
+3. cristaloide 30 mL/kg;
+4. noradrenalina se a PAM seguir < 65;
+5. ultrassom para afastar obstrução (foco).
+
+## 📚 Referências
+- Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026. Crit Care Med, 2026 (sccm.org).
+- Singer M et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA, 2016.$rs$, false, true);
+delete from public.materials where kind = 'flashcards' and title = 'Flashcards: Sepse e choque séptico';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Flashcards: Sepse e choque séptico', 'Ciclo Clínico › Infectologia', 'flashcards', 'Revisão rápida de sepse e choque séptico.', $rs$# Sepse e choque séptico
+Definição operacional de sepse (Sepse-3) :: Infecção com aumento ≥ 2 pontos no SOFA
+Definição de choque séptico :: Vasopressor para PAM ≥ 65 e lactato > 2 apesar de volume
+Triagem preferida pela SSC 2026 :: NEWS/NEWS2, MEWS ou SIRS, não o qSOFA isolado
+Tempo do antibiótico na sepse provável ou choque :: Imediato, idealmente ≤ 1 h
+Volume inicial na hipoperfusão :: ≥ 30 mL/kg de cristaloide nas 3 primeiras horas
+Vasopressor de primeira escolha :: Noradrenalina
+Pode iniciar noradrenalina em acesso periférico? :: Sim, sem atrasar por falta de acesso central
+Meta de PAM em ≥ 65 anos (SSC 2026) :: 60 a 65 mmHg
+Prazo ideal para controle do foco :: Até 6 h
+Antifúngico empírico de rotina na sepse? :: Não$rs$, true, true);
+delete from public.materials where kind = 'questoes' and title = 'Questões: Sepse e choque séptico';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Questões: Sepse e choque séptico', 'Ciclo Clínico › Infectologia', 'questoes', 'Questões comentadas de sepse e choque séptico.', $rs$# Sepse e choque séptico
+1. Homem de 67 anos com pneumonia, PA 78/42 mmHg e lactato 5 mmol/L. Após 30 mL/kg de cristaloide, mantém PAM de 55 mmHg. O acesso central só ficará pronto em 1 h. Qual é a conduta?
+a) Esperar o acesso central para iniciar vasopressor
+*b) Iniciar noradrenalina por acesso periférico calibroso
+c) Mais 60 mL/kg de volume antes de qualquer vasopressor
+d) Dopamina como primeira escolha
+e) Apenas corticoide
+> A SSC 2026 sugere iniciar o vasopressor perifericamente, sem atrasar a restauração da PAM.
+
+2. Segundo a Surviving Sepsis 2026, qual é a melhor estratégia de triagem em adultos internados?
+a) qSOFA isolado
+*b) NEWS/NEWS2, MEWS ou SIRS, em vez do qSOFA isolado
+c) Procalcitonina em todos
+d) Apenas lactato
+e) Hemocultura de rotina diária
+> O qSOFA é pouco sensível para triagem. Escores como NEWS, MEWS ou SIRS são preferidos.
+
+3. No choque séptico, qual é a meta inicial de PAM em adulto de 50 anos?
+*a) 65 mmHg
+b) 85 mmHg
+c) 50 mmHg
+d) 100 mmHg
+e) PAS de 140 mmHg
+> A meta inicial é PAM de 65 mmHg. Nos idosos (≥ 65 anos), a diretriz sugere uma faixa de 60 a 65.$rs$, true, true);
+delete from public.materials where kind = 'resumo' and title = 'Dengue';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Dengue', 'Ciclo Clínico › Infectologia', 'resumo', 'Classificação em grupos A a D e hidratação pelo guia do Ministério da Saúde.', $rs$## Fases
+1. **Febril (2 a 7 dias):** febre alta, cefaleia, dor retro-orbitária, mialgia, artralgia e exantema.
+2. **Crítica (na defervescência, por volta do 3º ao 7º dia):**
+   - **risco de extravasamento de plasma**;
+   - é quando aparecem os **sinais de alarme** e o choque.
+3. **Recuperação:** reabsorção de líquidos. Pode haver prurido e bradicardia.
+
+## Sinais de alarme
+- Dor abdominal **intensa e contínua**.
+- **Vômitos persistentes.**
+- **Acúmulo de líquidos:** ascite, derrame pleural ou pericárdico.
+- **Hipotensão postural** ou lipotimia.
+- **Hepatomegalia** > 2 cm.
+- **Sangramento de mucosa.**
+- **Letargia** ou irritabilidade.
+- **Aumento progressivo do hematócrito.**
+
+## Dengue grave
+- **Choque por extravasamento:**
+  - pulso fraco e PA convergente (diferencial ≤ 20 mmHg);
+  - extremidades frias;
+  - enchimento capilar lento.
+- **Sangramento grave.**
+- **Disfunção grave de órgão:** fígado, SNC, coração.
+
+![Dengue: grupos do Ministério da Saúde](img/resumos/dengue.svg)
+
+## Condições especiais (entram pelo menos no grupo B)
+- **Gestantes.**
+- **Idade:** menores de 2 anos e maiores de 65.
+- **Comorbidades:** HAS, diabetes, DPOC, doença renal, hematológica, hepática ou autoimune.
+- **Risco social.**
+
+## Hidratação (linhas gerais)
+- **Grupos A e B:** hidratação **oral** (no adulto, cerca de **60 mL/kg/dia**, com 1/3 de solução de reidratação oral).
+- **Grupo C:** **soro fisiológico IV** na fase de expansão (ex.: 10 mL/kg na 1ª hora) e reavaliação clínica e do hematócrito.
+- **Grupo D:** **expansão rápida** (ex.: 20 mL/kg em 20 min, repetindo até 3 vezes) e UTI.
+- **Confira os volumes e os tempos exatos** no fluxograma oficial do Ministério da Saúde, inclusive para crianças.
+
+## O que evitar
+- **AAS e AINEs:** aumentam o risco de sangramento.
+- **Sintomáticos:** dipirona ou paracetamol.
+- **Notificação compulsória.** Óbito e casos graves: notificação imediata.
+
+## Diagnóstico
+- **Até o 5º dia:** **NS1** ou RT-PCR.
+- **A partir do 6º dia:** **sorologia IgM**.
+- **A conduta não espera exame:** classifique e trate pelo grupo.
+
+## ⚠️ Pegadinhas
+- **A queda da febre não é melhora.** É a **fase crítica**.
+- **Plaquetas baixas isoladas** não indicam transfusão de rotina.
+- A **prova do laço** positiva entra na avaliação, mas **não classifica gravidade sozinha**.
+
+## 🎯 Como cai na prova
+Paciente no 5º dia, sem febre, com dor abdominal intensa e vômitos. Resposta:
+- **sinais de alarme: grupo C**;
+- hidratação venosa;
+- internação.
+
+## 📚 Referências
+- Brasil. Ministério da Saúde. Dengue: diagnóstico e manejo clínico — adulto e criança. 6ª ed. Brasília, 2024, e fluxograma oficial de manejo clínico (conferir atualizações).$rs$, false, true);
+delete from public.materials where kind = 'flashcards' and title = 'Flashcards: Dengue';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Flashcards: Dengue', 'Ciclo Clínico › Infectologia', 'flashcards', 'Revisão rápida de dengue.', $rs$# Dengue
+Fase de maior risco na dengue :: Fase crítica, na defervescência (3º ao 7º dia)
+Grupo com sinal de alarme :: Grupo C
+Grupo da dengue grave :: Grupo D
+Gestante com dengue sem alarme entra em qual grupo? :: No mínimo grupo B
+Hidratação dos grupos A e B :: Oral (adulto: cerca de 60 mL/kg/dia)
+Medicamentos proibidos na dengue :: AAS e anti-inflamatórios (AINEs)
+Exame até o 5º dia de sintomas :: NS1 ou RT-PCR
+Sorologia IgM na dengue :: A partir do 6º dia
+Cite 4 sinais de alarme :: Dor abdominal intensa, vômitos persistentes, sangramento de mucosa, hematócrito subindo
+Sinal de choque: PA diferencial :: ≤ 20 mmHg (PA convergente)$rs$, true, true);
+delete from public.materials where kind = 'questoes' and title = 'Questões: Dengue';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Questões: Dengue', 'Ciclo Clínico › Infectologia', 'questoes', 'Questões comentadas de dengue.', $rs$# Dengue
+1. Homem de 30 anos no 5º dia de febre, que cessou ontem, com dor abdominal intensa e contínua e dois episódios de vômito na última hora. PA 110/80 sem hipotensão postural. Em qual grupo ele se classifica?
+a) A
+b) B
+*c) C
+d) D
+e) Não é dengue, pois a febre passou
+> Dor abdominal intensa e vômitos persistentes são sinais de alarme: grupo C, com hidratação venosa e internação.
+
+2. Gestante de 24 semanas com febre há 2 dias, mialgia e sem sinais de alarme. Qual é a classificação mínima?
+a) A
+*b) B
+c) C
+d) D
+e) Sem classificação
+> Gestantes são condição especial e entram pelo menos no grupo B.
+
+3. Qual analgésico e antitérmico deve ser evitado na suspeita de dengue?
+a) Dipirona
+b) Paracetamol
+*c) Ibuprofeno
+d) Compressas frias
+e) Hidratação
+> AINEs e AAS aumentam o risco de sangramento. Use dipirona ou paracetamol.$rs$, true, true);
+delete from public.materials where kind = 'resumo' and title = 'Sífilis';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Sífilis', 'Ciclo Clínico › Infectologia', 'resumo', 'Fases, testes treponêmicos e não treponêmicos, penicilina e seguimento.', $rs$## Agente e transmissão
+- **Agente:** *Treponema pallidum*.
+- **Transmissão:** sexual, vertical e transfusional (rara).
+- **Notificação compulsória:** sífilis adquirida, em gestante e congênita.
+
+![Sífilis: fase e tratamento (PCDT IST)](img/resumos/sifilis.svg)
+
+## Diagnóstico
+- **Teste treponêmico** (teste rápido, FTA-Abs, ELISA, TPHA):
+  - confirma que houve contato;
+  - costuma ficar **positivo para sempre** (cicatriz sorológica).
+- **Teste não treponêmico** (VDRL, RPR):
+  - é **quantitativo** (titulação);
+  - serve para **acompanhar o tratamento** e detectar reinfecção.
+- **Fluxo na atenção primária:**
+  - **teste rápido** positivo: trate a gestante na hora e colete VDRL;
+  - em não gestantes, siga o fluxo do PCDT.
+
+## Tratamento
+- **Droga de escolha:** **penicilina G benzatina**.
+- **Alergia em não gestante:** doxiciclina (esquema do PCDT).
+- **Alergia em gestante:** **dessensibilização à penicilina**. É a **única que trata o feto** de forma adequada.
+- **Parcerias sexuais:** trate sempre (inclusive de forma presuntiva, conforme o PCDT).
+- **Reação de Jarisch-Herxheimer:** febre e mal-estar nas primeiras 24 h após a penicilina.
+  - É esperada e **não é alergia**.
+  - **Não suspenda** o tratamento.
+
+## Seguimento
+- **VDRL:**
+  - trimestral em não gestantes;
+  - **mensal em gestantes**.
+- **Resposta adequada:** queda de **2 diluições** (ex.: de 1:32 para 1:8) em até 6 meses na sífilis recente, ou 12 meses na tardia.
+- **Reinfecção ou falha:** aumento de 2 diluições ou mais.
+
+## Sífilis na gestação e congênita
+- **Triagem:**
+  - 1ª consulta;
+  - 3º trimestre;
+  - parto ou aborto;
+  - exposição de risco.
+- **Tratamento adequado da gestante:**
+  - penicilina benzatina;
+  - esquema completo para a fase;
+  - **iniciado até 30 dias antes do parto**.
+- **Intervalo entre as doses semanais:** na gestante, **não pode passar de 7 dias**. Se passar, reinicie o esquema.
+- **Criança exposta:** conduta conforme a classificação (VDRL do RN comparado ao materno, exame físico, líquor, radiografia de ossos longos).
+
+## ⚠️ Pegadinhas
+- **Treponêmico positivo e VDRL negativo:**
+  - cicatriz sorológica;
+  - sífilis muito recente;
+  - ou falso positivo do treponêmico.
+  Avalie a história de tratamento.
+- **Efeito prozona:** VDRL falso negativo com títulos muito altos. Peça a diluição.
+- **Azitromicina e ceftriaxona não são tratamento adequado na gestante** para fins de prevenção da sífilis congênita.
+
+## 🎯 Como cai na prova
+Gestante com teste rápido positivo na 1ª consulta. Resposta:
+- **penicilina benzatina na mesma hora**, sem esperar o VDRL;
+- tratar a parceria;
+- VDRL mensal.
+
+## 📚 Referências
+- Brasil. Ministério da Saúde. Protocolo Clínico e Diretrizes Terapêuticas para Atenção Integral às Pessoas com Infecções Sexualmente Transmissíveis (PCDT IST), edição vigente (2022 e atualizações).
+- Brasil. Ministério da Saúde. PCDT para Prevenção da Transmissão Vertical de HIV, Sífilis e Hepatites Virais (edição vigente).$rs$, false, true);
+delete from public.materials where kind = 'flashcards' and title = 'Flashcards: Sífilis';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Flashcards: Sífilis', 'Ciclo Clínico › Infectologia', 'flashcards', 'Revisão rápida de sífilis.', $rs$# Sífilis
+Tratamento da sífilis recente :: Penicilina G benzatina 2,4 milhões UI IM, dose única
+Tratamento da sífilis tardia ou de duração indeterminada :: Benzatina 2,4 milhões UI IM semanal por 3 semanas
+Tratamento da neurossífilis :: Penicilina cristalina IV por 14 dias
+Teste usado para seguimento :: Não treponêmico (VDRL/RPR)
+Resposta adequada ao tratamento :: Queda de 2 diluições do VDRL
+Gestante alérgica à penicilina :: Dessensibilização e tratar com penicilina
+Intervalo máximo entre doses na gestante :: 7 dias (se passar, reiniciar)
+Febre nas primeiras 24 h após penicilina :: Reação de Jarisch-Herxheimer (não é alergia)
+VDRL falso negativo com títulos altos :: Efeito prozona
+Lesão da sífilis primária :: Cancro duro: úlcera única, indolor, de base endurecida
+Seguimento do VDRL na gestante :: Mensal$rs$, true, true);
+delete from public.materials where kind = 'questoes' and title = 'Questões: Sífilis';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Questões: Sífilis', 'Ciclo Clínico › Infectologia', 'questoes', 'Questões comentadas de sífilis.', $rs$# Sífilis
+1. Gestante de 14 semanas com teste rápido para sífilis positivo na 1ª consulta, sem história de tratamento. Qual é a conduta?
+a) Aguardar o VDRL para decidir
+*b) Iniciar penicilina benzatina imediatamente, coletar VDRL e tratar a parceria
+c) Tratar com azitromicina
+d) Repetir o teste rápido em 30 dias
+e) Tratar apenas se houver lesão
+> Na gestante, o teste rápido positivo autoriza o tratamento imediato, sem esperar o VDRL, pela gravidade da sífilis congênita.
+
+2. Homem com úlcera genital indolor há 10 dias, de base endurecida, com VDRL 1:16 e teste treponêmico positivo. Qual é o tratamento?
+*a) Penicilina G benzatina 2,4 milhões UI IM, dose única
+b) Benzatina 2,4 milhões UI semanal por 3 semanas
+c) Penicilina cristalina por 14 dias
+d) Aciclovir
+e) Ceftriaxona dose única
+> É sífilis primária (recente). Uma dose de benzatina 2,4 milhões UI é o tratamento.
+
+3. Após tratamento de sífilis recente, o VDRL passou de 1:64 para 1:16 em 6 meses. Como interpretar?
+*a) Resposta adequada: queda de 2 diluições
+b) Falha terapêutica
+c) Reinfecção
+d) Neurossífilis
+e) Necessidade de retratamento imediato
+> De 1:64 para 1:16 são duas diluições: é a resposta esperada. Mantenha o seguimento.$rs$, true, true);
+delete from public.materials where kind = 'resumo' and title = 'Meningites bacterianas';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Meningites bacterianas', 'Ciclo Clínico › Infectologia', 'resumo', 'Quando fazer tomografia, líquor, antibiótico empírico, corticoide e quimioprofilaxia.', $rs$## Quadro clínico
+- **Tríade clássica:** febre, rigidez de nuca e alteração do estado mental. Está presente em menos da metade dos casos, mas quase todos têm pelo menos dois de quatro: **cefaleia**, febre, rigidez de nuca e alteração mental.
+- **Sinais de irritação meníngea:** Kernig e Brudzinski.
+- **Meningococcemia:** petéquias e púrpura, com risco de choque fulminante.
+
+![Suspeita de meningite bacteriana (adulto)](img/resumos/meningites-bacterianas.svg)
+
+## Líquor
+| | Bacteriana | Viral | Tuberculosa / fúngica |
+|---|---|---|---|
+| Aspecto | Turvo | Límpido | Límpido ou opalescente |
+| Células | Centenas a milhares, **neutrófilos** | Dezenas a centenas, **linfócitos** | Linfócitos |
+| Glicose | **Baixa** (< 40 ou relação < 0,4) | Normal | Baixa |
+| Proteína | Alta | Normal ou discretamente alta | Muito alta |
+
+## Agentes mais prováveis por idade (adulto)
+- **18 a 50 anos:** *S. pneumoniae* e *N. meningitidis*.
+- **Acima de 50 anos, imunossuprimidos, alcoolistas e gestantes:** os anteriores **+ *Listeria monocytogenes*** (por isso a ampicilina).
+- **Pós-neurocirurgia ou derivação:** estafilococos e gram-negativos. Vancomicina + cefalosporina antipseudomonas ou meropeném.
+
+## Corticoide
+- **Dexametasona:** 0,15 mg/kg de 6/6 h por 2 a 4 dias, iniciada **antes ou junto** da 1ª dose de antibiótico.
+- **Benefício maior na pneumocócica:** reduz sequelas neurológicas e surdez.
+
+## Quimioprofilaxia (contatos próximos)
+- **Meningococo:** rifampicina por 2 dias. Alternativas: ceftriaxona IM ou ciprofloxacino em dose única. **Gestante:** ceftriaxona.
+- ***Haemophilus influenzae* tipo b:** rifampicina por 4 dias, conforme os critérios de contato do Ministério da Saúde.
+- **Pneumococo:** **não** há quimioprofilaxia.
+- **Notificação compulsória imediata** (em até 24 h).
+
+## ⚠️ Pegadinhas
+- **O antibiótico nunca espera a tomografia nem a punção.** No máximo 1 h após a chegada.
+- **Alérgico grave a β-lactâmico:** alternativas como cloranfenicol ou meropeném (reação cruzada menor), conforme o protocolo.
+- **Precaução por gotículas** nas primeiras 24 h de antibiótico (meningococo e Hib).
+
+## 🎯 Como cai na prova
+Idoso de 70 anos com febre, rigidez de nuca e confusão. Resposta:
+- hemoculturas;
+- **dexametasona + ceftriaxona + vancomicina + ampicilina**;
+- TC antes da punção (rebaixamento);
+- não atrasar o antibiótico.
+
+## 📚 Referências
+- Tunkel AR et al. Practice Guidelines for the Management of Bacterial Meningitis (IDSA). Clin Infect Dis, 2004.
+- van de Beek D et al. ESCMID guideline: diagnosis and treatment of acute bacterial meningitis. Clin Microbiol Infect, 2016.
+- Brasil. Ministério da Saúde. Guia de Vigilância em Saúde (edição vigente), capítulo de meningites.$rs$, false, true);
+delete from public.materials where kind = 'flashcards' and title = 'Flashcards: Meningites bacterianas';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Flashcards: Meningites bacterianas', 'Ciclo Clínico › Infectologia', 'flashcards', 'Revisão rápida de meningites bacterianas.', $rs$# Meningites bacterianas
+Líquor da meningite bacteriana :: Turvo, neutrófilos, glicose baixa e proteína alta
+Líquor da meningite viral :: Límpido, linfócitos, glicose normal
+Quando adicionar ampicilina :: > 50 anos, imunossupressão, alcoolismo ou gestação (Listeria)
+Quando fazer TC antes da punção :: Imunossupressão, convulsão nova, papiledema, déficit focal, rebaixamento, lesão prévia do SNC
+O antibiótico pode esperar a TC? :: Não
+Dexametasona: quando iniciar :: Antes ou junto da 1ª dose de antibiótico
+Maior benefício da dexametasona :: Meningite pneumocócica
+Quimioprofilaxia de contatos no meningococo :: Rifampicina por 2 dias (ou ceftriaxona ou ciprofloxacino em dose única)
+Pneumococo tem quimioprofilaxia de contatos? :: Não
+Notificação da meningite :: Compulsória e imediata$rs$, true, true);
+delete from public.materials where kind = 'questoes' and title = 'Questões: Meningites bacterianas';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Questões: Meningites bacterianas', 'Ciclo Clínico › Infectologia', 'questoes', 'Questões comentadas de meningites bacterianas.', $rs$# Meningites bacterianas
+1. Homem de 35 anos com febre, cefaleia intensa, rigidez de nuca e confusão, com escala de Glasgow de 12. Qual é a sequência correta?
+a) TC, punção lombar e, depois do resultado do líquor, antibiótico
+*b) Hemoculturas, dexametasona e antibiótico imediatamente; depois TC e punção
+c) Punção lombar imediata sem TC e antibiótico só após o Gram
+d) Apenas antibiótico oral e observação
+e) Aciclovir isolado
+> Com rebaixamento, a TC é indicada antes da punção, mas o antibiótico (com dexametasona) não pode esperar.
+
+2. Mulher de 68 anos com meningite bacteriana. Qual esquema empírico é adequado?
+a) Ceftriaxona isolada
+*b) Ceftriaxona + vancomicina + ampicilina
+c) Ampicilina isolada
+d) Aciclovir
+e) Fluconazol
+> Acima de 50 anos, a Listeria passa a ser possível: acrescenta-se ampicilina à ceftriaxona (± vancomicina).
+
+3. Um estudante dividiu o quarto com um colega que teve doença meningocócica. Qual é a conduta com o contato?
+*a) Quimioprofilaxia com rifampicina (ou alternativa)
+b) Vacina apenas, sem profilaxia
+c) Nenhuma conduta
+d) Ceftriaxona por 14 dias
+e) Punção lombar
+> Contatos íntimos de doença meningocócica recebem quimioprofilaxia o quanto antes.$rs$, true, true);
+delete from public.materials where kind = 'resumo' and title = 'Tuberculose';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Tuberculose', 'Ciclo Clínico › Infectologia', 'resumo', 'Busca do sintomático respiratório, teste rápido molecular, RIPE e infecção latente.', $rs$## Quando suspeitar
+- **Sintomas:** tosse por **3 semanas ou mais**, febre vespertina, sudorese noturna, emagrecimento e hemoptise.
+- **Populações vulneráveis** (qualquer tempo de tosse):
+  - pessoas privadas de liberdade;
+  - pessoas em situação de rua;
+  - pessoas vivendo com HIV;
+  - povos indígenas;
+  - profissionais de saúde.
+
+## Diagnóstico
+- **Teste rápido molecular (TRM-TB):**
+  - é o exame de escolha quando disponível;
+  - detecta o *M. tuberculosis* e a **resistência à rifampicina**.
+- **Baciloscopia:** duas amostras. Usada no acompanhamento mensal.
+- **Cultura com teste de sensibilidade:**
+  - retratamento;
+  - TRM positivo com resistência;
+  - populações vulneráveis;
+  - formas extrapulmonares.
+- **Radiografia:** lesões em **ápices** (segmentos apical e posterior), cavitações.
+
+![Tuberculose pulmonar no adulto](img/resumos/tuberculose.svg)
+
+## Esquema básico (adultos e adolescentes ≥ 10 anos)
+- **2RHZE/4RH:** 6 meses no total, com doses por peso em comprimidos combinados.
+- **Formas meningoencefálica e osteoarticular:** **12 meses (2RHZE/10RH)**. Na meningoencefálica, associe corticoide.
+
+### Efeitos adversos
+| Droga | Efeito |
+|---|---|
+| Rifampicina | Urina e suor alaranjados; hepatotoxicidade; **interação** (reduz anticoncepcional, antirretrovirais, varfarina) |
+| Isoniazida | **Neuropatia periférica** (prevenir com piridoxina nos de risco); hepatite |
+| Pirazinamida | Hiperuricemia, artralgia, hepatotoxicidade |
+| Etambutol | **Neurite óptica** (acuidade visual e cores) |
+
+- **Hepatotoxicidade importante:** suspenda e reintroduza as drogas de forma escalonada. Siga o critério de transaminases do manual.
+
+## Infecção latente (ILTB)
+- **Diagnóstico:** prova tuberculínica (PT) ou IGRA, após **descartar doença ativa**.
+- **Quem tratar:**
+  - contatos;
+  - pessoas vivendo com HIV;
+  - candidatos a imunobiológico (anti-TNF);
+  - transplantados, entre outros.
+- **Esquemas:**
+  - **3HP** (rifapentina + isoniazida semanal, 12 doses);
+  - **4R** (rifampicina por 4 meses);
+  - 6 ou 9 meses de isoniazida.
+
+## ⚠️ Pegadinhas
+- **Sempre ofereça teste de HIV** a quem tem TB.
+- **Rifampicina e anticoncepcional hormonal:** interação. Oriente outro método.
+- **TB e HIV:** inicie a TB primeiro. A TARV entra nas semanas seguintes. Na meningite tuberculosa, o início é mais tardio.
+- **BCG:** protege contra formas graves na criança (miliar e meníngea), não contra a infecção.
+
+## 🎯 Como cai na prova
+Morador de rua com tosse há 10 dias e TRM-TB positivo, sensível à rifampicina. Resposta:
+- **2RHZE/4RH**;
+- tratamento diretamente observado;
+- teste de HIV;
+- notificação;
+- avaliação de contatos.
+
+## 📚 Referências
+- Brasil. Ministério da Saúde. Manual de Recomendações para o Controle da Tuberculose no Brasil, 2ª ed. atualizada (2019) e notas técnicas posteriores (conferir vigentes).
+- WHO consolidated guidelines on tuberculosis (módulos de tratamento, atualizações recentes).$rs$, false, true);
+delete from public.materials where kind = 'flashcards' and title = 'Flashcards: Tuberculose';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Flashcards: Tuberculose', 'Ciclo Clínico › Infectologia', 'flashcards', 'Revisão rápida de tuberculose.', $rs$# Tuberculose
+Definição de sintomático respiratório :: Tosse por 3 semanas ou mais
+Exame de escolha para diagnóstico de TB pulmonar :: Teste rápido molecular (TRM-TB)
+O que o TRM-TB detecta além do bacilo :: Resistência à rifampicina
+Esquema básico de TB :: 2RHZE/4RH (6 meses)
+Duração na TB meningoencefálica :: 12 meses (2RHZE/10RH)
+Droga que causa neurite óptica :: Etambutol
+Droga que causa neuropatia periférica :: Isoniazida (prevenir com piridoxina)
+Droga que deixa a urina alaranjada :: Rifampicina
+Esquema curto para infecção latente :: 3HP (rifapentina + isoniazida, 12 doses semanais)
+Exame obrigatório em todo paciente com TB :: Teste de HIV$rs$, true, true);
+delete from public.materials where kind = 'questoes' and title = 'Questões: Tuberculose';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Questões: Tuberculose', 'Ciclo Clínico › Infectologia', 'questoes', 'Questões comentadas de tuberculose.', $rs$# Tuberculose
+1. Homem de 40 anos com tosse produtiva há 5 semanas, febre vespertina e perda de 7 kg. O TRM-TB no escarro detectou M. tuberculosis sem resistência à rifampicina. Qual é o tratamento?
+*a) 2 meses de RHZE seguidos de 4 meses de RH
+b) 2 meses de RH
+c) 12 meses de RHZE
+d) Isoniazida isolada por 9 meses
+e) Aguardar a cultura antes de tratar
+> É TB pulmonar sensível: esquema básico 2RHZE/4RH. O TRM-TB já permite iniciar o tratamento.
+
+2. Paciente em tratamento de TB refere piora da visão e dificuldade de distinguir cores. Qual droga é a provável responsável?
+a) Rifampicina
+b) Isoniazida
+c) Pirazinamida
+*d) Etambutol
+e) Piridoxina
+> O etambutol pode causar neurite óptica, com redução da acuidade visual e da discriminação de cores.
+
+3. Mulher de 28 anos inicia RHZE e usa anticoncepcional oral combinado. Qual orientação é correta?
+a) Nenhuma interação relevante
+*b) A rifampicina reduz a eficácia do anticoncepcional: orientar método não hormonal (ou de alta eficácia não afetado)
+c) Suspender o tratamento da TB
+d) Dobrar a dose do anticoncepcional resolve
+e) Trocar rifampicina por isoniazida isolada
+> A rifampicina é indutora enzimática e reduz os níveis dos hormônios.$rs$, true, true);
+delete from public.materials where kind = 'resumo' and title = 'HIV: diagnóstico, tratamento e profilaxias';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('HIV: diagnóstico, tratamento e profilaxias', 'Ciclo Clínico › Infectologia', 'resumo', 'Testagem, TARV para todos, esquema inicial, infecções oportunistas, PEP e PrEP.', $rs$## Diagnóstico
+- **Fluxo com dois testes rápidos** de fabricantes diferentes, com resultados concordantes.
+- **Ou:** imunoensaio laboratorial seguido de teste complementar (Western blot, imunoblot ou **carga viral**).
+- **Janela imunológica:** cerca de 30 dias na maioria dos testes atuais.
+- **Infecção aguda:** sintomas semelhantes aos da mononucleose 2 a 4 semanas após a exposição. A carga viral já detecta.
+
+![HIV: do diagnóstico ao acompanhamento](img/resumos/hiv-diagnostico-tratamento-e-profilaxias.svg)
+
+## Tratamento (TARV)
+- **Para todas as pessoas vivendo com HIV, independentemente do CD4.** Início rápido.
+- **Esquema inicial preferencial no Brasil (adulto):** **tenofovir (TDF) + lamivudina (3TC) + dolutegravir (DTG)**. Confira as situações especiais no PCDT.
+- **Exames antes de iniciar:** CD4, carga viral, função renal e hepática, sorologias (hepatites B e C, sífilis, toxoplasmose), rastreio de TB e genotipagem quando indicada.
+- **Meta:** carga viral **indetectável**. Indetectável = intransmissível por via sexual (**I = I**).
+
+## Exceções ao início imediato
+- **Meningite criptocócica e meningite tuberculosa:** adie a TARV por algumas semanas (em geral 4 a 6). Risco de síndrome inflamatória de reconstituição imune grave.
+- **TB não meníngea:** trate a TB primeiro. A TARV começa **em até 2 semanas** (sobretudo com CD4 baixo). Confira o prazo do PCDT.
+
+## Profilaxias primárias
+| CD4 | Profilaxia |
+|---|---|
+| < 200 (ou candidíase oral) | **SMX-TMP** contra pneumocistose |
+| < 100 com IgG para toxoplasma positivo | SMX-TMP (cobre também a toxoplasmose) |
+| Qualquer CD4 | Tratar a infecção latente por TB quando indicado |
+
+## Infecções oportunistas que caem
+- **Pneumocistose:**
+  - dispneia progressiva;
+  - infiltrado intersticial bilateral;
+  - hipoxemia e **DHL alto**.
+  - Tratamento: SMX-TMP, com corticoide se PaO₂ < 70 mmHg.
+- **Neurotoxoplasmose:** lesões com **realce anelar** na TC ou RM.
+- **Criptococose:** meningite com pressão de abertura alta e **tinta da China** ou antígeno positivos.
+- **Citomegalovírus:** retinite com CD4 < 50.
+
+## Profilaxia pós-exposição (PEP)
+- **Quando:** iniciar o mais cedo possível, **até 72 h** após a exposição.
+- **Esquema:** **28 dias** de TDF + 3TC + DTG (esquema preferencial do PCDT).
+- **Avaliação:** testagem inicial e avaliação de outras IST, hepatite B e gestação.
+
+## Profilaxia pré-exposição (PrEP)
+- **Para pessoas com maior risco** de exposição ao HIV.
+- **Esquema:** TDF + entricitabina, de uso diário ou sob demanda conforme o perfil.
+
+## Gestação
+- **TARV para todas.**
+- **Via de parto e AZT intravenoso:** conforme a carga viral do 3º trimestre. Carga ≥ 1.000 cópias ou desconhecida: cesárea eletiva e AZT IV.
+- **Recém-nascido:** profilaxia.
+- **No Brasil, a amamentação é contraindicada.**
+
+## ⚠️ Pegadinhas
+- **PEP após 72 h:** não é indicada.
+- **DTG e polivalentes** (antiácidos, cálcio, ferro): separe os horários.
+- **Rifampicina e dolutegravir:** a dose do DTG precisa ser ajustada (dobrada) durante o tratamento da TB.
+
+## 🎯 Como cai na prova
+Paciente com HIV, CD4 de 150 e sem infecção ativa. Resposta:
+- **TARV imediata**;
+- **SMX-TMP profilático**.
+
+## 📚 Referências
+- Brasil. Ministério da Saúde. Protocolo Clínico e Diretrizes Terapêuticas para Manejo da Infecção pelo HIV em Adultos (edição vigente).
+- Brasil. Ministério da Saúde. PCDT de Profilaxia Pós-Exposição (PEP) e de Profilaxia Pré-Exposição (PrEP) ao HIV (edições vigentes).$rs$, false, true);
+delete from public.materials where kind = 'flashcards' and title = 'Flashcards: HIV: diagnóstico, tratamento e profilaxias';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Flashcards: HIV: diagnóstico, tratamento e profilaxias', 'Ciclo Clínico › Infectologia', 'flashcards', 'Revisão rápida de hiv: diagnóstico, tratamento e profilaxias.', $rs$# HIV: diagnóstico, tratamento e profilaxias
+Quem deve receber TARV :: Todas as pessoas vivendo com HIV, independentemente do CD4
+Esquema inicial preferencial no Brasil (adulto) :: Tenofovir + lamivudina + dolutegravir
+Profilaxia para pneumocistose :: SMX-TMP se CD4 < 200
+Prazo máximo para iniciar PEP :: 72 h
+Duração da PEP :: 28 dias
+O que significa I = I :: Carga viral indetectável é intransmissível por via sexual
+Quando adiar a TARV :: Meningite criptocócica ou tuberculosa
+Achado laboratorial típico da pneumocistose :: DHL elevado com hipoxemia
+Imagem da neurotoxoplasmose :: Lesões com realce anelar
+Amamentação na mãe com HIV (Brasil) :: Contraindicada
+Ajuste do dolutegravir com rifampicina :: Dobrar a dose do DTG$rs$, true, true);
+delete from public.materials where kind = 'questoes' and title = 'Questões: HIV: diagnóstico, tratamento e profilaxias';
+insert into public.materials (title, category, kind, description, body, is_free, published) values ('Questões: HIV: diagnóstico, tratamento e profilaxias', 'Ciclo Clínico › Infectologia', 'questoes', 'Questões comentadas de hiv: diagnóstico, tratamento e profilaxias.', $rs$# HIV: diagnóstico, tratamento e profilaxias
+1. Homem de 30 anos recém-diagnosticado com HIV, CD4 de 480, carga viral de 45.000 cópias e assintomático. Qual é a conduta?
+a) Aguardar o CD4 cair abaixo de 350
+*b) Iniciar TARV o quanto antes, com esquema preferencial do PCDT
+c) Iniciar SMX-TMP e não iniciar TARV
+d) Repetir exames em 1 ano
+e) TARV apenas se houver sintomas
+> A TARV é indicada para todos, independentemente do CD4. O início rápido reduz morbimortalidade e transmissão.
+
+2. Profissional de saúde sofre acidente com agulha de paciente com HIV há 4 horas. Qual é a conduta?
+*a) Iniciar PEP imediatamente (TDF + 3TC + DTG por 28 dias), com testagem basal
+b) Aguardar o teste do acidentado em 30 dias
+c) PEP só se passar de 72 h
+d) Apenas vacina de hepatite B
+e) Nenhuma conduta, o risco é desprezível
+> A PEP deve ser iniciada o mais cedo possível, idealmente nas primeiras horas e no máximo em 72 h.
+
+3. Paciente com HIV e CD4 de 60 apresenta cefaleia, febre e hipertensão intracraniana, com antígeno criptocócico positivo no líquor. Sobre a TARV, é correto:
+a) Iniciar no mesmo dia
+*b) Adiar por algumas semanas após o início do tratamento antifúngico
+c) Nunca iniciar
+d) Iniciar só após CD4 > 200
+e) Usar apenas um antirretroviral
+> Na meningite criptocócica, a TARV imediata aumenta a mortalidade por reconstituição imune. Adia-se por cerca de 4 a 6 semanas.$rs$, true, true);
 delete from public.materials where kind = 'texto' and title = 'Mapa do Ciclo Clínico: o que estudar';
 insert into public.materials (title, category, kind, description, body, is_free, published) values ('Mapa do Ciclo Clínico: o que estudar', 'Ciclo Clínico › Medicina Baseada em Evidências', 'texto', 'Todas as matérias do ciclo clínico e seus assuntos, por prioridade de prova.', $rs$O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 
@@ -895,7 +2033,7 @@ insert into public.materials (title, category, kind, description, body, is_free,
 - 🔴 DPOC ✅
 - 🔴 Pneumonia adquirida na comunidade ✅
 - 🔴 Tromboembolismo pulmonar ✅
-- 🔴 Tuberculose
+- 🔴 Tuberculose ✅
 - 🟡 Derrame pleural
 - 🟡 Nódulo pulmonar e câncer de pulmão
 - 🟡 Espirometria
@@ -923,9 +2061,9 @@ insert into public.materials (title, category, kind, description, body, is_free,
 - ⚪ Insuficiência hepática aguda
 
 ### Nefrologia
-- 🔴 Lesão renal aguda
-- 🔴 Doença renal crônica
-- 🔴 Distúrbios do sódio
+- 🔴 Lesão renal aguda ✅
+- 🔴 Doença renal crônica ✅
+- 🔴 Distúrbios do sódio ✅
 - 🔴 Distúrbios do potássio
 - 🔴 Distúrbios ácido-base
 - 🔴 Síndrome nefrótica e nefrítica
@@ -934,11 +2072,11 @@ insert into public.materials (title, category, kind, description, body, is_free,
 - 🟡 Doença renal do diabetes
 
 ### Endocrinologia e Metabologia
-- 🔴 Diabetes mellitus tipo 2: diagnóstico e tratamento
+- 🔴 Diabetes mellitus tipo 2: diagnóstico e tratamento ✅
 - 🔴 Diabetes tipo 1 e insulinoterapia
 - 🔴 Cetoacidose e estado hiperosmolar
-- 🔴 Hipotireoidismo
-- 🔴 Hipertireoidismo
+- 🔴 Hipotireoidismo ✅
+- 🔴 Hipertireoidismo ✅
 - 🔴 Obesidade
 - 🟡 Nódulo de tireoide
 - 🟡 Insuficiência adrenal
@@ -978,12 +2116,12 @@ insert into public.materials (title, category, kind, description, body, is_free,
 - 🟡 Artrite séptica
 
 ### Infectologia
-- 🔴 Sepse e choque séptico
+- 🔴 Sepse e choque séptico ✅
 - 🔴 HIV/aids
-- 🔴 Dengue, chikungunya e zika
-- 🔴 Meningites
-- 🔴 Sífilis
-- 🔴 Tuberculose (tratamento)
+- 🔴 Dengue, chikungunya e zika ✅
+- 🔴 Meningites ✅
+- 🔴 Sífilis ✅
+- 🔴 Tuberculose (tratamento) ✅
 - 🔴 Hanseníase
 - 🔴 Profilaxia pós-exposição
 - 🟡 Infecções relacionadas à assistência
@@ -1219,7 +2357,7 @@ insert into public.materials (title, category, kind, description, body, is_free,
 ### Urgência e Emergência
 - 🔴 Parada cardiorrespiratória (SBV e SAV)
 - 🔴 Atendimento inicial ao politraumatizado (ABCDE)
-- 🔴 Choque
+- 🔴 Choque ✅
 - 🔴 Anafilaxia
 - 🔴 Intoxicações exógenas
 - 🔴 Emergências hipertensivas
