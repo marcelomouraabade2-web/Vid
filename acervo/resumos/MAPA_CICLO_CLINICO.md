@@ -183,28 +183,28 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 
 ### Neurologia
 - 🔴 AVC isquêmico e hemorrágico ✅
-- 🔴 Cefaleias
+- 🔴 Cefaleias ✅
 - 🔴 Epilepsia e estado de mal ✅
-- 🔴 Coma e rebaixamento de consciência
-- 🟡 Demências
-- 🟡 Doença de Parkinson
-- 🟡 Síndrome de Guillain-Barré
-- 🟡 Miastenia gravis
-- ⚪ Esclerose múltipla
+- 🔴 Coma e rebaixamento de consciência ✅
+- 🟡 Demências ✅
+- 🟡 Doença de Parkinson ✅
+- 🟡 Síndrome de Guillain-Barré ✅
+- 🟡 Miastenia gravis ✅
+- ⚪ Esclerose múltipla ✅
 
 ### Psiquiatria
 - 🔴 Depressão ✅
-- 🔴 Transtornos de ansiedade
+- 🔴 Transtornos de ansiedade ✅
 - 🔴 Risco de suicídio ✅
-- 🔴 Dependência química e abstinência alcoólica
-- 🔴 Delirium
-- 🟡 Transtorno bipolar
-- 🟡 Esquizofrenia e psicoses
-- 🟡 Psicofármacos
-- ⚪ Transtornos alimentares
+- 🔴 Dependência química e abstinência alcoólica ✅
+- 🔴 Delirium ✅
+- 🟡 Transtorno bipolar ✅
+- 🟡 Esquizofrenia e psicoses ✅
+- 🟡 Psicofármacos ✅
+- ⚪ Transtornos alimentares ✅
 
 ### Geriatria
-- 🔴 Delirium no idoso
+- 🔴 Delirium no idoso ✅
 - 🟡 Avaliação geriátrica ampla
 - 🟡 Quedas
 - 🟡 Polifarmácia e critérios de Beers
