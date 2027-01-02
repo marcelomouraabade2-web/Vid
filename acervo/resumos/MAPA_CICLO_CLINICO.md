@@ -85,8 +85,8 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 ### Gastroenterologia
 - 🔴 Doença do refluxo gastroesofágico
 - 🔴 Doença ulcerosa péptica e H. pylori
-- 🔴 Hemorragia digestiva alta e baixa
-- 🔴 Pancreatite aguda
+- 🔴 Hemorragia digestiva alta e baixa ✅
+- 🔴 Pancreatite aguda ✅
 - 🔴 Câncer colorretal e rastreio
 - 🟡 Doenças inflamatórias intestinais
 - 🟡 Diarreia aguda e crônica
@@ -94,7 +94,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🟡 Doença celíaca
 
 ### Hepatologia
-- 🔴 Cirrose e suas complicações
+- 🔴 Cirrose e suas complicações ✅
 - 🔴 Hepatites virais
 - 🔴 Icterícia: abordagem
 - 🟡 Doença hepática gordurosa (MASLD)
@@ -128,7 +128,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - ⚪ Hiperprolactinemia
 
 ### Hematologia
-- 🔴 Anemias: abordagem
+- 🔴 Anemias: abordagem ✅
 - 🔴 Anemia ferropriva
 - 🔴 Anemias hemolíticas e falciforme
 - 🔴 Trombofilias e TVP
@@ -148,7 +148,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 
 ### Reumatologia
 - 🔴 Artrite reumatoide
-- 🔴 Lúpus eritematoso sistêmico
+- 🔴 Lúpus eritematoso sistêmico ✅
 - 🔴 Gota
 - 🔴 Febre reumática
 - 🟡 Espondiloartrites
