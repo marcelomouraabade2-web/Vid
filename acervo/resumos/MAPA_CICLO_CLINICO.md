@@ -164,22 +164,22 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 Meningites ✅
 - 🔴 Sífilis ✅
 - 🔴 Tuberculose (tratamento) ✅
-- 🔴 Hanseníase
+- 🔴 Hanseníase ✅
 - 🔴 Profilaxia pós-exposição ✅
-- 🟡 Infecções relacionadas à assistência
-- 🟡 Leishmanioses
-- 🟡 Malária
-- 🟡 Leptospirose
-- 🟡 Vacinação do adulto
+- 🟡 Infecções relacionadas à assistência ✅
+- 🟡 Leishmanioses ✅
+- 🟡 Malária ✅
+- 🟡 Leptospirose ✅
+- 🟡 Vacinação do adulto ✅
 
 ### Dermatologia
-- 🔴 Lesões elementares
-- 🔴 Câncer de pele
-- 🔴 Hanseníase (pele)
-- 🟡 Dermatites
-- 🟡 Infecções de pele (piodermites, micoses)
-- 🟡 Psoríase
-- 🟡 Farmacodermias graves (SSJ/NET)
+- 🔴 Lesões elementares ✅
+- 🔴 Câncer de pele ✅
+- 🔴 Hanseníase (pele) ✅
+- 🟡 Dermatites ✅
+- 🟡 Infecções de pele (piodermites, micoses) ✅
+- 🟡 Psoríase ✅
+- 🟡 Farmacodermias graves (SSJ/NET) ✅
 
 ### Neurologia
 - 🔴 AVC isquêmico e hemorrágico ✅
