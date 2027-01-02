@@ -140,7 +140,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🟡 Transfusão
 
 ### Oncologia
-- 🔴 Rastreamento de câncer
+- 🔴 Rastreamento de câncer ✅
 - 🔴 Emergências oncológicas
 - 🔴 Neutropenia febril
 - 🟡 Síndromes paraneoplásicas
@@ -419,14 +419,14 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🟡 Distúrbios eletrolíticos graves
 
 ### Medicina de Família e Comunidade
-- 🔴 Princípios do SUS e da APS
-- 🔴 Abordagem familiar (genograma, ecomapa)
-- 🔴 Método clínico centrado na pessoa
-- 🔴 Prevenção quaternária
-- 🔴 Rastreamentos
-- 🔴 Hipertensão e diabetes na APS
-- 🟡 Saúde mental na APS
-- 🟡 Visita domiciliar
+- 🔴 Princípios do SUS e da APS ✅
+- 🔴 Abordagem familiar (genograma, ecomapa) ✅
+- 🔴 Método clínico centrado na pessoa ✅
+- 🔴 Prevenção quaternária ✅
+- 🔴 Rastreamentos ✅
+- 🔴 Hipertensão e diabetes na APS ✅
+- 🟡 Saúde mental na APS ✅
+- 🟡 Visita domiciliar ✅
 
 ### Medicina do Trabalho
 - 🔴 Acidente de trabalho e CAT
@@ -435,12 +435,12 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🟡 Saúde do trabalhador no SUS
 
 ### Medicina Legal e Deontologia
-- 🔴 Código de Ética Médica
-- 🔴 Atestado e declaração de óbito
-- 🔴 Sigilo médico
-- 🔴 Notificação compulsória
-- 🔴 Violência sexual: atendimento
-- 🟡 Traumatologia forense
+- 🔴 Código de Ética Médica ✅
+- 🔴 Atestado e declaração de óbito ✅
+- 🔴 Sigilo médico ✅
+- 🔴 Notificação compulsória ✅
+- 🔴 Violência sexual: atendimento ✅
+- 🟡 Traumatologia forense ✅
 
 ### Medicina Baseada em Evidências
 - 🔴 Tipos de estudo
