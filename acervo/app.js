@@ -14,7 +14,8 @@ const KIND = {
   questoes: ['Questões', '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8l1.5 1.5L12 7 M8 14l1.5 1.5L12 13 M14 8.5h3 M14 14.5h3"/>'],
   trilha: ['Trilha', '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'],
   caso: ['Caso clínico', '<path d="M6 4v6a5 5 0 0 0 10 0V4 M11 15v2a4 4 0 0 0 8 0v-2"/><circle cx="19" cy="13" r="2"/>'],
-  glossario: ['Glossário', '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6"/>']
+  glossario: ['Glossário', '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11 M9 8h6"/>'],
+  imagem: ['Imagem comentada', '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/>']
 };
 const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${(KIND[k] || KIND.resumo)[1]}</svg>`;
 const heroTitle = t => { const m = t.match(/^(.*?)(Gen\s?Z)$/i); return m ? `${esc(m[1])}<mark>${esc(m[2])}</mark>` : esc(t); };
@@ -122,6 +123,14 @@ if (!DEMO) {
     buscar: async q => { const t = String(q).replace(/[%,()*\\"':]/g, ' ').trim(); if (t.length < 2) return [];
       return must(await sb.from('materials').select('id,title,category,kind,description,body,is_free').eq('published', true).or(`title.ilike.%${t}%,description.ilike.%${t}%,body.ilike.%${t}%`).limit(40)); },
     reportar: async r => must(await sb.from('reportes').insert(r)),
+    inscrever: async r => { const { error } = await sb.from('newsletter').insert(r); if (error && !/duplicate|unique/i.test(error.message)) throw error; },
+    newsletter: async () => must(await sb.from('newsletter').select('*').order('created_at', { ascending: false })),
+    apagarInscrito: async id => must(await sb.from('newsletter').delete().eq('id', id)),
+    duvida: async r => must(await sb.from('duvidas').insert(r)),
+    duvidas: async () => must(await sb.from('duvidas').select('*').order('created_at', { ascending: false })),
+    marcarDuvida: async (id, v) => must(await sb.from('duvidas').update({ respondida: v }).eq('id', id)),
+    simSalvar: async r => must(await sb.from('sim_resultados').insert(r)),
+    simRanking: async caso => must(await sb.from('sim_resultados').select('nome,pontos,segundos,created_at').eq('caso', caso).order('pontos', { ascending: false }).order('segundos', { ascending: true }).limit(50)),
     reportes: async () => must(await sb.from('reportes').select('*').order('created_at', { ascending: false })),
     resolverReporte: async (id, v) => must(await sb.from('reportes').update({ resolvido: v }).eq('id', id)),
     avisar: async cat => must(await sb.from('avisos').upsert({ categoria: cat }, { onConflict: 'user_id,categoria', ignoreDuplicates: true })),
@@ -187,7 +196,7 @@ if (!DEMO) {
     { id: 'p1', email: 'ana.souza@exemplo.com', nome: 'Ana Souza', faculdade: 'Faculdade de Medicina Exemplo', ingresso: '2024.1', formatura: '2029.2', telefone: '(27) 98888-1111', created_at: now - 864e5 },
     { id: 'p2', email: 'joao.lima@exemplo.com', nome: 'João Lima', faculdade: 'Universidade Federal Exemplo', ingresso: '2023.2', formatura: '2029.1', telefone: '(21) 97777-2222', created_at: now - 2 * 864e5 }
   ];
-  let logged = false; const subs = []; let reps = [], avs = [], qd = {}, eqp = [];
+  let logged = false; const subs = []; let reps = [], avs = [], qd = {}, eqp = [], news = [], duvs = [], sims = [];
   const fire = () => subs.forEach(f => f());
   api = {
     onAuth: cb => subs.push(cb),
@@ -197,6 +206,9 @@ if (!DEMO) {
     uploadImagem: async f => URL.createObjectURL(f),
     buscar: async q => { const n = norm(q); return mats.filter(m => m.published && (m.is_free || logged) && norm(m.title + ' ' + (m.body || '')).includes(n)); },
     reportar: async r => { reps.unshift({ ...r, id: 'r' + Date.now(), email: 'admin@exemplo.com', resolvido: false, created_at: new Date().toISOString() }); },
+    inscrever: async r => { news.unshift({ ...r, id: 'n' + Date.now(), created_at: new Date().toISOString() }); }, newsletter: async () => news, apagarInscrito: async id => { news = news.filter(x => x.id !== id); },
+    duvida: async r => { duvs.unshift({ ...r, id: 'd' + Date.now(), respondida: false, created_at: new Date().toISOString() }); }, duvidas: async () => duvs, marcarDuvida: async (id, v) => { duvs = duvs.map(x => x.id === id ? { ...x, respondida: v } : x); },
+    simSalvar: async r => { sims.push({ ...r, created_at: new Date().toISOString() }); }, simRanking: async c => sims.filter(x => x.caso === c).sort((a, b) => b.pontos - a.pontos || a.segundos - b.segundos),
     reportes: async () => reps, resolverReporte: async (id, v) => { reps = reps.map(r => r.id === id ? { ...r, resolvido: v } : r); },
     avisar: async c => { avs.push({ categoria: c }); }, avisos: async () => avs,
     qdia: async (d, ok) => { qd[d] = ok; }, qdiaStats: async d => d in qd ? { total: 1, acertos: qd[d] ? 1 : 0 } : null,
@@ -281,9 +293,9 @@ async function home() {
       <p>${esc(C.tagline || '')}</p>
       <div class="cta">
         ${S.member ? '<a class="btn pri" href="#lista">Bora estudar →</a>' : `<a class="btn pri" href="#planos">Quero acesso →</a>`}
+        ${S.member ? '' : '<a class="btn ghost" href="#explorar">Ver o que é grátis</a>'}
         ${S.user ? '' : '<a class="btn ghost" href="#entrar">Já sou aluno</a>'}
       </div>
-      <div class="stats" ${items.length ? '' : 'hidden'}><div style="--c:var(--lime)"><b>${count('resumo') + count('texto') + count('pdf') + count('link')}</b><span>resumos e PDFs</span></div><div style="--c:var(--pink)"><b>${count('video')}</b><span>videoaulas</span></div><div style="--c:var(--sky)"><b>${count('flashcards') + count('dica')}</b><span>flashcards e dicas</span></div></div>
     </div>
     <div class="art" aria-hidden="true">
       <div class="stk s1"><svg viewBox="0 0 120 120"><path d="M60 102S14 74 14 42a24 24 0 0 1 46-10 24 24 0 0 1 46 10c0 32-46 60-46 60z" fill="#ff5a5f" stroke="#111" stroke-width="6" stroke-linejoin="round"/><path d="M30 52h16l7-14 10 28 8-18 4 4h15" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -294,14 +306,14 @@ async function home() {
     </div>
   </div>
   <div class="marquee" aria-hidden="true"><div>${Array(2).fill(['Anatomia','Fisiologia','Farmaco','Semiologia','Cardio','Neuro','Pediatria','GO','Cirurgia','Internato','Plantão']).flat().map(t => `<span>${t}</span><i>✦</i>`).join('')}</div></div></section>
-  ${atalhosHTML()}${extraHome(items)}
+  ${window.fundadorHTML ? fundadorHTML() : ''}${atalhosHTML()}${extraHome(items)}
   <section class="cat" id="lista"><div class="wrap">
     <div class="bar"><h2>Bora <mark>estudar</mark></h2><input class="search" id="q" type="search" placeholder="🔎 Busca aí: IC, AVC, antibiótico…" aria-label="Buscar" value="${esc(S.q)}"></div>
     <div class="tabsbar" role="tablist" ${items.length ? '' : 'hidden'}>${areas.map(a => `<button class="atab" role="tab" type="button" data-a="${esc(a)}" aria-selected="${a === S.area}" style="--cc:${a === 'Todas' ? '#fff' : areaColor(a)}"><span class="mini">${STK[a === 'Todas' ? 'sparkle' : themeOf(a).sk[0]]}</span>${esc(a)}<small>${a === 'Todas' ? items.length : items.filter(i => splitCat(i.category)[0] === a).length}</small></button>`).join('')}</div>
     <div id="ahero"></div>
     <div class="chips" id="discs"></div>
     <div class="grid" id="grid"></div>
-  </div></section>`;
+  </div></section>${window.newsHTML ? newsHTML() : ''}`;
   let dir = 0;
   const draw = (anim = true) => {
     const q = S.q.trim().toLowerCase();
@@ -330,6 +342,7 @@ async function home() {
   };
   draw();
   $('#q').addEventListener('input', e => { S.q = e.target.value; draw(false); });
+  window.bindNews && bindNews();
   const tabs = [...app.querySelectorAll('.atab')];
   const palco = [$('#ahero'), $('#discs'), $('#grid')];
   let trocando = false;
@@ -548,7 +561,7 @@ async function perfil() {
       <div id="pm"></div>
     </form></div></div>`;
   bindTel();
-  $('#out').addEventListener('click', async () => { await api.signOut(); location.hash = ''; });
+  $('#out').addEventListener('click', async () => { await api.signOut(); navigator.serviceWorker?.controller?.postMessage('limpar-dados'); location.hash = ''; });
   $('#pfm').addEventListener('submit', async e => {
     e.preventDefault(); const m = $('#pm'); const np = readProfile(); const erro = checkProfile(np);
     if (erro) { SND('error'); m.className = 'msg err'; m.textContent = erro; return; }
@@ -567,6 +580,8 @@ function privacidade() {
     <ul><li><b>Cadastro:</b> nome, e-mail, faculdade, semestre de ingresso, formatura prevista e telefone.</li><li><b>Conta e acesso:</b> data de cadastro, aceite destes termos (data e versão), situação do acesso e registros técnicos de login.</li><li><b>Preferências no seu aparelho:</b> o site guarda no navegador a sua sessão de login e se os sons estão ligados. Não usamos cookies de publicidade.</li></ul>
     <h2>3. Para que usamos e com qual base legal (LGPD, Lei 13.709/2018)</h2>
     <ul><li><b>Criar a conta, liberar e controlar o acesso aos materiais:</b> execução do contrato (art. 7º, V).</li><li><b>Atendimento, avisos sobre a conta e cobrança:</b> execução do contrato e legítimo interesse (art. 7º, V e IX).</li><li><b>Novidades e divulgação por WhatsApp/e-mail:</b> somente se você marcar essa opção, com base no seu consentimento (art. 7º, I), que pode ser retirado a qualquer momento.</li><li><b>Cumprir obrigações legais e exercer direitos em processos:</b> art. 7º, II e VI.</li></ul>
+    <h2>3.1 Newsletter, dúvidas e ranking</h2>
+    <ul><li><b>Newsletter:</b> guardamos o e-mail (e o nome, se informado) para enviar novidades do site, com base no seu <b>consentimento</b> (art. 7º, I). Você pode sair a qualquer momento pelo link do próprio e-mail ou pelo contato.</li><li><b>Mande sua dúvida:</b> guardamos o texto e, se você informar, nome e e-mail, só para responder e para sugerir novos conteúdos. As dúvidas podem virar material do site <b>sem identificar você</b>.</li><li><b>Ranking da sala vermelha:</b> mostramos apenas o <b>primeiro nome</b>, a pontuação e o tempo de quem está logado e termina o caso.</li><li><b>Uso offline:</b> o app instalado guarda no seu aparelho uma cópia dos materiais abertos, para ler sem internet. A cópia é apagada quando você sai da conta.</li></ul>
     <h2>4. Com quem compartilhamos</h2>
     <p>Com fornecedores necessários para o site funcionar, como hospedagem, banco de dados e, se houver, plataforma de pagamento, que podem armazenar dados em servidores fora do Brasil, com salvaguardas contratuais. Não vendemos seus dados nem os cedemos para publicidade de terceiros. Podemos fornecê-los a autoridades quando a lei exigir.</p>
     <h2>5. Por quanto tempo guardamos</h2>
@@ -639,9 +654,9 @@ const errBox = e => `<div class="wrap page"><div class="msg err">Não foi possí
 async function admin(tab = 'materiais') {
   if (!S.admin) { app.innerHTML = `<div class="wrap page"><div class="wall"><h2>Área do administrador</h2><p>Entre com o e-mail de administrador.</p><a class="btn dark" href="#entrar">Entrar</a></div></div>`; return; }
   app.innerHTML = `<div class="wrap page"><h1 style="margin:0;font-size:36px;line-height:1.1">Painel</h1>
-    <div class="tabs"><a class="btn sm ${tab === 'materiais' ? 'dark' : ''}" href="#admin">Materiais</a><a class="btn sm ${tab === 'alunos' ? 'dark' : ''}" href="#alunos">Alunos</a><a class="btn sm ${tab === 'equipe' ? 'dark' : ''}" href="#equipe">👥 Quem faz</a><a class="btn sm ${tab === 'numeros' ? 'dark' : ''}" href="#numeros">📊 Números</a><a class="btn sm ${tab === 'reportes' ? 'dark' : ''}" href="#reportes">🚩 Erros reportados</a></div>
+    <div class="tabs"><a class="btn sm ${tab === 'materiais' ? 'dark' : ''}" href="#admin">Materiais</a><a class="btn sm ${tab === 'alunos' ? 'dark' : ''}" href="#alunos">Alunos</a><a class="btn sm ${tab === 'equipe' ? 'dark' : ''}" href="#equipe">👥 Quem faz</a><a class="btn sm ${tab === 'numeros' ? 'dark' : ''}" href="#numeros">📊 Números</a><a class="btn sm ${tab === 'contatos' ? 'dark' : ''}" href="#contatos">📬 Dúvidas e newsletter</a><a class="btn sm ${tab === 'reportes' ? 'dark' : ''}" href="#reportes">🚩 Erros reportados</a></div>
     <div id="adm"></div></div>`;
-  tab === 'alunos' ? adminMembers() : tab === 'equipe' ? adminEquipe() : tab === 'numeros' ? adminNumeros() : tab === 'reportes' ? adminReportes() : adminMaterials();
+  tab === 'alunos' ? adminMembers() : tab === 'equipe' ? adminEquipe() : tab === 'numeros' ? adminNumeros() : tab === 'reportes' ? adminReportes() : tab === 'contatos' ? adminContatos() : adminMaterials();
 }
 async function adminMaterials(edit) {
   const all = await api.allMaterials().catch(e => { $('#adm').innerHTML = `<div class="msg err">${esc(traduz(e))}</div>`; return null; });
@@ -688,10 +703,11 @@ async function adminMaterials(edit) {
     glossario: ['Termos do glossário', 'Um termo por linha: <b>Termo :: definição</b>. <b># Letra</b> organiza (opcional). Os termos aparecem sublinhados nos resumos de todo o site.', '# A\nAnasarca :: Edema generalizado, que acomete o corpo todo.\n# B\nBradicardia :: Frequência cardíaca abaixo de 60 batimentos por minuto no adulto.'],
     flashcards: ['Cartões', 'Um cartão por linha: <b>Pergunta :: Resposta</b>. Para textos longos use <b>P:</b> e <b>R:</b> em linhas separadas. <b># Tema</b> agrupa os cartões. Para pôr <b>imagem</b> na pergunta ou na resposta, deixe o cursor no lugar e clique em <b>📷 Inserir imagem</b>.', '# Tema 1\nPergunta curta? :: Resposta curta.\nOutra pergunta? :: Outra resposta, pode ter **negrito**.\n\n# Tema 2\nP: Pergunta mais longa,\nque ocupa mais de uma linha?\nR: Resposta também longa,\ncom quantas linhas precisar.'],
     dica: ['Texto da dica', 'Curta e marcante: 1 macete + por que funciona + como cai na prova. Ela aparece como um post-it.', '**Macete:** escreva a frase que gruda na cabeça.\n\nPor que funciona: explique em 1 ou 2 linhas.\n\n👉 Na prova: como isso costuma ser cobrado.'],
-    video: ['Texto de apoio (opcional)', 'Aparece abaixo do vídeo: tópicos da aula, minutos importantes, links.', '## Nesta aula\n- 00:00 Introdução\n- 05:30 Tema principal\n- 15:00 Casos clínicos\n\n> 💡 Assista com o resumo aberto ao lado.'],
+    video: ['Texto de apoio (opcional)', 'Aparece abaixo do vídeo: tópicos da aula, minutos importantes, links. <b>Aula grátis:</b> YouTube como <i>não listado</i>. <b>Aula de alunos:</b> Vimeo com privacidade &quot;só no meu domínio&quot; (o link do Vimeo vai no campo de vídeo).', '## Nesta aula\n- 00:00 Introdução\n- 05:30 Tema principal\n- 15:00 Casos clínicos\n\n> 💡 Assista com o resumo aberto ao lado.'],
     pdf: ['Texto de apoio (opcional)', 'Aparece acima do PDF.', 'Resumo em 1 página para revisar antes da prova.'],
     link: ['Texto de apoio (opcional)', 'Explique o que a pessoa vai encontrar no link.', 'Neste link você encontra ...'],
     questoes: ['Questões', 'Numere cada questão (<b>1.</b>), alternativas <b>a)</b> a <b>e)</b> e marque a correta com <b>*</b> antes da letra (<b>*c)</b>) ou escreva <b>Gabarito: C</b>. Comentário em linhas começando com <b>&gt;</b>. <b># Tema</b> agrupa.', '# Tema 1\n1. Escreva o enunciado da questão aqui. Pode ter várias linhas.\na) Alternativa A\nb) Alternativa B\n*c) Alternativa correta\nd) Alternativa D\n> Comentário: por que a C está certa e as outras erradas.\n\n2. Segunda questão?\na) Opção\nb) Opção\nc) Opção\nd) Opção\nGabarito: B\n> Comentário da questão 2.'],
+    imagem: ['Comentário da imagem', 'Envie a imagem no campo de arquivo. No texto: o que observar, o diagnóstico e, <b>obrigatoriamente</b>, a fonte e a licença (ex.: foto própria, com consentimento e sem identificar o paciente; ou Wikimedia Commons, CC BY-SA, autor).', '## O que observar\n- Achado 1\n- Achado 2\n\n## Diagnóstico\nEscreva aqui.\n\n## 🎯 Como cai na prova\nEscreva aqui.\n\n## 📚 Fonte e licença\nFoto própria, com consentimento, sem identificar o paciente.'],
     trilha: ['Roteiro da trilha', 'Use <b># Semana 1</b> (ou Dia 1, Etapa 1) para as etapas e adicione materiais pela busca abaixo: eles entram como <b>@código</b>. Linhas sem @ viram dicas.', '# Semana 1: base\n(use a busca abaixo para adicionar materiais)\n\n# Semana 2: treino\nDica: faça as questões depois dos flashcards.']
   };
   const tipo = () => MOD[$('#mk').value] || MOD.resumo;
@@ -831,6 +847,7 @@ async function route() {
   if (h === 'numeros') return admin('numeros');
   if (h === 'equipe') return admin('equipe');
   if (h === 'reportes') return admin('reportes');
+  if (h === 'contatos') return admin('contatos');
   if (h && h !== 'lista' && !/access_token|type=|error/.test(h)) return pagina404();
   await home();
   if (h === 'lista') $('#lista')?.scrollIntoView();

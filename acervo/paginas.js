@@ -71,33 +71,61 @@ const cabeca = (kick, titulo, texto, sks, bg, cc) => `<div class="areahero doche
 const catalogo = () => api.catalog().catch(() => []);
 const precisaLogin = titulo => `<div class="wrap page">${migalha([['Início', '#'], [titulo]])}<div class="wall"><h2>Entre para ver ${esc(titulo.toLowerCase())} 💚</h2><p>Seu progresso fica salvo na sua conta, em qualquer aparelho.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn dark" href="#entrar">Entrar</a><a class="btn pri" href="#criar">Criar conta</a></div></div></div>`;
 const AREA_ICO = { 'Ciclo Básico': 'micro', 'Ciclo Clínico': 'steth', 'Internato': 'syringe' };
-const TIPO_TXT = { caso: 'Casos clínicos interativos: você decide a conduta.', glossario: 'Termos médicos explicados em uma linha.', resumo: 'Resumos em tópicos, direto ao ponto.', texto: 'Textos corridos para ler com calma.', flashcards: 'Cartões para fixar com revisão espaçada.', questoes: 'Questões com gabarito comentado.', dica: 'Macetes rápidos que salvam na prova.', video: 'Videoaulas para assistir e revisar.', pdf: 'PDFs, tabelas e mapas mentais.', link: 'Links selecionados para aprofundar.', trilha: 'Roteiros de estudo passo a passo.' };
-const ORDEM_TIPOS = ['resumo', 'flashcards', 'questoes', 'caso', 'video', 'dica', 'texto', 'pdf', 'trilha', 'glossario', 'link'];
+const TIPO_TXT = { caso: 'Casos clínicos interativos: você decide a conduta.', glossario: 'Termos médicos explicados em uma linha.', resumo: 'Resumos em tópicos, direto ao ponto.', texto: 'Textos corridos para ler com calma.', flashcards: 'Cartões para fixar com revisão espaçada.', questoes: 'Questões com gabarito comentado.', dica: 'Macetes rápidos que salvam na prova.', video: 'Videoaulas para assistir e revisar.', pdf: 'PDFs, tabelas e mapas mentais.', link: 'Links selecionados para aprofundar.', trilha: 'Roteiros de estudo passo a passo.', imagem: 'ECG, raio-X e pele, com comentário.' };
+const ORDEM_TIPOS = ['resumo', 'flashcards', 'questoes', 'caso', 'video', 'dica', 'texto', 'pdf', 'imagem', 'trilha', 'glossario', 'link'];
 
-// ───────── barra de navegação das seções e menu do celular ─────────
-const SECOES = [['', 'Início', '🏠'], ['explorar', 'Explorar', '🧭'], ['trilhas', 'Trilhas', '🗺️'], ['questoes', 'Questões', '✍️'], ['tipo/caso', 'Casos clínicos', '🩺'], ['revisao', 'Revisão', '🧠'], ['plantao', 'Plantão', '🚑'], ['literatura', 'Literatura', '📚'], ['novidades', 'Novidades', '✨'], ['eu', 'Minha área', '⭐']];
-const TABBAR = [['', 'Início', '🏠'], ['explorar', 'Explorar', '🧭'], ['revisao', 'Revisar', '🧠'], ['plantao', 'Plantão', '🚑'], ['eu', 'Eu', '⭐']];
+// ───────── navegação: 5 grupos (Início, Estudar, Praticar, Plantão, Minha área) ─────────
+// Cada item: [rota, nome, emoji, tipo de material que precisa existir para aparecer (opcional)]
+const MENU = [
+  ['', 'Início', '🏠', []],
+  ['estudar', 'Estudar', '📚', [['explorar', 'Explorar matérias', '🧭'], ['trilhas', 'Trilhas', '🗺️', 'trilha'], ['glossario', 'Glossário', '🔤', 'glossario'], ['imagens', 'Imagens comentadas', '🖼️', 'imagem'], ['literatura', 'Literatura', '📖'], ['novidades', 'Novidades', '✨', '*']]],
+  ['praticar', 'Praticar', '✍️', [['questoes', 'Questões', '✍️', 'questoes'], ['simulador', 'Sala vermelha', '🚨'], ['tipo/caso', 'Casos clínicos', '🩺', 'caso'], ['revisao', 'Revisão', '🧠', 'flashcards'], ['erros', 'Caderno de erros', '📕', 'questoes']]],
+  ['plantao', 'Plantão', '🚑', [['plantao', 'Calculadoras', '🧮'], ['plantao/escores', 'Escores', '📋'], ['abcde', 'Checklist ABCDE', '⏱️'], ['plantao/materiais', 'Materiais de urgência', '🩹']]],
+  ['eu', 'Minha área', '⭐', [['eu', 'Meu progresso', '⭐'], ['prova', 'Modo prova', '📅'], ['notas', 'Anotações', '📝'], ['duvida', 'Mande sua dúvida', '💬']]]
+];
+let TEM = null; // tipos de material que existem no acervo (para esconder seções vazias)
+const visivel = it => !it[3] || !TEM || (it[3] === '*' ? TEM.size > 0 : TEM.has(it[3]));
+const filhos = g => (MENU.find(x => x[0] === g)?.[3] || []).filter(visivel);
+// a que grupo pertence a rota atual
+function grupoDaRota(h = location.hash.slice(1)) {
+  const base = h.split('/')[0];
+  if (h === 'tipo/caso' || ['questoes', 'simulado', 'erros', 'dia', 'simulador', 'revisao', 'praticar'].includes(base)) return 'praticar';
+  if (['plantao', 'abcde'].includes(base)) return 'plantao';
+  if (['eu', 'conquistas', 'prova', 'notas', 'duvida', 'perfil'].includes(base)) return 'eu';
+  if (h.startsWith('m-') || ['estudar', 'explorar', 'area', 'materia', 'tipo', 'busca', 'glossario', 'imagens', 'literatura', 'novidades', 'trilhas'].includes(base)) return 'estudar';
+  return '';
+}
 function navSecoes() {
-  const sub = document.getElementById('subnav'), tb = document.getElementById('tabbar'); if (!sub || !tb) return;
-  sub.innerHTML = `<div class="wrap">${SECOES.map(([h, t, e]) => `<a href="#${h}" data-sec="${h}"><span>${e}</span>${t}</a>`).join('')}</div>`;
-  tb.innerHTML = TABBAR.map(([h, t, e]) => `<a href="#${h}" data-sec="${h}"><span>${e}</span><b>${t}</b></a>`).join('');
+  const sub = document.getElementById('subnav'), tb = document.getElementById('tabbar'), side = document.getElementById('side'); if (!sub || !tb) return;
+  sub.innerHTML = `<div class="wrap">${MENU.map(([h, t, e]) => `<a href="#${h}" data-grp="${h}"><span>${e}</span>${t}</a>`).join('')}</div>`;
+  tb.innerHTML = MENU.map(([h, t, e]) => `<a href="#${h}" data-grp="${h}"><span>${e}</span><b>${t === 'Minha área' ? 'Eu' : t}</b></a>`).join('');
+  if (side) side.innerHTML = MENU.map(([h, t, e]) => `<div class="sd-g"><a class="sd-t" href="#${h}" data-grp="${h}"><span>${e}</span>${t}</a>${filhos(h).map(([r, n, em]) => `<a class="sd-i" href="#${r}" data-sec="${r}"><span>${em}</span>${n}</a>`).join('')}</div>`).join('')
+    + `<div class="sd-pe"><a href="#planos">Planos</a> · <a href="#sobre">Quem faz</a> · <a href="#contato">Contato</a></div>`;
   marcaSecao();
+  if (!TEM && window.api) api.catalog().then(l => { TEM = new Set(l.map(i => i.kind)); if (l.length) TEM.add('*'); navSecoes(); }).catch(() => { });
 }
 function marcaSecao() {
-  const h = location.hash.slice(1), base = h.split('/')[0];
-  const sec = h === 'tipo/caso' ? 'tipo/caso' : h.startsWith('m-') || ['area', 'materia', 'tipo', 'lista', 'busca', 'glossario'].includes(base) ? 'explorar' : ['simulado', 'erros', 'dia'].includes(base) ? 'questoes' : ['conquistas', 'prova', 'notas'].includes(base) ? 'eu' : base;
-  document.querySelectorAll('#subnav a, #tabbar a').forEach(a => a.setAttribute('aria-current', a.dataset.sec === sec ? 'page' : 'false'));
-  const at = document.querySelector('#subnav a[aria-current="page"]'); at?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  const h = location.hash.slice(1), g = grupoDaRota(h), base = h.split('/')[0];
+  document.querySelectorAll('[data-grp]').forEach(a => a.setAttribute('aria-current', a.dataset.grp === g ? 'page' : 'false'));
+  const its = [...document.querySelectorAll('#side [data-sec]')], exato = its.some(a => a.dataset.sec === h);
+  its.forEach(a => a.setAttribute('aria-current', (exato ? a.dataset.sec === h : a.dataset.sec === base) ? 'page' : 'false'));
 }
 
-// atalhos da página inicial
+// cartões dos grupos (usados na página inicial e nas páginas de cada grupo)
+const GRP_COR = { estudar: 'var(--lime)', praticar: 'var(--pink)', plantao: 'var(--sun)', eu: 'var(--lilac)' };
+const GRP_TXT = { estudar: 'Matérias, trilhas, glossário e leituras', praticar: 'Questões, casos e a sala vermelha', plantao: 'Calculadoras, escores e checklist ABCDE', eu: 'Progresso, modo prova e anotações' };
+const gruposHTML = () => `<div class="grupos">${MENU.filter(m => m[0]).map(([h, t, e], n) => `<div class="grp rv" style="--cc:${GRP_COR[h]};--i:${n}">
+  <a class="grp-h" href="#${h}"><span>${e}</span><b>${t}</b><small>${GRP_TXT[h]}</small></a>
+  <div class="grp-l">${filhos(h).map(([r, nm, em]) => `<a href="#${r}"><span>${em}</span>${nm}</a>`).join('')}</div></div>`).join('')}</div>`;
+
+// página inicial: continuar de onde parou + os quatro grupos
 const atalhosHTML = () => `<section class="atalhos"><div class="wrap">
   ${S.user ? (() => { const n = EU.sequencia(), pend = EU.pendentes().length, u = EU.dados().ult;
     return `<div class="eustrip"><a class="eu-fogo" href="#eu"><span>🔥</span><b>${n}</b><small>${n === 1 ? 'dia seguido' : 'dias seguidos'}</small></a>
       ${u ? `<a class="eu-cont" href="#m-${esc(u.id)}"><small>Continuar de onde parou</small><b>${esc(u.title)}</b></a>` : `<a class="eu-cont" href="#explorar"><small>Comece por aqui</small><b>Explorar as matérias →</b></a>`}
       <a class="eu-rev ${pend ? 'tem' : ''}" href="#revisao"><span>🧠</span><b>${pend}</b><small>${pend === 1 ? 'cartão para revisar' : 'cartões para revisar'}</small></a></div>`; })() : ''}
-  <div class="atgrid">${[['explorar', '🧭', 'Explorar', 'Todas as matérias por área', 'var(--lime)'], ['trilhas', '🗺️', 'Trilhas', 'Roteiros prontos de estudo', 'var(--sky)'], ['questoes', '✍️', 'Questões', 'Treine e veja seu desempenho', 'var(--pink)'], ['revisao', '🧠', 'Revisão', 'Flashcards no dia certo', 'var(--lilac)'], ['plantao', '🚑', 'Plantão', 'Escores e condutas rápidas', 'var(--sun)'], ['tipo/caso', '🩺', 'Casos clínicos', 'Você decide a conduta', '#7fe3c2'], ['erros', '📕', 'Caderno de erros', 'Refaça o que errou', '#ffb3a8'], ['prova', '📅', 'Modo prova', 'Cronograma até a prova', '#ffe1c4'], ['glossario', '🔤', 'Glossário', 'Termos explicados', '#f3edff'], ['literatura', '📚', 'Literatura', 'Livros e fontes indicados', '#e4ffb0'], ['novidades', '✨', 'Novidades', 'O que chegou no acervo', '#fff']]
-    .map(([h, e, t, s, c], n) => `<a class="atl rv" href="#${h}" style="--cc:${c};--i:${n}"><span>${e}</span><b>${t}</b><small>${s}</small></a>`).join('')}</div>
+  <h2 class="sec">Por onde começar</h2>
+  ${gruposHTML()}
 </div></section>`;
 
 // ───────── páginas ─────────
@@ -107,7 +135,7 @@ PAG.explorar = async () => {
   const items = await catalogo(); setTint('');
   const porCat = {}; items.forEach(i => { (porCat[i.category || ''] ||= []).push(i); });
   const nArea = a => items.filter(i => splitCat(i.category)[0] === a).length;
-  const tipos = ORDEM_TIPOS.filter(k => KIND[k]);
+  const tipos = ORDEM_TIPOS.filter(k => KIND[k] && items.some(i => i.kind === k)); // só os tipos que já têm material
   const letras = {}; Object.entries(AREAS).forEach(([a, l]) => l.forEach(d => { const L = norm(d)[0].toUpperCase(); (letras[L] ||= []).push([a, d]); }));
   items.forEach(i => { const [a, d] = splitCat(i.category); if (d && !(AREAS[a] || []).includes(d)) { const L = norm(d)[0].toUpperCase(); (letras[L] ||= []).push([a, d]); } });
   app.innerHTML = `<div class="wrap page">${migalha([['Início', '#'], ['Explorar']])}
@@ -117,7 +145,7 @@ PAG.explorar = async () => {
       <span class="acstk">${(th.sk || []).slice(0, 3).map(k => `<i>${STK[k]}</i>`).join('')}</span><b>${esc(a)}</b><small>${esc(th.tag || '')}</small>
       <span class="acmeta">${nArea(a)} materiais · ${(AREAS[a] || []).length} matérias</span>
       <span class="acg">${Object.keys(GRUPOS[a]).filter(Boolean).map(g => `<em>${esc(g)}</em>`).join('')}</span></a>`; }).join('')}</div>
-    <h2 class="sec">Por tipo de material</h2>
+    ${tipos.length ? '<h2 class="sec">Por tipo de material</h2>' : ''}
     <div class="tipos">${tipos.map((k, n) => `<a class="tipo rv" href="#tipo/${k}" style="--i:${n}"><span>${ico(k)}</span><b>${esc(KIND[k][0])}</b><small>${items.filter(i => i.kind === k).length} · ${esc(TIPO_TXT[k] || '')}</small></a>`).join('')}</div>
     <h2 class="sec">Todas as matérias de A a Z</h2>
     <div class="az-idx">${Object.keys(letras).sort().map(L => `<a href="#az-${L}" data-az="${L}">${L}</a>`).join('')}</div>

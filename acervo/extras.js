@@ -159,10 +159,10 @@ function bindLeitor() {
 function indice(el) {
   const hs = [...el.querySelectorAll('h2, h3')]; if (hs.length < 3) return;
   hs.forEach((h, n) => h.id = 'sec-' + n);
-  const nav = document.createElement('details'); nav.className = 'toc'; if (matchMedia('(min-width:1240px)').matches) nav.open = true;
+  const nav = document.createElement('details'); nav.className = 'toc'; if (matchMedia('(min-width:900px)').matches) nav.open = true;
   nav.innerHTML = `<summary>📑 Neste material</summary><div>${hs.map((h, n) => `<button type="button" class="${h.tagName === 'H3' ? 'sub' : ''}" data-s="${n}">${esc(h.textContent.replace(/^[\p{Extended_Pictographic}\s]+/u, ''))}</button>`).join('')}</div>`;
-  el.before(nav);
-  nav.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; document.getElementById('sec-' + b.dataset.s)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); if (!matchMedia('(min-width:1240px)').matches) nav.open = false; });
+  const box = document.createElement('div'); box.className = 'comtoc'; el.before(box); box.append(nav, el);
+  nav.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; document.getElementById('sec-' + b.dataset.s)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); if (!matchMedia('(min-width:900px)').matches) nav.open = false; });
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { nav.querySelectorAll('button').forEach(b => b.classList.toggle('at', b.dataset.s === e.target.id.slice(4))); } }), { rootMargin: '-20% 0px -70% 0px' }); hs.forEach(h => io.observe(h)); }
 }
 function destaques(el) {
