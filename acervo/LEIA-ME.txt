@@ -18,6 +18,34 @@ O aluno paga, manda o comprovante no WhatsApp e você libera o e-mail dele no Pa
 
 
 ══════════════════════════════════════════════
+FASE 5: MENU NOVO, PLANTÃO, SALA VERMELHA, DÚVIDAS E NEWSLETTER
+══════════════════════════════════════════════
+1) Rode o fase5.sql no Supabase (SQL Editor → cole → Run). Ele cria:
+   - tabelas newsletter, duvidas e sim_resultados (ranking da sala vermelha);
+   - o tipo de material "imagem" (imagens comentadas);
+   - materiais grátis: Gasometria em 5 passos (resumo, questões, flashcards e caso),
+     ABCDE do paciente grave (resumo e flashcards), Engasgo (OVACE) e a
+     Trilha "Emergência do zero".
+2) Suba a pasta (ou o zip medporgenz_site.zip) no Netlify.
+
+O que mudou no site:
+- Menu em 5 grupos (Início, Estudar, Praticar, Plantão, Minha área). No
+  celular fica embaixo; no tablet deitado e no computador vira barra lateral.
+  Itens sem material (ex.: Imagens, se não houver nenhuma) somem sozinhos.
+- Capa sem contadores, com faixa "Acesso antecipado" (desligue com
+  fundador: false no config.js) e caixa de newsletter (com consentimento).
+- Plantão: calculadoras (gasometria em 5 passos, P/F, ânion gap corrigido,
+  IMC e superfície corporal, Cockcroft-Gault e CKD-EPI 2021), escores,
+  Checklist ABCDE cronometrado e botão "Modo plantão" (letras grandes).
+- Sala vermelha (#simulador): paciente com monitor; cada escolha muda os
+  sinais vitais; caso da semana e ranking (só o primeiro nome).
+- Mande sua dúvida (#duvida e na página de contato). Você responde em
+  Painel → "📬 Dúvidas e newsletter", onde também copia os e-mails inscritos.
+- Tablet: índice fixo ao lado do texto; videoaula com anotações ao lado.
+- Offline: os materiais já abertos ficam salvos no aparelho; a cópia é
+  apagada quando a pessoa sai da conta.
+
+══════════════════════════════════════════════
 FASE 4: QUEM FAZ COM FOTOS, VISUAL NEUTRO E PLANOS
 ══════════════════════════════════════════════
 Rode o fase4.sql no Supabase. Depois: Painel → aba "👥 Quem faz" →
