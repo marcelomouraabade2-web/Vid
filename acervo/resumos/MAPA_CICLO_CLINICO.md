@@ -251,7 +251,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🟡 Anemia ferropriva na infância
 
 ### Neonatologia
-- 🔴 Reanimação neonatal
+- 🔴 Reanimação neonatal ✅
 - 🔴 Icterícia neonatal
 - 🔴 Desconforto respiratório do RN
 - 🔴 Infecções congênitas (TORCHS)
@@ -277,7 +277,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 Diabetes gestacional
 - 🔴 Hemorragias da primeira metade
 - 🔴 Hemorragias da segunda metade
-- 🔴 Hemorragia pós-parto
+- 🔴 Hemorragia pós-parto ✅
 - 🔴 Trabalho de parto e partograma
 - 🔴 Prematuridade e rotura de membranas
 - 🟡 Infecções na gestação
