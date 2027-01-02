@@ -38,14 +38,14 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🟡 Prescrição na gestação e lactação
 
 ### Medicina Laboratorial
-- 🔴 Hemograma
-- 🔴 Gasometria arterial
-- 🔴 Eletrólitos
-- 🔴 Função renal e hepática
+- 🔴 Hemograma ✅
+- 🔴 Gasometria arterial ✅
+- 🔴 Eletrólitos ✅
+- 🔴 Função renal e hepática ✅
 - 🔴 Sensibilidade, especificidade e valores preditivos ✅
-- 🟡 Marcadores de necrose miocárdica
-- 🟡 Líquor
-- 🟡 Urina tipo 1
+- 🟡 Marcadores de necrose miocárdica ✅
+- 🟡 Líquor ✅
+- 🟡 Urina tipo 1 ✅
 
 ### Diagnóstico por Imagem
 - 🔴 Radiografia de tórax
@@ -107,7 +107,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 Doença renal crônica ✅
 - 🔴 Distúrbios do sódio ✅
 - 🔴 Distúrbios do potássio ✅
-- 🔴 Distúrbios ácido-base
+- 🔴 Distúrbios ácido-base ✅
 - 🔴 Síndrome nefrótica e nefrítica
 - 🔴 Infecção urinária
 - 🟡 Litíase renal
@@ -123,7 +123,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🟡 Nódulo de tireoide
 - 🟡 Insuficiência adrenal
 - 🟡 Síndrome de Cushing
-- 🟡 Hiperparatireoidismo e cálcio
+- 🟡 Hiperparatireoidismo e cálcio ✅
 - 🟡 Osteoporose
 - ⚪ Hiperprolactinemia
 
@@ -416,7 +416,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 Drogas vasoativas ✅
 - 🔴 Morte encefálica ✅
 - 🟡 Sedação e analgesia ✅
-- 🟡 Distúrbios eletrolíticos graves
+- 🟡 Distúrbios eletrolíticos graves ✅
 
 ### Medicina de Família e Comunidade
 - 🔴 Princípios do SUS e da APS ✅
@@ -429,10 +429,10 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🟡 Visita domiciliar ✅
 
 ### Medicina do Trabalho
-- 🔴 Acidente de trabalho e CAT
-- 🔴 Exposição a material biológico
-- 🟡 Doenças ocupacionais (LER/DORT, pneumoconioses)
-- 🟡 Saúde do trabalhador no SUS
+- 🔴 Acidente de trabalho e CAT ✅
+- 🔴 Exposição a material biológico ✅
+- 🟡 Doenças ocupacionais (LER/DORT, pneumoconioses) ✅
+- 🟡 Saúde do trabalhador no SUS ✅
 
 ### Medicina Legal e Deontologia
 - 🔴 Código de Ética Médica ✅
@@ -443,9 +443,9 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🟡 Traumatologia forense ✅
 
 ### Medicina Baseada em Evidências
-- 🔴 Tipos de estudo
-- 🔴 Medidas de associação (RR, OR, NNT)
+- 🔴 Tipos de estudo ✅
+- 🔴 Medidas de associação (RR, OR, NNT) ✅
 - 🔴 Testes diagnósticos ✅
-- 🟡 Vieses
-- 🟡 Níveis de evidência
-- 🟡 Leitura crítica de artigos
+- 🟡 Vieses ✅
+- 🟡 Níveis de evidência ✅
+- 🟡 Leitura crítica de artigos ✅
