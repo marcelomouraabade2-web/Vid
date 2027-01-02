@@ -61,14 +61,14 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 Síndromes coronarianas agudas ✅
 - 🔴 Insuficiência cardíaca ✅
 - 🔴 Fibrilação atrial ✅
-- 🔴 ECG básico
-- 🔴 Dislipidemia e risco cardiovascular
-- 🟡 Valvopatias
-- 🟡 Endocardite infecciosa
-- 🟡 Pericardite e tamponamento
-- 🟡 Bradi e taquiarritmias
-- ⚪ Síncope
-- ⚪ Miocardiopatias
+- 🔴 ECG básico ✅
+- 🔴 Dislipidemia e risco cardiovascular ✅
+- 🟡 Valvopatias ✅
+- 🟡 Endocardite infecciosa ✅
+- 🟡 Pericardite e tamponamento ✅
+- 🟡 Bradi e taquiarritmias ✅
+- ⚪ Síncope ✅
+- ⚪ Miocardiopatias ✅
 
 ### Pneumologia
 - 🔴 Asma ✅
@@ -339,8 +339,8 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🟡 Empiema
 
 ### Cirurgia Cardiovascular
-- 🟡 Dissecção de aorta
-- ⚪ Indicações de revascularização
+- 🟡 Dissecção de aorta ✅
+- ⚪ Indicações de revascularização ✅
 
 ### Cirurgia de Cabeça e Pescoço
 - 🟡 Nódulo de tireoide (cirurgia)
