@@ -175,7 +175,7 @@ T.append(dict(
 t='Reanimação neonatal', m='Neonatologia', d='As três perguntas, o minuto de ouro, ventilação, massagem e adrenalina (SBP 2022).',
 fig=('fluxo', 'Reanimação do RN ≥ 34 semanas (SBP)', [
   ('Nasceu: a termo? respira ou chora? tônus bom?', 'sky'),
-  [('Sim: clampeamento tardio (≥ 60 s)\ne contato pele a pele', 'mint'), ('Não: passos iniciais (30 s)\naquecer, posicionar, aspirar se necessário, secar', 'sun')],
+  [('Sim: clampeamento ≥ 60 s, pele a pele\ne cuidados de rotina (não segue o fluxo)', 'mint'), ('Não: passos iniciais (30 s)\naquecer, posicionar, aspirar se necessário, secar', 'sun')],
   ('FC < 100 ou apneia/respiração irregular\n→ VPP com ar ambiente em até 60 s (minuto de ouro)', 'pink'),
   ('FC < 60 após 30 s de VPP efetiva\n→ intubar + massagem (3:1) com O₂ 100%', 'red'),
   ('FC < 60 após 60 s de massagem\n→ adrenalina IV pela veia umbilical', 'lilac')], 'Sociedade Brasileira de Pediatria. Reanimação do RN ≥ 34 semanas, 2022'),
