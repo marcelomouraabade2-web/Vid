@@ -23,7 +23,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 Neoplasias: classificação e estadiamento
 - 🟡 Aterosclerose
 - 🟡 Patologia hepática
-- 🟡 Glomerulopatias (histologia)
+- 🟡 Glomerulopatias (histologia) ✅
 - 🟡 Patologia pulmonar
 - 🟡 Patologia do colo uterino
 
@@ -95,12 +95,12 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 
 ### Hepatologia
 - 🔴 Cirrose e suas complicações ✅
-- 🔴 Hepatites virais
-- 🔴 Icterícia: abordagem
-- 🟡 Doença hepática gordurosa (MASLD)
-- 🟡 Hepatite alcoólica
-- 🟡 Carcinoma hepatocelular
-- ⚪ Insuficiência hepática aguda
+- 🔴 Hepatites virais ✅
+- 🔴 Icterícia: abordagem ✅
+- 🟡 Doença hepática gordurosa (MASLD) ✅
+- 🟡 Hepatite alcoólica ✅
+- 🟡 Carcinoma hepatocelular ✅
+- ⚪ Insuficiência hepática aguda ✅
 
 ### Nefrologia
 - 🔴 Lesão renal aguda ✅
@@ -108,10 +108,10 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 Distúrbios do sódio ✅
 - 🔴 Distúrbios do potássio ✅
 - 🔴 Distúrbios ácido-base ✅
-- 🔴 Síndrome nefrótica e nefrítica
-- 🔴 Infecção urinária
-- 🟡 Litíase renal
-- 🟡 Doença renal do diabetes
+- 🔴 Síndrome nefrótica e nefrítica ✅
+- 🔴 Infecção urinária ✅
+- 🟡 Litíase renal ✅
+- 🟡 Doença renal do diabetes ✅
 
 ### Endocrinologia e Metabologia
 - 🔴 Diabetes mellitus tipo 2: diagnóstico e tratamento ✅
@@ -368,7 +368,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 Hiperplasia prostática benigna
 - 🔴 Câncer de próstata
 - 🔴 Escroto agudo
-- 🔴 Litíase urinária
+- 🔴 Litíase urinária ✅
 - 🟡 Trauma urológico
 
 ### Ortopedia e Traumatologia
