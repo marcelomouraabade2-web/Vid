@@ -21,6 +21,7 @@ def ins(tit, cat, kind, desc, body, free):
 por_mat = {}
 for t in temas:
     assert t['m'] in grupo, t['m']
+    assert len({x['t'] for x in temas}) == len(temas), 'título repetido'
     s = slug(t['t']); cat = f"Ciclo Clínico › {t['m']}"
     tipo, tit, dados, fonte = t['fig']
     open(f'../img/resumos/{s}.svg', 'w').write(svg.fluxo(tit, dados, fonte) if tipo == 'fluxo' else svg.quadro(tit, dados, fonte))
@@ -39,10 +40,10 @@ for t in temas:
 from cobertura import COBRE
 cobertos = set()
 for t in temas:
-    for (m, a) in COBRE.get(t['t'], []):
+    for (m, a) in COBRE.get(t['t'], []) + t.get('cobre', []):
         assert m in grupo and a in dict(MAPA[grupo[m]][m]), (t['t'], m, a)
         cobertos.add((m, a))
-sem = [t['t'] for t in temas if t['t'] not in COBRE]
+sem = [t['t'] for t in temas if t['t'] not in COBRE and not t.get('cobre')]
 assert not sem, sem
 linhas = ['O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.', '', '> **Prioridade** é uma estimativa editorial com base no que mais aparece em provas de residência, Revalida e ENAMED: 🔴 cai muito · 🟡 cai às vezes · ⚪ cai pouco. ✅ = já tem resumo no site.', '',
           '> Base: Matriz de Referência do Inep para Revalida e ENAMED (Portaria Inep nº 540/2020 e matriz comum de 2025), Diretrizes Curriculares Nacionais de Medicina e temas frequentes em provas de residência.', '']

@@ -184,7 +184,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 ### Neurologia
 - 🔴 AVC isquêmico e hemorrágico ✅
 - 🔴 Cefaleias
-- 🔴 Epilepsia e estado de mal
+- 🔴 Epilepsia e estado de mal ✅
 - 🔴 Coma e rebaixamento de consciência
 - 🟡 Demências
 - 🟡 Doença de Parkinson
@@ -211,8 +211,8 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - ⚪ Síndrome de fragilidade
 
 ### Alergia e Imunologia Clínica
-- 🔴 Anafilaxia
-- 🟡 Urticária e angioedema
+- 🔴 Anafilaxia ✅
+- 🟡 Urticária e angioedema ✅
 - 🟡 Rinite alérgica
 - ⚪ Alergia alimentar
 - ⚪ Imunodeficiências primárias
@@ -300,7 +300,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 ### Anestesiologia
 - 🔴 Avaliação pré-anestésica (ASA)
 - 🟡 Anestésicos locais e toxicidade
-- 🟡 Via aérea difícil
+- 🟡 Via aérea difícil ✅
 - 🟡 Hipertermia maligna
 
 ### Cirurgia Geral
@@ -333,9 +333,9 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🟡 Insuficiência venosa crônica
 
 ### Cirurgia Torácica
-- 🔴 Pneumotórax
-- 🔴 Trauma torácico
-- 🟡 Drenagem torácica
+- 🔴 Pneumotórax ✅
+- 🔴 Trauma torácico ✅
+- 🟡 Drenagem torácica ✅
 - 🟡 Empiema
 
 ### Cirurgia Cardiovascular
@@ -398,24 +398,24 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 ## Urgência, comunidade e medicina social
 ### Urgência e Emergência
 - 🔴 Parada cardiorrespiratória (SBV e SAV) ✅
-- 🔴 Atendimento inicial ao politraumatizado (ABCDE)
-- 🔴 Choque
-- 🔴 Anafilaxia
-- 🔴 Intoxicações exógenas
+- 🔴 Atendimento inicial ao politraumatizado (ABCDE) ✅
+- 🔴 Choque ✅
+- 🔴 Anafilaxia ✅
+- 🔴 Intoxicações exógenas ✅
 - 🔴 Emergências hipertensivas ✅
-- 🔴 Crise convulsiva
+- 🔴 Crise convulsiva ✅
 - 🔴 Dor torácica na emergência ✅
-- 🔴 Via aérea e intubação
-- 🔴 Acidentes por animais peçonhentos
-- 🟡 Afogamento
+- 🔴 Via aérea e intubação ✅
+- 🔴 Acidentes por animais peçonhentos ✅
+- 🟡 Afogamento ✅
 
 ### Medicina Intensiva
 - 🔴 Sepse na UTI ✅
-- 🔴 Ventilação mecânica básica
-- 🔴 SDRA
-- 🔴 Drogas vasoativas
-- 🔴 Morte encefálica
-- 🟡 Sedação e analgesia
+- 🔴 Ventilação mecânica básica ✅
+- 🔴 SDRA ✅
+- 🔴 Drogas vasoativas ✅
+- 🔴 Morte encefálica ✅
+- 🟡 Sedação e analgesia ✅
 - 🟡 Distúrbios eletrolíticos graves
 
 ### Medicina de Família e Comunidade
