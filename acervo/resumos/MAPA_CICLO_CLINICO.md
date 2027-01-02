@@ -205,35 +205,35 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 
 ### Geriatria
 - 🔴 Delirium no idoso ✅
-- 🟡 Avaliação geriátrica ampla
-- 🟡 Quedas
-- 🟡 Polifarmácia e critérios de Beers
-- ⚪ Síndrome de fragilidade
+- 🟡 Avaliação geriátrica ampla ✅
+- 🟡 Quedas ✅
+- 🟡 Polifarmácia e critérios de Beers ✅
+- ⚪ Síndrome de fragilidade ✅
 
 ### Alergia e Imunologia Clínica
 - 🔴 Anafilaxia ✅
 - 🟡 Urticária e angioedema ✅
-- 🟡 Rinite alérgica
-- ⚪ Alergia alimentar
-- ⚪ Imunodeficiências primárias
+- 🟡 Rinite alérgica ✅
+- ⚪ Alergia alimentar ✅
+- ⚪ Imunodeficiências primárias ✅
 
 ### Nutrologia
-- 🟡 Avaliação nutricional
-- 🟡 Terapia nutricional enteral e parenteral
-- 🟡 Síndrome de realimentação
-- ⚪ Deficiências de vitaminas
+- 🟡 Avaliação nutricional ✅
+- 🟡 Terapia nutricional enteral e parenteral ✅
+- 🟡 Síndrome de realimentação ✅
+- ⚪ Deficiências de vitaminas ✅
 
 ### Cuidados Paliativos
-- 🔴 Princípios e comunicação de más notícias (SPIKES)
-- 🔴 Controle da dor (escada analgésica)
-- 🟡 Controle de sintomas
-- 🟡 Últimos dias de vida
+- 🔴 Princípios e comunicação de más notícias (SPIKES) ✅
+- 🔴 Controle da dor (escada analgésica) ✅
+- 🟡 Controle de sintomas ✅
+- 🟡 Últimos dias de vida ✅
 
 ### Genética Médica
-- 🟡 Padrões de herança
-- 🟡 Síndrome de Down
-- 🟡 Triagem neonatal
-- ⚪ Aconselhamento genético
+- 🟡 Padrões de herança ✅
+- 🟡 Síndrome de Down ✅
+- 🟡 Triagem neonatal ✅
+- ⚪ Aconselhamento genético ✅
 
 ## Saúde da Criança e da Mulher
 ### Pediatria
@@ -256,7 +256,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 Desconforto respiratório do RN
 - 🔴 Infecções congênitas (TORCHS)
 - 🟡 Sepse neonatal
-- 🟡 Triagem neonatal
+- 🟡 Triagem neonatal ✅
 - 🟡 RN de mãe diabética
 
 ### Ginecologia
