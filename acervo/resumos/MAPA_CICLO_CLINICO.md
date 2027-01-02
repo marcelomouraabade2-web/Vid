@@ -42,7 +42,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 Gasometria arterial
 - 🔴 Eletrólitos
 - 🔴 Função renal e hepática
-- 🔴 Sensibilidade, especificidade e valores preditivos
+- 🔴 Sensibilidade, especificidade e valores preditivos ✅
 - 🟡 Marcadores de necrose miocárdica
 - 🟡 Líquor
 - 🟡 Urina tipo 1
@@ -106,7 +106,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 Lesão renal aguda ✅
 - 🔴 Doença renal crônica ✅
 - 🔴 Distúrbios do sódio ✅
-- 🔴 Distúrbios do potássio
+- 🔴 Distúrbios do potássio ✅
 - 🔴 Distúrbios ácido-base
 - 🔴 Síndrome nefrótica e nefrítica
 - 🔴 Infecção urinária
@@ -116,7 +116,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 ### Endocrinologia e Metabologia
 - 🔴 Diabetes mellitus tipo 2: diagnóstico e tratamento ✅
 - 🔴 Diabetes tipo 1 e insulinoterapia
-- 🔴 Cetoacidose e estado hiperosmolar
+- 🔴 Cetoacidose e estado hiperosmolar ✅
 - 🔴 Hipotireoidismo ✅
 - 🔴 Hipertireoidismo ✅
 - 🔴 Obesidade
@@ -129,7 +129,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 
 ### Hematologia
 - 🔴 Anemias: abordagem ✅
-- 🔴 Anemia ferropriva
+- 🔴 Anemia ferropriva ✅
 - 🔴 Anemias hemolíticas e falciforme
 - 🔴 Trombofilias e TVP
 - 🟡 Anemias megaloblásticas
@@ -159,13 +159,13 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 
 ### Infectologia
 - 🔴 Sepse e choque séptico ✅
-- 🔴 HIV/aids
+- 🔴 HIV/aids ✅
 - 🔴 Dengue, chikungunya e zika ✅
 - 🔴 Meningites ✅
 - 🔴 Sífilis ✅
 - 🔴 Tuberculose (tratamento) ✅
 - 🔴 Hanseníase
-- 🔴 Profilaxia pós-exposição
+- 🔴 Profilaxia pós-exposição ✅
 - 🟡 Infecções relacionadas à assistência
 - 🟡 Leishmanioses
 - 🟡 Malária
@@ -182,7 +182,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🟡 Farmacodermias graves (SSJ/NET)
 
 ### Neurologia
-- 🔴 AVC isquêmico e hemorrágico
+- 🔴 AVC isquêmico e hemorrágico ✅
 - 🔴 Cefaleias
 - 🔴 Epilepsia e estado de mal
 - 🔴 Coma e rebaixamento de consciência
@@ -193,9 +193,9 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - ⚪ Esclerose múltipla
 
 ### Psiquiatria
-- 🔴 Depressão
+- 🔴 Depressão ✅
 - 🔴 Transtornos de ansiedade
-- 🔴 Risco de suicídio
+- 🔴 Risco de suicídio ✅
 - 🔴 Dependência química e abstinência alcoólica
 - 🔴 Delirium
 - 🟡 Transtorno bipolar
@@ -240,12 +240,12 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 Crescimento e desenvolvimento
 - 🔴 Aleitamento materno
 - 🔴 Calendário vacinal
-- 🔴 Infecções respiratórias (bronquiolite, pneumonia)
-- 🔴 Diarreia e desidratação
+- 🔴 Infecções respiratórias (bronquiolite, pneumonia) ✅
+- 🔴 Diarreia e desidratação ✅
 - 🔴 Doenças exantemáticas
 - 🔴 Emergências pediátricas (PALS)
 - 🟡 Febre sem sinais localizatórios
-- 🟡 Asma na criança ✅
+- 🟡 Asma na criança
 - 🟡 Infecção urinária na criança
 - 🟡 Maus-tratos
 - 🟡 Anemia ferropriva na infância
@@ -262,7 +262,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 ### Ginecologia
 - 🔴 Sangramento uterino anormal
 - 🔴 Anticoncepção
-- 🔴 Rastreio do câncer do colo do útero
+- 🔴 Rastreio do câncer do colo do útero ✅
 - 🔴 Infecções sexualmente transmissíveis e corrimentos
 - 🔴 Síndrome dos ovários policísticos
 - 🟡 Endometriose
@@ -273,7 +273,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 
 ### Obstetrícia
 - 🔴 Pré-natal
-- 🔴 Síndromes hipertensivas da gestação
+- 🔴 Síndromes hipertensivas da gestação ✅
 - 🔴 Diabetes gestacional
 - 🔴 Hemorragias da primeira metade
 - 🔴 Hemorragias da segunda metade
@@ -304,7 +304,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🟡 Hipertermia maligna
 
 ### Cirurgia Geral
-- 🔴 Abdome agudo inflamatório (apendicite, colecistite)
+- 🔴 Abdome agudo inflamatório (apendicite, colecistite) ✅
 - 🔴 Abdome agudo obstrutivo
 - 🔴 Abdome agudo perfurativo e vascular
 - 🔴 Hérnias da parede abdominal
@@ -348,7 +348,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - ⚪ Câncer de boca e laringe
 
 ### Cirurgia Plástica e Queimados
-- 🔴 Queimaduras: cálculo e reposição
+- 🔴 Queimaduras: cálculo e reposição ✅
 - 🟡 Úlceras por pressão
 - ⚪ Enxertos e retalhos
 
@@ -359,8 +359,8 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🟡 Atresias e malformações
 
 ### Neurocirurgia
-- 🔴 Trauma cranioencefálico
-- 🔴 Hematomas extra e subdural
+- 🔴 Trauma cranioencefálico ✅
+- 🔴 Hematomas extra e subdural ✅
 - 🟡 Hipertensão intracraniana
 - 🟡 Trauma raquimedular
 
@@ -397,20 +397,20 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 
 ## Urgência, comunidade e medicina social
 ### Urgência e Emergência
-- 🔴 Parada cardiorrespiratória (SBV e SAV)
+- 🔴 Parada cardiorrespiratória (SBV e SAV) ✅
 - 🔴 Atendimento inicial ao politraumatizado (ABCDE)
-- 🔴 Choque ✅
+- 🔴 Choque
 - 🔴 Anafilaxia
 - 🔴 Intoxicações exógenas
-- 🔴 Emergências hipertensivas
+- 🔴 Emergências hipertensivas ✅
 - 🔴 Crise convulsiva
-- 🔴 Dor torácica na emergência
+- 🔴 Dor torácica na emergência ✅
 - 🔴 Via aérea e intubação
 - 🔴 Acidentes por animais peçonhentos
 - 🟡 Afogamento
 
 ### Medicina Intensiva
-- 🔴 Sepse na UTI
+- 🔴 Sepse na UTI ✅
 - 🔴 Ventilação mecânica básica
 - 🔴 SDRA
 - 🔴 Drogas vasoativas
@@ -445,7 +445,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 ### Medicina Baseada em Evidências
 - 🔴 Tipos de estudo
 - 🔴 Medidas de associação (RR, OR, NNT)
-- 🔴 Testes diagnósticos
+- 🔴 Testes diagnósticos ✅
 - 🟡 Vieses
 - 🟡 Níveis de evidência
 - 🟡 Leitura crítica de artigos

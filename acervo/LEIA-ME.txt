@@ -119,3 +119,20 @@ COMO MONTAR UMA TRILHA (tipo "Trilha"): escreva as etapas com # Semana 1,
 
 SELOS: marque Alto rendimento, Cai muito ou Nível residência no painel.
 DUPLICAR: no painel, use "Duplicar" para criar um material parecido rápido.
+
+══════════════════════════════════════════════
+FASE 6: RESUMOS DO CICLO CLÍNICO (38 TEMAS, 115 MATERIAIS)
+══════════════════════════════════════════════
+1) Rode o fase5.sql (se ainda não rodou) e depois resumos/resumos_ciclo_clinico.sql
+   no Supabase (SQL Editor → cole → Run). Ele cria:
+   - 38 resumos (só para membros), cada um com figura, pegadinhas, "como cai" e referências;
+   - 38 decks de flashcards e 38 listas de questões comentadas (grátis);
+   - o material grátis "Mapa do Ciclo Clínico: o que estudar" (339 assuntos, ✅ = tem resumo).
+   Pode rodar de novo sem duplicar: ele apaga e recria pelos títulos.
+2) Suba o zip no Netlify: as figuras ficam em img/resumos/*.svg.
+3) Para mudar o que é grátis: em resumos/gerar.py, RESUMO_GRATIS e TREINO_GRATIS;
+   depois rode  python3 gerar.py  dentro de resumos/ e use o .sql novo.
+4) Para criar mais temas: copie o formato de resumos/temas1.py (ou crie temas7.py),
+   marque em resumos/cobertura.py quais assuntos do mapa o tema cobre e rode gerar.py.
+5) REVISE antes de divulgar: doses e condutas seguem as diretrizes citadas em cada
+   resumo, mas conferir a versão vigente é obrigatório (selo "revisado em").

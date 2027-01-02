@@ -36,7 +36,14 @@ for t in temas:
     md = f"# {t['t']}\n*{cat}*\n\n" + corpo.replace('](img/', '](../../img/') + '\n\n## Flashcards\n' + '\n'.join(f'- **{a}**: {b}' for a, b in t['flash']) + '\n\n## Questões\n' + qs + '\n'
     open(f"saida/{slug(t['m'])}--{s}.md", 'w').write(md)
 # mapa do ciclo clínico (material grátis, tipo texto)
-feitos = {t['t'] for t in temas}
+from cobertura import COBRE
+cobertos = set()
+for t in temas:
+    for (m, a) in COBRE.get(t['t'], []):
+        assert m in grupo and a in dict(MAPA[grupo[m]][m]), (t['t'], m, a)
+        cobertos.add((m, a))
+sem = [t['t'] for t in temas if t['t'] not in COBRE]
+assert not sem, sem
 linhas = ['O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.', '', '> **Prioridade** é uma estimativa editorial com base no que mais aparece em provas de residência, Revalida e ENAMED: 🔴 cai muito · 🟡 cai às vezes · ⚪ cai pouco. ✅ = já tem resumo no site.', '',
           '> Base: Matriz de Referência do Inep para Revalida e ENAMED (Portaria Inep nº 540/2020 e matriz comum de 2025), Diretrizes Curriculares Nacionais de Medicina e temas frequentes em provas de residência.', '']
 ic = {'A': '🔴', 'M': '🟡', 'B': '⚪'}
@@ -45,7 +52,7 @@ for g, ms in MAPA.items():
     for m, ass in ms.items():
         linhas.append(f'### {m}')
         for a, p in sorted(ass, key=lambda x: 'AMB'.index(x[1])):
-            linhas.append(f"- {ic[p]} {a}{' ✅' if any(a.lower() in f.lower() or f.lower() in a.lower() for f in feitos) else ''}")
+            linhas.append(f"- {ic[p]} {a}{' ✅' if (m, a) in cobertos else ''}")
         linhas.append('')
 mapa_md = '\n'.join(linhas)
 ins('Mapa do Ciclo Clínico: o que estudar', 'Ciclo Clínico › Medicina Baseada em Evidências', 'texto', 'Todas as matérias do ciclo clínico e seus assuntos, por prioridade de prova.', mapa_md, True)
