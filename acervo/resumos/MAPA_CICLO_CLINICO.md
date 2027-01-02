@@ -76,22 +76,22 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 Pneumonia adquirida na comunidade ✅
 - 🔴 Tromboembolismo pulmonar ✅
 - 🔴 Tuberculose ✅
-- 🟡 Derrame pleural
-- 🟡 Nódulo pulmonar e câncer de pulmão
-- 🟡 Espirometria
-- ⚪ Doenças intersticiais
-- ⚪ Apneia do sono
+- 🟡 Derrame pleural ✅
+- 🟡 Nódulo pulmonar e câncer de pulmão ✅
+- 🟡 Espirometria ✅
+- ⚪ Doenças intersticiais ✅
+- ⚪ Apneia do sono ✅
 
 ### Gastroenterologia
-- 🔴 Doença do refluxo gastroesofágico
-- 🔴 Doença ulcerosa péptica e H. pylori
+- 🔴 Doença do refluxo gastroesofágico ✅
+- 🔴 Doença ulcerosa péptica e H. pylori ✅
 - 🔴 Hemorragia digestiva alta e baixa ✅
 - 🔴 Pancreatite aguda ✅
-- 🔴 Câncer colorretal e rastreio
-- 🟡 Doenças inflamatórias intestinais
-- 🟡 Diarreia aguda e crônica
-- 🟡 Síndrome do intestino irritável
-- 🟡 Doença celíaca
+- 🔴 Câncer colorretal e rastreio ✅
+- 🟡 Doenças inflamatórias intestinais ✅
+- 🟡 Diarreia aguda e crônica ✅
+- 🟡 Síndrome do intestino irritável ✅
+- 🟡 Doença celíaca ✅
 
 ### Hepatologia
 - 🔴 Cirrose e suas complicações ✅
@@ -323,7 +323,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 Diverticulite
 - 🟡 Doença hemorroidária
 - 🟡 Fissura e fístula anal
-- 🟡 Câncer colorretal (cirurgia)
+- 🟡 Câncer colorretal (cirurgia) ✅
 
 ### Cirurgia Vascular
 - 🔴 Oclusão arterial aguda
@@ -336,7 +336,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 Pneumotórax ✅
 - 🔴 Trauma torácico ✅
 - 🟡 Drenagem torácica ✅
-- 🟡 Empiema
+- 🟡 Empiema ✅
 
 ### Cirurgia Cardiovascular
 - 🟡 Dissecção de aorta ✅
