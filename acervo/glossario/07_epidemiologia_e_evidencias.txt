@@ -1,0 +1,42 @@
+TÍTULO: Glossário de epidemiologia e evidências
+DISCIPLINA: Ciclo Básico › Epidemiologia
+TIPO: glossario
+DESCRIÇÃO: Medidas, estudos e estatística para ler artigos e cair bem na prova.
+
+# D
+Duplo-cego :: Desenho em que nem participantes nem pesquisadores sabem quem recebe a intervenção.
+# E
+Endemia :: Ocorrência de uma doença em frequência habitual e esperada em uma região.
+Ensaio clínico randomizado :: Estudo experimental em que a intervenção é distribuída por sorteio entre os grupos.
+Epidemia :: Aumento de casos acima do esperado em uma região e período.
+Especificidade :: Capacidade de um teste de dar negativo nos não doentes (poucos falsos positivos).
+Estudo caso-controle :: Estudo que parte de doentes e não doentes e investiga exposições no passado.
+Estudo de coorte :: Estudo que acompanha expostos e não expostos ao longo do tempo para ver quem desenvolve o desfecho.
+Estudo transversal :: Estudo que avalia exposição e desfecho no mesmo momento, como uma fotografia.
+# F
+Fator de confusão :: Variável associada à exposição e ao desfecho que distorce a associação entre eles.
+# I
+Incidência :: Número de casos novos de uma doença em uma população, em determinado período.
+Intervalo de confiança :: Faixa de valores que, com certa confiança, contém o verdadeiro valor do efeito na população.
+# L
+Letalidade :: Proporção de óbitos entre os doentes de uma doença.
+# M
+Metanálise :: Combinação estatística dos resultados de vários estudos sobre a mesma pergunta.
+Mortalidade :: Número de óbitos em relação à população total em risco.
+# N
+Número necessário para tratar :: Quantos pacientes precisam ser tratados para evitar um desfecho; é o inverso da redução absoluta de risco.
+# O
+Odds ratio :: Razão de chances entre expostos e não expostos; típica dos estudos caso-controle.
+# P
+Pandemia :: Epidemia que se espalha por vários países e continentes.
+Prevalência :: Número total de casos existentes (novos e antigos) em uma população, em determinado momento.
+# R
+Risco relativo :: Razão entre o risco de doença nos expostos e nos não expostos; usado em estudos de coorte.
+# S
+Sensibilidade :: Capacidade de um teste de dar positivo nos doentes (poucos falsos negativos).
+Surto :: Epidemia localizada, restrita a um grupo ou área pequena.
+# V
+Valor de p :: Probabilidade de obter um resultado igual ou mais extremo se não houvesse efeito real.
+Valor preditivo negativo :: Probabilidade de não ter a doença quando o teste é negativo; depende da prevalência.
+Valor preditivo positivo :: Probabilidade de ter a doença quando o teste é positivo; depende da prevalência.
+Viés :: Erro sistemático que desvia os resultados de um estudo da verdade.

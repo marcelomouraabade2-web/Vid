@@ -1,0 +1,44 @@
+TÍTULO: Glossário de ginecologia e obstetrícia
+DISCIPLINA: Ciclo Clínico › Obstetrícia
+TIPO: glossario
+DESCRIÇÃO: Termos de GO em uma linha.
+
+# A
+Aborto :: Interrupção da gestação antes de 20 a 22 semanas ou com feto abaixo de 500 g.
+Amenorreia :: Ausência de menstruação.
+# C
+Climatério :: Transição da fase reprodutiva para a não reprodutiva da mulher.
+Colpocitologia :: Exame preventivo (Papanicolau) que rastreia lesões precursoras do câncer do colo do útero.
+# D
+Descolamento prematuro de placenta :: Separação da placenta antes do parto, com dor, hipertonia uterina e sangramento.
+Diabetes gestacional :: Hiperglicemia diagnosticada pela primeira vez na gestação, sem critérios de diabetes prévio.
+Dismenorreia :: Dor associada à menstruação.
+DUM :: Data da última menstruação, usada para calcular a idade gestacional e a data provável do parto.
+# E
+Eclâmpsia :: Convulsões em gestante com pré-eclâmpsia, sem outra causa.
+Endometriose :: Presença de tecido semelhante ao endométrio fora do útero, causando dor e infertilidade.
+# G
+Gesta e para :: Número de gestações (G) e de partos (P) de uma mulher; A indica abortos.
+Gravidez ectópica :: Implantação do embrião fora da cavidade uterina, mais frequentemente na tuba.
+# H
+Hemorragia pós-parto :: Sangramento excessivo após o parto; uma das principais causas de morte materna.
+# I
+Idade gestacional :: Tempo de gestação contado a partir da data da última menstruação ou pela ultrassonografia.
+# M
+Menarca :: Primeira menstruação.
+Menopausa :: Última menstruação, confirmada após 12 meses de amenorreia.
+Mioma uterino :: Tumor benigno do músculo do útero.
+# P
+Partograma :: Registro gráfico da evolução do trabalho de parto.
+Placenta prévia :: Placenta implantada sobre ou perto do orifício interno do colo uterino; causa sangramento indolor.
+Pré-eclâmpsia :: Hipertensão após 20 semanas de gestação com proteinúria ou lesão de órgão-alvo.
+Pré-natal :: Acompanhamento da gestante para prevenir, detectar e tratar complicações.
+Puerpério :: Período após o parto em que o organismo materno retorna ao estado pré-gravídico.
+# R
+Rotura prematura de membranas :: Rompimento da bolsa amniótica antes do início do trabalho de parto.
+# S
+Sangramento uterino anormal :: Sangramento com alteração de volume, duração, frequência ou regularidade do ciclo.
+Síndrome dos ovários policísticos :: Distúrbio com irregularidade menstrual, sinais de hiperandrogenismo e/ou ovários policísticos.
+Síndrome HELLP :: Hemólise, elevação de enzimas hepáticas e plaquetopenia; forma grave de pré-eclâmpsia.
+# T
+Trabalho de parto prematuro :: Trabalho de parto antes de 37 semanas de gestação.

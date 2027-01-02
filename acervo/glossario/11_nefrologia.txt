@@ -1,0 +1,40 @@
+TÍTULO: Glossário de nefrologia
+DISCIPLINA: Ciclo Clínico › Nefrologia
+TIPO: glossario
+DESCRIÇÃO: Termos do rim, eletrólitos e equilíbrio ácido-base.
+
+# A
+Acidose metabólica :: Redução do pH por queda do bicarbonato.
+Albuminúria :: Perda de albumina na urina; marcador precoce de lesão renal.
+Alcalose metabólica :: Aumento do pH por elevação do bicarbonato.
+Ânion gap :: Diferença calculada entre cátions e ânions medidos: Na⁺ − (Cl⁻ + HCO₃⁻); ajuda a classificar a acidose metabólica.
+Azotemia :: Aumento de ureia e creatinina no sangue.
+# C
+Cistite :: Infecção ou inflamação da bexiga.
+Cólica nefrética :: Dor lombar intensa em cólica, irradiada para a virilha, por cálculo no trato urinário.
+Creatinina :: Produto do metabolismo muscular usado como marcador da função renal.
+# D
+Diálise :: Terapia que substitui parte da função renal removendo toxinas e líquido do sangue.
+Diálise peritoneal :: Diálise que usa o peritônio como membrana filtrante.
+Doença renal crônica :: Alteração da estrutura ou função renal presente por mais de 3 meses.
+# G
+Glomerulonefrite :: Inflamação dos glomérulos renais.
+# H
+Hemodiálise :: Diálise em que o sangue passa por um filtro externo (dialisador).
+Hidronefrose :: Dilatação da pelve e dos cálices renais por obstrução ao fluxo de urina.
+Hipercalemia :: Potássio sérico acima do valor de referência; pode causar arritmias graves.
+Hipernatremia :: Sódio sérico acima do valor de referência.
+Hipocalemia :: Potássio sérico abaixo do valor de referência.
+Hiponatremia :: Sódio sérico abaixo do valor de referência.
+# L
+Lesão renal aguda :: Queda abrupta da função renal, com aumento da creatinina e/ou redução da diurese.
+# N
+Nefrolitíase :: Formação de cálculos nos rins.
+# P
+Pielonefrite :: Infecção do rim e da pelve renal, geralmente com febre e dor lombar.
+Proteinúria :: Presença de proteína na urina acima do normal.
+# S
+Síndrome nefrítica :: Hematúria, edema, hipertensão e redução da função renal por inflamação glomerular.
+Síndrome nefrótica :: Proteinúria maciça, hipoalbuminemia, edema e dislipidemia.
+# U
+Uremia :: Síndrome clínica da insuficiência renal avançada, com toxinas acumuladas.

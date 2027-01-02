@@ -1,0 +1,54 @@
+TÍTULO: Glossário de urgência e emergência
+DISCIPLINA: Ciclo Clínico › Urgência e Emergência
+TIPO: glossario
+DESCRIÇÃO: O vocabulário da sala vermelha em uma linha.
+
+# A
+ABCDE :: Sequência de avaliação do paciente grave: via aérea, respiração, circulação, neurológico e exposição.
+Acesso intraósseo :: Via de infusão pela medula óssea, usada quando o acesso venoso não é obtido rapidamente.
+Acesso venoso calibroso :: Cateter venoso periférico de grosso calibre, que permite infusão rápida de volume.
+Adrenalina :: Catecolamina usada na parada cardíaca e como primeira escolha na anafilaxia.
+Anafilaxia :: Reação alérgica grave e sistêmica, de início rápido, com risco de morte.
+Avaliação primária :: Avaliação inicial e rápida do paciente grave para identificar e tratar ameaças imediatas à vida.
+Avaliação secundária :: Exame detalhado da cabeça aos pés, feito após estabilizar o paciente.
+# C
+Choque :: Estado de perfusão tecidual inadequada, com oferta de oxigênio insuficiente para as necessidades dos tecidos.
+Choque cardiogênico :: Choque por falência da bomba cardíaca.
+Choque distributivo :: Choque por vasodilatação e má distribuição do fluxo, como na sepse e na anafilaxia.
+Choque hipovolêmico :: Choque por perda de volume sanguíneo ou de líquidos.
+Choque obstrutivo :: Choque por obstrução ao fluxo, como no tamponamento, no pneumotórax hipertensivo e na embolia pulmonar.
+Classificação de risco :: Sistema de triagem por cores que define o tempo máximo para o atendimento.
+Colar cervical :: Dispositivo que limita o movimento do pescoço em vítimas com suspeita de lesão da coluna cervical.
+# D
+DEA :: Desfibrilador externo automático: aparelho que analisa o ritmo e orienta o choque em leigos e profissionais.
+# E
+Emergência :: Situação com risco iminente de morte ou de lesão grave, que exige atendimento imediato.
+Enchimento capilar :: Tempo para a cor voltar após comprimir a pele ou a unha; lentificado sugere má perfusão.
+# G
+Golden hour :: Primeira hora após o trauma, em que o tratamento adequado mais reduz a mortalidade.
+# H
+Hipotermia no trauma :: Queda da temperatura do paciente traumatizado, que piora a coagulação e o prognóstico.
+# I
+Intoxicação exógena :: Efeitos nocivos causados por substância externa, como medicamentos, drogas ou produtos químicos.
+# P
+Parada cardiorrespiratória :: Cessação da atividade mecânica do coração, com ausência de pulso e de respiração eficaz.
+# Q
+Queimadura de espessura total :: Queimadura que destrói toda a derme; é indolor no centro e costuma exigir enxerto.
+# R
+RCP :: Reanimação cardiopulmonar: compressões torácicas e ventilações para manter a circulação na parada.
+Regra dos nove :: Método para estimar a superfície corporal queimada em adultos, dividindo o corpo em regiões de 9%.
+Retorno da circulação espontânea :: Volta do pulso e da circulação eficaz após manobras de reanimação.
+Ritmo chocável :: Ritmo de parada tratado com desfibrilação: fibrilação ventricular e taquicardia ventricular sem pulso.
+Rolamento em bloco :: Manobra que gira o paciente mantendo o alinhamento da coluna.
+# S
+Sala vermelha :: Área do pronto-socorro destinada ao atendimento de pacientes graves e instáveis.
+Sequência rápida de intubação :: Técnica de intubação com sedação e bloqueio neuromuscular quase simultâneos, para reduzir o risco de aspiração.
+# T
+Tríade letal :: Hipotermia, acidose e coagulopatia: combinação que eleva muito a mortalidade no trauma.
+Triagem :: Classificação dos pacientes por gravidade para definir a prioridade de atendimento.
+# U
+Urgência :: Situação que exige atendimento rápido, mas sem risco imediato de morte.
+# V
+Via aérea definitiva :: Tubo na traqueia com balonete insuflado, fixado e conectado a fonte de oxigênio.
+# X
+XABCDE :: Variação do ABCDE no trauma que começa pelo controle de hemorragia exsanguinante (X).

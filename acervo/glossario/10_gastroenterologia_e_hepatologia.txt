@@ -1,0 +1,46 @@
+TÍTULO: Glossário de gastroenterologia e hepatologia
+DISCIPLINA: Ciclo Clínico › Gastroenterologia
+TIPO: glossario
+DESCRIÇÃO: Termos do aparelho digestivo e do fígado em uma linha.
+
+# A
+Asterixe :: Tremor em "bater de asas" ao estender as mãos, típico da encefalopatia hepática.
+# C
+Cirrose :: Fibrose hepática difusa com nódulos de regeneração e perda da arquitetura normal do fígado.
+Colangite :: Infecção das vias biliares, geralmente por obstrução.
+Colecistite :: Inflamação da vesícula biliar, geralmente por obstrução do ducto cístico por cálculo.
+Coledocolitíase :: Presença de cálculo no ducto colédoco.
+Colelitíase :: Presença de cálculos na vesícula biliar.
+Colonoscopia :: Exame que visualiza o cólon e o reto com câmera flexível.
+Constipação :: Evacuações infrequentes, difíceis ou incompletas.
+# D
+Diarreia :: Aumento da frequência ou da fluidez das evacuações.
+Dispepsia :: Dor ou desconforto na parte superior do abdome, como empachamento e saciedade precoce.
+Doença celíaca :: Enteropatia autoimune desencadeada pelo glúten em pessoas predispostas.
+Doença de Crohn :: Inflamação transmural que pode acometer qualquer parte do tubo digestivo, de forma descontínua.
+Doença do refluxo gastroesofágico :: Retorno do conteúdo gástrico para o esôfago, causando sintomas ou lesões.
+Doença inflamatória intestinal :: Grupo de doenças inflamatórias crônicas do intestino: doença de Crohn e retocolite ulcerativa.
+# E
+Encefalopatia hepática :: Disfunção cerebral causada por insuficiência hepática, de confusão leve a coma.
+Endoscopia digestiva alta :: Exame que visualiza esôfago, estômago e duodeno com câmera flexível.
+Esôfago de Barrett :: Metaplasia intestinal do epitélio do esôfago distal, secundária ao refluxo crônico.
+Esteatose hepática :: Acúmulo de gordura nas células do fígado.
+# H
+Helicobacter pylori :: Bactéria que coloniza o estômago, associada a gastrite, úlcera e câncer gástrico.
+Hemorragia digestiva alta :: Sangramento acima do ângulo de Treitz, manifestado por hematêmese ou melena.
+Hemorragia digestiva baixa :: Sangramento abaixo do ângulo de Treitz, manifestado geralmente por hematoquezia.
+Hepatite :: Inflamação do fígado, de causa viral, alcoólica, medicamentosa ou autoimune.
+Hipertensão portal :: Aumento da pressão no sistema venoso portal, comum na cirrose.
+# P
+Pancreatite aguda :: Inflamação aguda do pâncreas, geralmente por cálculos biliares ou álcool.
+Peritonite bacteriana espontânea :: Infecção do líquido ascítico sem foco intra-abdominal evidente.
+# R
+Retocolite ulcerativa :: Inflamação da mucosa do cólon, contínua, a partir do reto.
+# S
+Síndrome do intestino irritável :: Distúrbio funcional com dor abdominal e alteração do hábito intestinal, sem lesão estrutural.
+# T
+Tenesmo :: Sensação de evacuação incompleta, com vontade persistente de evacuar.
+# U
+Úlcera péptica :: Lesão da mucosa do estômago ou do duodeno, associada principalmente a H. pylori e anti-inflamatórios.
+# V
+Varizes esofágicas :: Veias dilatadas no esôfago por hipertensão portal, com risco de sangramento grave.

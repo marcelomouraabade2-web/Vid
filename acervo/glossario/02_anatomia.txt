@@ -1,0 +1,54 @@
+TÍTULO: Glossário de anatomia
+DISCIPLINA: Ciclo Básico › Anatomia Humana
+TIPO: glossario
+DESCRIÇÃO: Termos de posição, planos e estruturas anatômicas.
+
+# A
+Abdução :: Movimento que afasta o segmento do plano mediano.
+Adução :: Movimento que aproxima o segmento do plano mediano.
+Anastomose :: Comunicação entre dois vasos ou estruturas tubulares.
+Anterior :: Mais próximo da frente do corpo; sinônimo de ventral.
+Aponeurose :: Tendão achatado e largo que liga um músculo a outra estrutura.
+# C
+Caudal :: Em direção aos pés ou à cauda; sinônimo de inferior.
+Contralateral :: Do lado oposto do corpo.
+Cranial :: Em direção à cabeça; sinônimo de superior.
+# D
+Diáfise :: Corpo (parte central) de um osso longo.
+Distal :: Mais afastado da raiz do membro ou do ponto de origem.
+# E
+Epífise :: Extremidade de um osso longo.
+Extensão :: Movimento que aumenta o ângulo entre dois segmentos articulados.
+# F
+Fáscia :: Lâmina de tecido conjuntivo que envolve músculos, vasos e órgãos.
+Flexão :: Movimento que diminui o ângulo entre dois segmentos articulados.
+Forame :: Abertura ou orifício em um osso, por onde passam vasos e nervos.
+Fossa :: Depressão rasa na superfície de um osso ou órgão.
+# H
+Hilo :: Região de um órgão por onde entram e saem vasos, nervos e ductos.
+# I
+Inserção muscular :: Inserção mais móvel do músculo, geralmente distal.
+Ipsilateral :: Do mesmo lado do corpo.
+# L
+Lateral :: Mais afastado do plano mediano.
+# M
+Medial :: Mais próximo do plano mediano.
+Mediastino :: Região central do tórax entre os pulmões, que contém coração, grandes vasos, traqueia e esôfago.
+# O
+Origem muscular :: Inserção mais fixa do músculo, geralmente proximal.
+# P
+Peritônio :: Membrana serosa que reveste a cavidade abdominal e boa parte de suas vísceras.
+Plano coronal :: Plano vertical que divide o corpo em partes anterior e posterior; também chamado frontal.
+Plano mediano :: Plano sagital que passa pelo meio do corpo, dividindo-o em metades iguais.
+Plano sagital :: Plano vertical que divide o corpo em partes direita e esquerda.
+Plano transversal :: Plano horizontal que divide o corpo em partes superior e inferior; também chamado axial.
+Posição anatômica :: Corpo em pé, olhando para frente, braços ao longo do corpo com palmas para frente e pés juntos.
+Posterior :: Mais próximo das costas; sinônimo de dorsal.
+Profundo :: Mais afastado da superfície do corpo.
+Pronação :: Rotação do antebraço que volta a palma da mão para trás ou para baixo.
+Proximal :: Mais próximo da raiz do membro ou do ponto de origem.
+# R
+Retroperitônio :: Espaço atrás do peritônio parietal posterior, onde ficam rins, ureteres, aorta e pâncreas (maior parte).
+# S
+Superficial :: Mais próximo da superfície do corpo.
+Supinação :: Rotação do antebraço que volta a palma da mão para frente ou para cima.

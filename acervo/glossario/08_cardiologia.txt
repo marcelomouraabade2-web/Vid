@@ -1,0 +1,51 @@
+TÍTULO: Glossário de cardiologia
+DISCIPLINA: Ciclo Clínico › Cardiologia
+TIPO: glossario
+DESCRIÇÃO: Termos do coração e da circulação em uma linha.
+
+# A
+Angina :: Dor ou desconforto torácico por isquemia do miocárdio.
+Angina estável :: Dor torácica desencadeada por esforço e aliviada por repouso ou nitrato, com padrão previsível.
+Assistolia :: Ausência de atividade elétrica cardíaca; ritmo de parada não chocável.
+Aterosclerose :: Formação de placas de gordura, inflamação e fibrose na parede das artérias.
+Atividade elétrica sem pulso :: Presença de atividade elétrica organizada no monitor sem pulso palpável.
+# B
+Bloqueio atrioventricular :: Atraso ou interrupção da condução do estímulo dos átrios para os ventrículos.
+# C
+Cardiomiopatia :: Doença primária do músculo cardíaco, como as formas dilatada, hipertrófica e restritiva.
+Cardioversão :: Reversão de arritmia por choque elétrico sincronizado ou por medicamentos.
+Crise hipertensiva :: Elevação importante da pressão arterial; é emergência quando há lesão aguda de órgão-alvo.
+# D
+Desfibrilação :: Choque elétrico não sincronizado usado na fibrilação ventricular e na taquicardia ventricular sem pulso.
+Dislipidemia :: Alteração dos níveis de lipídios no sangue, como colesterol e triglicerídeos.
+Dissecção de aorta :: Separação das camadas da parede da aorta por entrada de sangue; emergência vascular.
+# E
+Ecocardiograma :: Ultrassom do coração que avalia estrutura, valvas e função.
+Eletrocardiograma :: Registro gráfico da atividade elétrica do coração.
+Endocardite infecciosa :: Infecção do endocárdio, geralmente das valvas cardíacas.
+Estenose valvar :: Estreitamento da abertura de uma valva cardíaca, que dificulta a passagem do sangue.
+Extrassístole :: Batimento cardíaco precoce, fora do ritmo de base.
+# F
+Fibrilação atrial :: Arritmia com atividade atrial desorganizada e ritmo ventricular irregularmente irregular.
+Fibrilação ventricular :: Atividade elétrica ventricular caótica, sem contração eficaz; ritmo de parada chocável.
+Flutter atrial :: Arritmia por circuito de macrorreentrada atrial, com ondas em "dente de serra" no ECG.
+Fração de ejeção :: Porcentagem do volume do ventrículo esquerdo ejetada a cada batimento.
+# H
+Hipertensão arterial :: Elevação persistente da pressão arterial acima dos valores de referência.
+# I
+Infarto agudo do miocárdio :: Necrose do músculo cardíaco por isquemia, com elevação de marcadores como a troponina.
+Insuficiência cardíaca :: Síndrome em que o coração não consegue bombear sangue adequadamente ou só o faz com pressões de enchimento elevadas.
+Insuficiência valvar :: Fechamento incompleto de uma valva, que permite refluxo de sangue.
+# M
+Miocardite :: Inflamação do músculo cardíaco, frequentemente de causa viral.
+# P
+Pericardite :: Inflamação do pericárdio, com dor torácica que costuma melhorar ao inclinar o tronco para frente.
+Pulso paradoxal :: Queda da pressão sistólica maior que 10 mmHg na inspiração; sugere tamponamento ou asma grave.
+# S
+Síndrome coronariana aguda :: Espectro de isquemia miocárdica aguda: angina instável e infarto com ou sem supradesnível de ST.
+Supradesnível de ST :: Elevação do segmento ST no ECG; em contexto de dor torácica, sugere oclusão coronariana aguda.
+# T
+Tamponamento cardíaco :: Compressão do coração por líquido no pericárdio, que impede o enchimento e causa choque.
+Taquicardia supraventricular :: Taquicardia originada acima dos ventrículos, geralmente com QRS estreito.
+Taquicardia ventricular :: Ritmo rápido originado nos ventrículos, com QRS largo; pode evoluir para parada cardíaca.
+Troponina :: Proteína do músculo cardíaco cuja elevação no sangue indica lesão miocárdica.

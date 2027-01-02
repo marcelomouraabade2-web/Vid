@@ -1,0 +1,46 @@
+TÍTULO: Glossário de hematologia
+DISCIPLINA: Ciclo Clínico › Hematologia
+TIPO: glossario
+DESCRIÇÃO: Sangue, coagulação e hemograma em uma linha.
+
+# A
+Anemia :: Redução da hemoglobina abaixo do valor de referência para idade e sexo.
+Anemia falciforme :: Doença genética com hemoglobina S, que deforma as hemácias e causa crises vaso-oclusivas.
+Anemia ferropriva :: Anemia por deficiência de ferro, geralmente microcítica e hipocrômica.
+Anemia hemolítica :: Anemia por destruição acelerada das hemácias.
+Anemia megaloblástica :: Anemia macrocítica por deficiência de vitamina B12 ou ácido fólico.
+# C
+Coagulação intravascular disseminada :: Ativação difusa da coagulação com consumo de fatores e plaquetas, levando a trombose e sangramento.
+# D
+D-dímero :: Produto da degradação da fibrina; valor normal ajuda a afastar trombose em pacientes de baixa probabilidade.
+Desvio à esquerda :: Aumento de neutrófilos jovens (bastões) no sangue, comum em infecções bacterianas.
+# F
+Ferritina :: Proteína que armazena ferro; valor baixo indica deficiência de ferro.
+# H
+Hemofilia :: Doença hereditária por deficiência de fator VIII (tipo A) ou IX (tipo B) da coagulação.
+Hemograma :: Exame que avalia as séries vermelha (eritrócitos), branca (leucócitos) e as plaquetas.
+Hemostasia :: Conjunto de mecanismos que interrompem o sangramento e mantêm o sangue fluido nos vasos.
+# I
+INR :: Forma padronizada de expressar o tempo de protrombina; usado no controle da varfarina.
+# L
+Leucemia :: Neoplasia maligna das células formadoras do sangue na medula óssea.
+Leucocitose :: Aumento do número de leucócitos no sangue.
+Leucopenia :: Redução do número de leucócitos no sangue.
+Linfoma :: Neoplasia maligna de linfócitos, geralmente com aumento de linfonodos.
+# M
+Mieloma múltiplo :: Neoplasia de plasmócitos, com lesões ósseas, anemia, insuficiência renal e hipercalcemia.
+# N
+Neutropenia :: Redução do número de neutrófilos; aumenta o risco de infecções graves.
+# P
+Pancitopenia :: Redução simultânea das três séries do sangue.
+Plaquetopenia :: Redução do número de plaquetas; também chamada trombocitopenia.
+# R
+Reticulócito :: Hemácia jovem; sua contagem indica se a medula está respondendo à anemia.
+# T
+Talassemia :: Doença genética com redução da síntese de cadeias da hemoglobina.
+Tempo de protrombina :: Exame que avalia a via extrínseca da coagulação; expresso também como INR.
+Transfusão :: Administração de sangue ou de seus componentes, como hemácias, plaquetas ou plasma.
+Trombocitose :: Aumento do número de plaquetas.
+TTPa :: Tempo de tromboplastina parcial ativada: avalia a via intrínseca da coagulação.
+# V
+VCM :: Volume corpuscular médio: tamanho médio das hemácias, que classifica anemias em micro, normo ou macrocíticas.

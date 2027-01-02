@@ -1,0 +1,80 @@
+TÍTULO: Glossário de semiologia
+DISCIPLINA: Ciclo Clínico › Semiologia e Propedêutica
+TIPO: glossario
+DESCRIÇÃO: Sinais e sintomas do exame clínico explicados em uma linha.
+
+# A
+Anamnese :: Entrevista clínica estruturada com o paciente para reconstruir a história da doença.
+Anasarca :: Edema generalizado, que acomete o corpo todo.
+Anorexia :: Perda ou diminuição do apetite (diferente do transtorno alimentar anorexia nervosa).
+Anúria :: Ausência ou quase ausência de diurese; no adulto, geralmente abaixo de 100 mL em 24 horas.
+Apneia :: Parada da respiração.
+Ascite :: Acúmulo de líquido livre na cavidade peritoneal.
+Astenia :: Sensação de fraqueza ou falta de energia generalizada.
+# B
+Baqueteamento digital :: Aumento das extremidades dos dedos com unhas em vidro de relógio; associado a doenças pulmonares e cardíacas crônicas.
+Bradicardia :: Frequência cardíaca abaixo de 60 batimentos por minuto no adulto.
+Bradipneia :: Frequência respiratória abaixo do normal para a idade.
+# C
+Caquexia :: Perda acentuada de peso e de massa muscular, comum em doenças crônicas graves e câncer.
+Cefaleia :: Dor de cabeça.
+Cianose :: Coloração azulada da pele e mucosas por aumento da hemoglobina não oxigenada.
+# D
+Disfagia :: Dificuldade para engolir.
+Dispneia :: Sensação subjetiva de falta de ar ou desconforto para respirar.
+Dispneia paroxística noturna :: Crise de falta de ar que acorda o paciente horas após deitar; sugere insuficiência cardíaca.
+Disúria :: Dor ou ardência ao urinar.
+# E
+Edema :: Acúmulo de líquido no espaço intersticial.
+Esplenomegalia :: Aumento do tamanho do baço.
+Estertores :: Ruídos adventícios descontínuos à ausculta pulmonar (crepitações), como em congestão ou pneumonia.
+Estridor :: Som agudo inspiratório por obstrução de via aérea alta (laringe ou traqueia).
+# F
+Febre :: Elevação da temperatura corporal por reajuste do centro termorregulador hipotalâmico.
+# H
+Hematêmese :: Vômito com sangue, geralmente de origem digestiva alta.
+Hematoquezia :: Eliminação de sangue vivo pelo ânus, geralmente de origem digestiva baixa.
+Hematúria :: Presença de sangue na urina.
+Hemoptise :: Eliminação de sangue pela tosse, originado das vias aéreas inferiores.
+Hepatomegalia :: Aumento do tamanho do fígado.
+Hipotermia :: Temperatura corporal central abaixo de 35 °C.
+# I
+Icterícia :: Coloração amarelada da pele, mucosas e escleras por aumento da bilirrubina.
+# L
+Linfonodomegalia :: Aumento do tamanho de linfonodos.
+Lipotimia :: Sensação de desmaio iminente, sem perda completa da consciência.
+# M
+Melena :: Fezes pretas, pastosas e fétidas por sangue digerido, típicas de sangramento digestivo alto.
+# N
+Noctúria :: Necessidade de acordar à noite para urinar.
+# O
+Odinofagia :: Dor ao engolir.
+Oligúria :: Diurese reduzida; no adulto, geralmente abaixo de 400 mL em 24 horas.
+Ortopneia :: Falta de ar que piora ao deitar e melhora ao sentar ou elevar a cabeceira.
+# P
+Palidez :: Perda da coloração rósea da pele e mucosas, sugestiva de anemia ou vasoconstrição.
+Parestesia :: Sensação anormal espontânea, como formigamento ou dormência.
+Pirose :: Sensação de queimação retroesternal, típica do refluxo gastroesofágico.
+Polaciúria :: Aumento da frequência de micções, com pequenos volumes.
+Polidipsia :: Sede excessiva, com aumento da ingestão de líquidos.
+Poliúria :: Volume urinário aumentado; no adulto, geralmente acima de 3 litros em 24 horas.
+Prurido :: Coceira.
+# R
+Rigidez de nuca :: Resistência à flexão passiva do pescoço; sinal de irritação meníngea.
+Roncos :: Ruídos adventícios contínuos e graves, por secreção ou estreitamento de vias aéreas maiores.
+# S
+Sibilos :: Ruídos adventícios contínuos e agudos, por estreitamento das vias aéreas, como na asma.
+Sinal de Babinski :: Extensão do hálux ao estímulo da planta do pé; indica lesão do neurônio motor superior (normal em lactentes).
+Sinal de Blumberg :: Dor à descompressão brusca do abdome, indicando irritação peritoneal.
+Sinal de Cacifo :: Depressão que persiste após comprimir a pele edemaciada com o dedo (edema depressível).
+Sinal de Giordano :: Dor à percussão da região lombar com a borda da mão; sugere pielonefrite ou cálculo renal.
+Sinal de Murphy :: Interrupção da inspiração à palpação profunda do ponto cístico; sugere colecistite aguda.
+Síncope :: Perda transitória da consciência e do tônus postural, com recuperação espontânea, por hipofluxo cerebral.
+Sopro cardíaco :: Som produzido pelo fluxo turbulento de sangue no coração ou grandes vasos.
+# T
+Taquicardia :: Frequência cardíaca acima de 100 batimentos por minuto no adulto.
+Taquipneia :: Frequência respiratória acima do normal para a idade.
+Tosse produtiva :: Tosse acompanhada de expectoração.
+Turgência jugular :: Distensão visível das veias jugulares, sinal de pressão venosa central elevada.
+# V
+Vertigem :: Ilusão de movimento rotatório do ambiente ou do próprio corpo.

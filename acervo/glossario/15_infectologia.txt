@@ -1,0 +1,41 @@
+TÍTULO: Glossário de infectologia
+DISCIPLINA: Ciclo Clínico › Infectologia
+TIPO: glossario
+DESCRIÇÃO: Infecções, antimicrobianos e controle de infecção em uma linha.
+
+# A
+Aids :: Fase avançada da infecção pelo HIV, com imunodeficiência e doenças oportunistas.
+Antibiograma :: Teste que mostra a quais antimicrobianos um microrganismo é sensível ou resistente.
+Antibioticoterapia empírica :: Antimicrobiano iniciado com base no agente mais provável, antes do resultado das culturas.
+Arbovirose :: Doença viral transmitida por artrópodes, como dengue, zika, chikungunya e febre amarela.
+# B
+Bacteremia :: Presença de bactérias na corrente sanguínea.
+# C
+Carga viral :: Quantidade de vírus no sangue; usada no monitoramento de infecções como HIV e hepatites.
+Choque séptico :: Sepse com hipotensão que exige vasopressor e com lactato elevado, apesar da reposição volêmica.
+# D
+Dengue :: Arbovirose transmitida pelo Aedes aegypti; os sinais de alarme indicam risco de formas graves.
+Descalonamento :: Troca para um antimicrobiano de espectro mais estreito após o resultado das culturas.
+Doença de notificação compulsória :: Doença que precisa ser comunicada às autoridades de saúde pelos profissionais e serviços.
+# F
+Foco infeccioso :: Local de origem de uma infecção.
+# H
+Hemocultura :: Cultura de sangue para identificar microrganismos na corrente sanguínea.
+HIV :: Vírus da imunodeficiência humana, que infecta linfócitos T CD4 e, sem tratamento, pode causar aids.
+# I
+Imunobiológico :: Produto de origem biológica para prevenção ou tratamento, como vacinas, soros e imunoglobulinas.
+Infecção oportunista :: Infecção por agente que causa doença principalmente em imunossuprimidos.
+Infecção relacionada à assistência à saúde :: Infecção adquirida durante o cuidado em serviço de saúde, antes chamada infecção hospitalar.
+# J
+Janela imunológica :: Período após a infecção em que os testes ainda não detectam anticorpos ou antígenos.
+# P
+Período de incubação :: Tempo entre a exposição ao agente e o início dos sintomas.
+Precaução de contato :: Medidas para agentes transmitidos por contato direto ou indireto, com luvas e avental.
+Precaução padrão :: Medidas aplicadas a todos os pacientes, como higiene das mãos e uso de luvas quando indicado.
+Precaução por aerossóis :: Medidas para agentes transmitidos por partículas pequenas suspensas no ar, com uso de máscara N95/PFF2.
+Precaução por gotículas :: Medidas para agentes transmitidos por gotículas respiratórias a curta distância, com máscara cirúrgica.
+Profilaxia pós-exposição :: Uso de medicamentos ou imunobiológicos após uma exposição de risco para evitar a infecção.
+# S
+Sepse :: Disfunção orgânica ameaçadora à vida causada por resposta desregulada do hospedeiro à infecção.
+# Z
+Zoonose :: Doença transmitida entre animais e seres humanos.

@@ -1,0 +1,41 @@
+TÍTULO: Glossário de pediatria
+DISCIPLINA: Ciclo Clínico › Pediatria
+TIPO: glossario
+DESCRIÇÃO: Termos da saúde da criança em uma linha.
+
+# A
+Aleitamento materno exclusivo :: Alimentação apenas com leite materno, sem outros líquidos ou alimentos, recomendada até os 6 meses.
+Apgar :: Escore de 0 a 10 aplicado no 1º e no 5º minuto de vida para avaliar a adaptação do recém-nascido.
+# B
+Baixo peso ao nascer :: Peso ao nascimento inferior a 2.500 g.
+Bronquiolite :: Infecção viral das vias aéreas inferiores de lactentes, com sibilância e desconforto respiratório.
+# C
+Calendário vacinal :: Esquema de vacinas recomendado por idade; no Brasil, definido pelo Programa Nacional de Imunizações.
+Convulsão febril :: Crise convulsiva associada à febre em crianças pequenas, sem infecção do sistema nervoso central.
+Crupe :: Laringotraqueíte viral com tosse ladrante, rouquidão e estridor.
+Curva de crescimento :: Gráfico que acompanha peso, estatura e perímetro cefálico em relação à idade.
+# D
+Desidratação :: Perda de água e eletrólitos do corpo; na criança, avaliada por sinais clínicos de gravidade.
+# E
+Escolar :: Criança de 6 a 10 anos incompletos.
+Exantema :: Erupção cutânea difusa, comum em infecções virais da infância.
+# F
+Fontanela :: Área membranosa entre os ossos do crânio do bebê, conhecida como "moleira".
+# I
+Icterícia neonatal :: Coloração amarelada do recém-nascido por aumento de bilirrubina; pode ser fisiológica ou patológica.
+# L
+Lactente :: Criança de 29 dias a 2 anos incompletos.
+# M
+Marcos do desenvolvimento :: Habilidades esperadas em cada idade, como sustentar a cabeça, sentar, andar e falar.
+# N
+Neonato :: Recém-nascido, do nascimento até 28 dias de vida.
+# P
+Perímetro cefálico :: Medida da circunferência da cabeça, importante para avaliar o crescimento do cérebro nos primeiros anos.
+Pré-escolar :: Criança de 2 a 6 anos incompletos.
+Prematuro :: Recém-nascido com menos de 37 semanas de idade gestacional.
+Puericultura :: Acompanhamento periódico da saúde, do crescimento e do desenvolvimento da criança.
+# S
+Sinais de perigo :: Sinais que indicam gravidade na criança, como não conseguir beber, vômitos incoercíveis, convulsão e letargia.
+# T
+Terapia de reidratação oral :: Reposição de líquidos e sais pela boca com solução de reidratação, base do tratamento da diarreia.
+Teste do pezinho :: Triagem neonatal em gotas de sangue para detectar doenças metabólicas, genéticas e endócrinas.

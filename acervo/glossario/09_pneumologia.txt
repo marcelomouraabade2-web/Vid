@@ -1,0 +1,48 @@
+TÍTULO: Glossário de pneumologia
+DISCIPLINA: Ciclo Clínico › Pneumologia
+TIPO: glossario
+DESCRIÇÃO: Termos do sistema respiratório em uma linha.
+
+# A
+Asma :: Doença inflamatória crônica das vias aéreas com obstrução reversível, sibilância e hiper-responsividade brônquica.
+Atelectasia :: Colapso de parte ou de todo o pulmão, com perda de volume.
+# B
+Batimento de asa de nariz :: Abertura das narinas a cada inspiração, sinal de desconforto respiratório.
+Bronquiectasia :: Dilatação irreversível de brônquios, com tosse crônica e infecções de repetição.
+Bronquite crônica :: Tosse produtiva na maioria dos dias por pelo menos 3 meses em 2 anos consecutivos.
+# C
+Consolidação :: Preenchimento dos alvéolos por líquido, pus ou células, tornando o pulmão mais denso.
+# D
+Derrame pleural :: Acúmulo anormal de líquido no espaço pleural.
+Distúrbio obstrutivo :: Redução do fluxo de ar, com relação VEF1/CVF diminuída.
+Distúrbio restritivo :: Redução dos volumes pulmonares, como nas fibroses e doenças da parede torácica.
+DPOC :: Doença pulmonar obstrutiva crônica: limitação persistente do fluxo aéreo, geralmente ligada ao tabagismo.
+# E
+Embolia pulmonar :: Obstrução de artérias pulmonares, geralmente por trombo vindo das veias profundas das pernas.
+Empiema :: Presença de pus no espaço pleural.
+Enfisema :: Destruição das paredes alveolares com aumento permanente dos espaços aéreos distais.
+Espirometria :: Exame que mede volumes e fluxos de ar para avaliar doenças obstrutivas e restritivas.
+# G
+Gasometria arterial :: Exame de sangue arterial que avalia pH, oxigenação, ventilação e bicarbonato.
+# H
+Hemotórax :: Presença de sangue no espaço pleural.
+Hipercapnia :: Aumento da pressão parcial de gás carbônico no sangue arterial.
+Hipoxemia :: Redução da pressão parcial de oxigênio no sangue arterial.
+Hipóxia :: Oferta de oxigênio insuficiente para os tecidos.
+# I
+Insuficiência respiratória :: Incapacidade do sistema respiratório de manter trocas gasosas adequadas; pode ser hipoxêmica ou hipercápnica.
+Intubação orotraqueal :: Passagem de um tubo pela boca até a traqueia para garantir a via aérea e ventilar.
+# O
+Oximetria de pulso :: Medida não invasiva da saturação de oxigênio da hemoglobina (SpO₂).
+# P
+Pneumonia :: Infecção do parênquima pulmonar.
+Pneumotórax :: Presença de ar no espaço pleural, com colapso parcial ou total do pulmão.
+Pneumotórax hipertensivo :: Pneumotórax com ar acumulado sob pressão, que desvia o mediastino e causa choque; emergência.
+# S
+Síndrome do desconforto respiratório agudo :: Lesão pulmonar inflamatória aguda com edema não cardiogênico e hipoxemia grave.
+# T
+Tiragem :: Retração dos espaços intercostais ou da fúrcula na inspiração, sinal de esforço respiratório.
+Tuberculose :: Infecção pelo Mycobacterium tuberculosis, mais comum nos pulmões.
+# V
+VEF1 :: Volume expiratório forçado no primeiro segundo, medido na espirometria.
+Ventilação não invasiva :: Suporte ventilatório com pressão positiva por máscara, sem intubação.

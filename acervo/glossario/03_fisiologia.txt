@@ -1,0 +1,52 @@
+TÍTULO: Glossário de fisiologia
+DISCIPLINA: Ciclo Básico › Fisiologia
+TIPO: glossario
+DESCRIÇÃO: Conceitos fisiológicos essenciais em uma linha.
+
+# B
+Barorreflexo :: Reflexo que ajusta frequência cardíaca e tônus vascular a partir da pressão detectada em barorreceptores.
+# C
+Clearance :: Volume de plasma totalmente depurado de uma substância por unidade de tempo.
+Complacência pulmonar :: Facilidade com que o pulmão se distende a cada variação de pressão.
+Curva de dissociação da hemoglobina :: Relação entre a pressão de oxigênio e a saturação da hemoglobina, de formato sigmoide.
+# D
+Débito cardíaco :: Volume de sangue bombeado pelo coração por minuto: frequência cardíaca × volume sistólico.
+Despolarização :: Redução da negatividade interna da membrana celular.
+# E
+Eixo hipotálamo-hipófise :: Sistema que integra sistema nervoso e endócrino, controlando várias glândulas periféricas.
+Espaço morto :: Volume de ar ventilado que não participa das trocas gasosas.
+# H
+Homeostase :: Manutenção do meio interno relativamente constante apesar das variações externas.
+Hormônio antidiurético :: Hormônio (vasopressina) que aumenta a reabsorção de água nos ductos coletores renais.
+# L
+Lei de Frank-Starling :: Quanto maior o enchimento ventricular, maior a força de contração, dentro de limites fisiológicos.
+# M
+Metabolismo basal :: Gasto energético mínimo para manter as funções vitais em repouso.
+# O
+Osmolaridade :: Concentração de partículas osmoticamente ativas por litro de solução.
+# P
+Período refratário :: Intervalo após um potencial de ação em que a célula não responde, ou responde menos, a novos estímulos.
+Peristaltismo :: Contrações musculares em onda que impulsionam o conteúdo ao longo do tubo digestivo.
+Pós-carga :: Resistência que o ventrículo precisa vencer para ejetar o sangue.
+Potencial de ação :: Inversão rápida e transitória do potencial de membrana que se propaga em células excitáveis.
+Potencial de repouso :: Diferença de voltagem através da membrana de uma célula excitável em repouso, negativa no interior.
+Pré-carga :: Grau de estiramento das fibras ventriculares ao fim da diástole, relacionado ao volume de enchimento.
+Pressão arterial média :: Pressão média nas artérias ao longo do ciclo cardíaco, determinante da perfusão dos órgãos.
+Pressão oncótica :: Pressão osmótica exercida pelas proteínas plasmáticas, principalmente a albumina, que retém água nos vasos.
+# R
+Reabsorção tubular :: Retorno de substâncias filtradas do túbulo renal para o sangue.
+Relação ventilação/perfusão :: Proporção entre o ar que chega aos alvéolos e o sangue que os perfunde; seu desequilíbrio causa hipoxemia.
+Repolarização :: Retorno do potencial de membrana ao valor de repouso após a despolarização.
+Retroalimentação negativa :: Mecanismo em que a resposta reduz o estímulo que a gerou, estabilizando o sistema.
+Retroalimentação positiva :: Mecanismo em que a resposta amplifica o estímulo, como nas contrações do parto.
+# S
+Sinapse :: Junção funcional por onde um neurônio transmite sinal a outra célula.
+Sistema renina-angiotensina-aldosterona :: Cascata hormonal que eleva a pressão arterial e retém sódio e água.
+Surfactante :: Mistura de lipídios e proteínas que reduz a tensão superficial alveolar e evita o colapso dos alvéolos.
+# T
+Tampão :: Sistema químico que minimiza variações de pH, como o par bicarbonato/ácido carbônico.
+Taxa de filtração glomerular :: Volume de plasma filtrado pelos glomérulos por unidade de tempo; principal medida da função renal.
+Termorregulação :: Conjunto de mecanismos que mantêm a temperatura corporal estável.
+# V
+Ventilação alveolar :: Volume de ar novo que chega aos alvéolos por minuto e participa das trocas gasosas.
+Volume sistólico :: Volume de sangue ejetado por cada ventrículo a cada batimento.

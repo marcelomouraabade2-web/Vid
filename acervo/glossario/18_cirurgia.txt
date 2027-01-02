@@ -1,0 +1,48 @@
+TÍTULO: Glossário de cirurgia
+DISCIPLINA: Ciclo Clínico › Cirurgia Geral
+TIPO: glossario
+DESCRIÇÃO: Termos cirúrgicos e de centro cirúrgico em uma linha.
+
+# A
+Abdome agudo :: Dor abdominal de início súbito ou recente que pode exigir tratamento cirúrgico urgente.
+Abscesso :: Coleção de pus delimitada.
+Anastomose cirúrgica :: União cirúrgica de duas estruturas tubulares, como segmentos do intestino.
+Antissepsia :: Redução de microrganismos na pele ou mucosa com produtos antissépticos.
+Apendicite aguda :: Inflamação do apêndice; causa mais comum de abdome agudo cirúrgico.
+Assepsia :: Conjunto de medidas que impedem a contaminação de área estéril.
+# C
+Classificação ASA :: Escala da Sociedade Americana de Anestesiologistas que classifica o estado físico do paciente antes da anestesia.
+# D
+Debridamento :: Retirada de tecido necrótico ou contaminado de uma ferida.
+Deiscência :: Abertura espontânea de uma ferida operatória ou anastomose.
+Drenagem :: Retirada de líquido, sangue ou pus de uma cavidade ou coleção.
+# F
+Ferida limpa :: Ferida operatória sem inflamação e sem abertura dos tratos respiratório, digestivo ou urinário.
+# H
+Hematoma :: Acúmulo de sangue coagulado nos tecidos.
+Hemostasia cirúrgica :: Controle do sangramento durante a cirurgia, com pinças, ligaduras ou cautério.
+Hérnia :: Protrusão de um órgão ou tecido por um defeito na parede que normalmente o contém.
+Hérnia encarcerada :: Hérnia que não volta para a cavidade.
+Hérnia estrangulada :: Hérnia encarcerada com comprometimento da irrigação; emergência cirúrgica.
+# I
+Íleo paralítico :: Parada do peristaltismo sem obstrução mecânica.
+# J
+Jejum pré-operatório :: Período sem ingestão antes da anestesia, para reduzir o risco de broncoaspiração.
+# L
+Laparoscopia :: Cirurgia abdominal por pequenas incisões com câmera e pinças.
+Laparotomia :: Abertura cirúrgica da cavidade abdominal.
+# O
+Obstrução intestinal :: Interrupção do trânsito intestinal, com dor em cólica, distensão, vômitos e parada de eliminação de gases e fezes.
+Ostomia :: Abertura cirúrgica de uma víscera para a pele, como a colostomia e a ileostomia.
+# P
+Paramentação :: Colocação de avental e luvas estéreis antes da cirurgia.
+Perfuração de víscera oca :: Rompimento de estômago, intestino ou outra víscera oca, com peritonite.
+Pneumoperitônio :: Presença de ar livre na cavidade abdominal; sugere perfuração de víscera oca.
+# R
+Risco cirúrgico :: Avaliação pré-operatória do risco de complicações ligadas à cirurgia e à anestesia.
+# S
+Seroma :: Acúmulo de líquido seroso na ferida operatória.
+Síndrome compartimental :: Aumento da pressão dentro de um compartimento muscular, que compromete a circulação; exige fasciotomia.
+Sutura :: Aproximação das bordas de uma ferida com fio cirúrgico.
+# V
+Volvo :: Torção de uma alça intestinal sobre o próprio eixo.

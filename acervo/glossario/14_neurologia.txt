@@ -1,0 +1,50 @@
+TÍTULO: Glossário de neurologia
+DISCIPLINA: Ciclo Clínico › Neurologia
+TIPO: glossario
+DESCRIÇÃO: Termos do sistema nervoso em uma linha.
+
+# A
+Afasia :: Distúrbio da linguagem (compreensão e/ou expressão) por lesão cerebral.
+Anisocoria :: Pupilas de tamanhos diferentes.
+Ataque isquêmico transitório :: Déficit neurológico por isquemia que regride sem infarto cerebral nos exames de imagem.
+Ataxia :: Falta de coordenação dos movimentos, frequentemente de origem cerebelar.
+AVC hemorrágico :: Déficit neurológico súbito por sangramento dentro do crânio.
+AVC isquêmico :: Déficit neurológico súbito por obstrução de uma artéria cerebral.
+# C
+Coma :: Estado de inconsciência sem resposta adequada a estímulos.
+Convulsão :: Contrações musculares involuntárias, geralmente por atividade elétrica cerebral anormal.
+Crise epiléptica :: Manifestação transitória causada por atividade neuronal excessiva e sincronizada.
+# D
+Delirium :: Alteração aguda e flutuante da atenção e da consciência, causada por doença orgânica.
+Demência :: Declínio cognitivo progressivo que compromete a autonomia nas atividades diárias.
+Disartria :: Dificuldade na articulação das palavras, com linguagem preservada.
+# E
+Encefalite :: Inflamação do parênquima cerebral.
+Epilepsia :: Tendência persistente a apresentar crises epilépticas não provocadas.
+Escala de Coma de Glasgow :: Escala de 3 a 15 pontos que avalia abertura ocular, resposta verbal e resposta motora.
+Estado de mal epiléptico :: Crise prolongada ou crises repetidas sem recuperação entre elas; emergência neurológica.
+# H
+Hemiparesia :: Fraqueza de um lado do corpo.
+Hemiplegia :: Paralisia completa de um lado do corpo.
+Hipertensão intracraniana :: Aumento da pressão dentro do crânio, com cefaleia, vômitos e papiledema.
+# I
+Isocoria :: Pupilas de tamanhos iguais.
+# L
+Líquor :: Líquido cefalorraquidiano, que envolve e protege o encéfalo e a medula.
+# M
+Meningite :: Inflamação das meninges, geralmente infecciosa.
+Midríase :: Dilatação da pupila.
+Miose :: Contração da pupila.
+# N
+Neurônio motor inferior :: Neurônio que sai do tronco ou da medula até o músculo; sua lesão causa flacidez, atrofia e hiporreflexia.
+Neurônio motor superior :: Neurônio que vai do córtex até o tronco ou a medula; sua lesão causa espasticidade e hiper-reflexia.
+Neuropatia periférica :: Lesão de nervos periféricos, com alterações sensitivas, motoras ou autonômicas.
+# P
+Papiledema :: Edema do disco óptico por hipertensão intracraniana.
+Período pós-ictal :: Fase após uma crise epiléptica, com sonolência e confusão transitórias.
+Punção lombar :: Coleta de líquido cefalorraquidiano por agulha na região lombar.
+# R
+Rebaixamento do nível de consciência :: Redução do estado de alerta, da sonolência ao coma.
+# S
+Sinal de Brudzinski :: Flexão involuntária dos joelhos ao fletir o pescoço; sinal de irritação meníngea.
+Sinal de Kernig :: Dor ou resistência à extensão do joelho com o quadril fletido; sinal de irritação meníngea.

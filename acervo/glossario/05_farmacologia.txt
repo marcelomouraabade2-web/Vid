@@ -1,0 +1,46 @@
+TÍTULO: Glossário de farmacologia
+DISCIPLINA: Ciclo Básico › Farmacologia
+TIPO: glossario
+DESCRIÇÃO: Conceitos de farmacocinética e farmacodinâmica em uma linha.
+
+# A
+Afinidade :: Capacidade do fármaco de se ligar ao receptor.
+Agonista :: Fármaco que se liga ao receptor e o ativa.
+Agonista parcial :: Fármaco que ativa o receptor com efeito máximo menor que o do agonista pleno.
+Antagonista :: Fármaco que se liga ao receptor sem ativá-lo, bloqueando a ação do agonista.
+# B
+Biodisponibilidade :: Fração da dose que chega inalterada à circulação sistêmica.
+# C
+Citocromo P450 :: Família de enzimas hepáticas responsável pelo metabolismo de muitos fármacos.
+# D
+Dose de ataque :: Dose inicial maior, usada para atingir rapidamente a concentração desejada.
+Dose de manutenção :: Dose regular que mantém a concentração do fármaco no estado de equilíbrio.
+# E
+Efeito de primeira passagem :: Metabolização do fármaco no intestino e no fígado antes de chegar à circulação sistêmica.
+Eficácia :: Efeito máximo que um fármaco consegue produzir.
+Estado de equilíbrio :: Situação em que a quantidade administrada se iguala à eliminada; ocorre após cerca de 4 a 5 meias-vidas.
+# F
+Farmacocinética :: O que o organismo faz com o fármaco: absorção, distribuição, metabolismo e excreção.
+Farmacodinâmica :: O que o fármaco faz no organismo: mecanismo de ação e efeitos.
+# I
+Idiossincrasia :: Reação incomum e imprevisível a um fármaco, geralmente de base genética.
+Índice terapêutico :: Relação entre a dose tóxica e a dose eficaz; quanto menor, mais estreita a margem de segurança.
+Indutor enzimático :: Substância que aumenta a atividade de enzimas metabolizadoras, reduzindo o nível de outros fármacos.
+Inibidor enzimático :: Substância que reduz a atividade de enzimas metabolizadoras, elevando o nível de outros fármacos.
+Interação medicamentosa :: Alteração do efeito de um fármaco causada por outro fármaco, alimento ou substância.
+# J
+Janela terapêutica :: Faixa de concentração entre a dose eficaz e a dose tóxica.
+# M
+Meia-vida :: Tempo para a concentração plasmática do fármaco cair pela metade.
+# P
+Posologia :: Dose, frequência, via e duração de uso de um medicamento.
+Potência :: Quantidade de fármaco necessária para produzir determinado efeito.
+Pró-fármaco :: Substância inativa que se torna ativa após ser metabolizada no organismo.
+# R
+Reação adversa :: Efeito nocivo e não intencional de um medicamento usado em dose habitual.
+# T
+Taquifilaxia :: Tolerância que se instala rapidamente, após poucas doses.
+Tolerância :: Redução do efeito com o uso repetido, exigindo doses maiores.
+# V
+Via parenteral :: Administração que não usa o trato digestivo, como as vias intravenosa, intramuscular e subcutânea.
+Volume de distribuição :: Volume teórico em que o fármaco precisaria se dissolver para atingir a concentração plasmática observada.

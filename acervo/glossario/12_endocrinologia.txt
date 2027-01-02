@@ -1,0 +1,42 @@
+TÍTULO: Glossário de endocrinologia
+DISCIPLINA: Ciclo Clínico › Endocrinologia e Metabologia
+TIPO: glossario
+DESCRIÇÃO: Hormônios, glândulas e metabolismo em uma linha.
+
+# B
+Bócio :: Aumento do volume da tireoide.
+# C
+Cetoacidose diabética :: Complicação aguda com hiperglicemia, cetose e acidose metabólica, por deficiência de insulina.
+# D
+Diabetes mellitus :: Grupo de doenças com hiperglicemia crônica por defeito na secreção e/ou na ação da insulina.
+Diabetes tipo 1 :: Diabetes por destruição autoimune das células beta do pâncreas, com deficiência de insulina.
+Diabetes tipo 2 :: Diabetes por resistência à insulina associada a deficiência relativa de sua secreção.
+Doença de Graves :: Hipertireoidismo autoimune por anticorpos que estimulam o receptor de TSH.
+# E
+Estado hiperglicêmico hiperosmolar :: Complicação aguda com hiperglicemia muito elevada, desidratação e hiperosmolaridade, sem cetoacidose importante.
+# F
+Feocromocitoma :: Tumor produtor de catecolaminas, com crises de hipertensão, cefaleia, sudorese e palpitações.
+# H
+Hemoglobina glicada :: Fração da hemoglobina ligada à glicose; reflete a média glicêmica dos últimos 2 a 3 meses.
+Hiperaldosteronismo primário :: Produção autônoma de aldosterona, com hipertensão e, às vezes, hipocalemia.
+Hiperglicemia :: Glicose sanguínea acima do normal.
+Hiperparatireoidismo :: Excesso de paratormônio, geralmente com hipercalcemia.
+Hipertireoidismo :: Produção excessiva de hormônios tireoidianos pela própria tireoide.
+Hipoglicemia :: Glicose sanguínea baixa, com sintomas adrenérgicos e/ou neuroglicopênicos.
+Hipotireoidismo :: Produção insuficiente de hormônios tireoidianos.
+# I
+Insuficiência adrenal :: Produção insuficiente de hormônios pelo córtex das adrenais.
+# O
+Obesidade :: Excesso de gordura corporal que traz risco à saúde; na prática, IMC a partir de 30 kg/m² no adulto.
+Osteoporose :: Redução da massa e da qualidade óssea, com aumento do risco de fraturas.
+# P
+Prolactinoma :: Tumor da hipófise produtor de prolactina.
+# R
+Resistência à insulina :: Resposta reduzida dos tecidos à ação da insulina.
+# S
+Síndrome de Cushing :: Quadro causado por excesso crônico de cortisol.
+Síndrome metabólica :: Conjunto de obesidade abdominal, hipertensão, dislipidemia e alteração da glicose, que eleva o risco cardiovascular.
+# T
+Tireoidite de Hashimoto :: Inflamação autoimune crônica da tireoide, principal causa de hipotireoidismo em áreas com iodo suficiente.
+Tireotoxicose :: Quadro clínico causado por excesso de hormônio tireoidiano circulante, de qualquer origem.
+TSH :: Hormônio tireoestimulante, produzido pela hipófise; principal exame de triagem da função tireoidiana.

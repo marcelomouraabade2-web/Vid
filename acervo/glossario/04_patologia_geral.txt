@@ -1,0 +1,52 @@
+TÍTULO: Glossário de patologia geral
+DISCIPLINA: Ciclo Básico › Patologia Geral
+TIPO: glossario
+DESCRIÇÃO: Processos patológicos gerais explicados de forma direta.
+
+# A
+Amiloidose :: Depósito extracelular de proteínas anormais dobradas (amiloide) em tecidos.
+Anaplasia :: Perda da diferenciação celular, típica de neoplasias malignas.
+Apoptose :: Morte celular programada, regulada e sem inflamação significativa.
+Atrofia :: Redução do tamanho de células ou órgãos.
+# C
+Calcificação distrófica :: Depósito de cálcio em tecidos lesados, com cálcio sérico normal.
+Carcinoma :: Neoplasia maligna de origem epitelial.
+Carcinoma in situ :: Neoplasia maligna epitelial que ainda não ultrapassou a membrana basal.
+Cicatrização :: Reparo de um tecido lesado por deposição de tecido conjuntivo.
+# D
+Displasia :: Crescimento celular desordenado com atipias; pode ser lesão precursora de câncer.
+# E
+Embolia :: Obstrução de um vaso por material transportado pelo sangue (trombo, gordura, ar).
+Etiologia :: Causa de uma doença.
+Exsudato :: Líquido extravascular rico em proteínas e células, típico de inflamação.
+# F
+Fibrose :: Deposição excessiva de colágeno que substitui o tecido normal.
+Fisiopatologia :: Estudo das alterações funcionais produzidas pela doença.
+# G
+Granuloma :: Agregado organizado de macrófagos modificados, típico de certas infecções e doenças imunes.
+# H
+Hemorragia :: Saída de sangue do interior dos vasos.
+Hiperemia :: Aumento do volume de sangue em um tecido, ativo (arterial) ou passivo (congestão venosa).
+Hiperplasia :: Aumento do número de células de um tecido.
+Hipertrofia :: Aumento do tamanho das células, levando ao aumento do órgão.
+# I
+Infarto :: Área de necrose causada por isquemia.
+Inflamação aguda :: Resposta rápida a uma agressão, com vasodilatação, exsudato e predomínio de neutrófilos.
+Inflamação crônica :: Inflamação prolongada com linfócitos, macrófagos, destruição tecidual e tentativa de reparo.
+Isquemia :: Redução do fluxo sanguíneo para um tecido.
+# M
+Metaplasia :: Substituição reversível de um tipo celular diferenciado por outro, como adaptação.
+Metástase :: Implante de células neoplásicas em local distante do tumor primário.
+# N
+Necrose :: Morte celular em tecido vivo, geralmente acompanhada de inflamação.
+Necrose caseosa :: Necrose de aspecto esbranquiçado e friável, típica da tuberculose.
+Necrose de coagulação :: Necrose em que a arquitetura do tecido é preservada; típica do infarto isquêmico.
+Neoplasia :: Proliferação celular anormal, autônoma e descontrolada.
+# P
+Patogênese :: Mecanismo pelo qual a causa leva à doença.
+# S
+Sarcoma :: Neoplasia maligna de origem mesenquimal (tecidos conjuntivos).
+# T
+Transudato :: Líquido extravascular pobre em proteínas, por desequilíbrio de pressões e não por inflamação.
+Tríade de Virchow :: Lesão endotelial, estase sanguínea e hipercoagulabilidade: os três fatores que favorecem a trombose.
+Trombose :: Formação de coágulo dentro de um vaso, em indivíduo vivo.

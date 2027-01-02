@@ -1,0 +1,48 @@
+TÍTULO: Glossário de imunologia e microbiologia
+DISCIPLINA: Ciclo Básico › Imunologia
+TIPO: glossario
+DESCRIÇÃO: Defesa do organismo e microrganismos explicados em uma linha.
+
+# A
+Anticorpo :: Imunoglobulina produzida por plasmócitos que se liga a um antígeno específico.
+Antígeno :: Molécula reconhecida especificamente pelo sistema imune.
+Autoimunidade :: Resposta imune dirigida contra antígenos do próprio organismo.
+# B
+Bacilo :: Bactéria em forma de bastonete.
+Bactericida :: Agente que mata bactérias.
+Bacteriostático :: Agente que inibe a multiplicação bacteriana sem matá-las diretamente.
+# C
+Citocina :: Proteína de sinalização entre células do sistema imune, como interleucinas e interferons.
+Coco :: Bactéria de forma esférica.
+Colonização :: Presença e multiplicação de microrganismos sem causar doença.
+Complemento :: Conjunto de proteínas plasmáticas que opsoniza, recruta inflamação e lisa microrganismos.
+# F
+Fagocitose :: Englobamento e destruição de partículas ou microrganismos por células como neutrófilos e macrófagos.
+# G
+Gram-negativo :: Bactéria com parede fina e membrana externa, que se cora de vermelho no método de Gram.
+Gram-positivo :: Bactéria com parede espessa de peptidoglicano, que se cora de roxo no método de Gram.
+# H
+Hipersensibilidade :: Resposta imune exagerada ou inadequada que causa dano ao organismo; classificada em tipos I a IV.
+# I
+Imunidade adaptativa :: Defesa específica e com memória, mediada por linfócitos T e B.
+Imunidade inata :: Defesa imediata e inespecífica, com barreiras, fagócitos, complemento e células NK.
+Imunização ativa :: Proteção obtida quando o próprio organismo produz anticorpos, por infecção ou vacina.
+Imunização passiva :: Proteção temporária pela transferência de anticorpos prontos, como soro ou anticorpos maternos.
+Imunoglobulina A :: Anticorpo predominante nas mucosas e secreções, como saliva e leite materno.
+Imunoglobulina E :: Anticorpo ligado às reações alérgicas imediatas e à defesa contra helmintos.
+Imunoglobulina G :: Anticorpo mais abundante no sangue, marcador de resposta tardia ou memória; atravessa a placenta.
+Imunoglobulina M :: Primeiro anticorpo produzido na resposta primária; sugere infecção recente.
+Infecção :: Invasão e multiplicação de um microrganismo nos tecidos do hospedeiro, com resposta deste.
+# L
+Linfócito T CD4 :: Linfócito T auxiliar, que coordena a resposta imune; principal alvo do HIV.
+Linfócito T CD8 :: Linfócito T citotóxico, que destrói células infectadas ou tumorais.
+# M
+MHC :: Complexo principal de histocompatibilidade: moléculas que apresentam antígenos aos linfócitos T.
+# O
+Opsonização :: Revestimento do microrganismo por anticorpos ou complemento, facilitando a fagocitose.
+# P
+Patogenicidade :: Capacidade de um microrganismo de causar doença.
+# R
+Resistência antimicrobiana :: Capacidade de um microrganismo de sobreviver a um antimicrobiano que antes o eliminava.
+# V
+Virulência :: Grau de patogenicidade, ou seja, a intensidade da doença que o microrganismo causa.
