@@ -141,21 +141,21 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 
 ### Oncologia
 - 🔴 Rastreamento de câncer ✅
-- 🔴 Emergências oncológicas
-- 🔴 Neutropenia febril
-- 🟡 Síndromes paraneoplásicas
-- ⚪ Princípios de quimioterapia
+- 🔴 Emergências oncológicas ✅
+- 🔴 Neutropenia febril ✅
+- 🟡 Síndromes paraneoplásicas ✅
+- ⚪ Princípios de quimioterapia ✅
 
 ### Reumatologia
-- 🔴 Artrite reumatoide
+- 🔴 Artrite reumatoide ✅
 - 🔴 Lúpus eritematoso sistêmico ✅
-- 🔴 Gota
-- 🔴 Febre reumática
-- 🟡 Espondiloartrites
-- 🟡 Vasculites
-- 🟡 Osteoartrite
-- 🟡 Fibromialgia
-- 🟡 Artrite séptica
+- 🔴 Gota ✅
+- 🔴 Febre reumática ✅
+- 🟡 Espondiloartrites ✅
+- 🟡 Vasculites ✅
+- 🟡 Osteoartrite ✅
+- 🟡 Fibromialgia ✅
+- 🟡 Artrite séptica ✅
 
 ### Infectologia
 - 🔴 Sepse e choque séptico ✅
@@ -378,7 +378,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 Lombalgia
 - 🟡 Ortopedia pediátrica (displasia do quadril)
 - 🟡 Lesões ligamentares do joelho
-- 🟡 Osteomielite
+- 🟡 Osteomielite ✅
 
 ### Otorrinolaringologia
 - 🔴 Otites
