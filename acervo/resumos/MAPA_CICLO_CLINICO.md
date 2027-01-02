@@ -115,29 +115,29 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 
 ### Endocrinologia e Metabologia
 - 🔴 Diabetes mellitus tipo 2: diagnóstico e tratamento ✅
-- 🔴 Diabetes tipo 1 e insulinoterapia
+- 🔴 Diabetes tipo 1 e insulinoterapia ✅
 - 🔴 Cetoacidose e estado hiperosmolar ✅
 - 🔴 Hipotireoidismo ✅
 - 🔴 Hipertireoidismo ✅
-- 🔴 Obesidade
-- 🟡 Nódulo de tireoide
-- 🟡 Insuficiência adrenal
-- 🟡 Síndrome de Cushing
+- 🔴 Obesidade ✅
+- 🟡 Nódulo de tireoide ✅
+- 🟡 Insuficiência adrenal ✅
+- 🟡 Síndrome de Cushing ✅
 - 🟡 Hiperparatireoidismo e cálcio ✅
-- 🟡 Osteoporose
-- ⚪ Hiperprolactinemia
+- 🟡 Osteoporose ✅
+- ⚪ Hiperprolactinemia ✅
 
 ### Hematologia
 - 🔴 Anemias: abordagem ✅
 - 🔴 Anemia ferropriva ✅
-- 🔴 Anemias hemolíticas e falciforme
-- 🔴 Trombofilias e TVP
-- 🟡 Anemias megaloblásticas
-- 🟡 Leucemias agudas
-- 🟡 Linfomas
-- 🟡 Mieloma múltiplo
-- 🟡 Trombocitopenias (PTI, PTT)
-- 🟡 Transfusão
+- 🔴 Anemias hemolíticas e falciforme ✅
+- 🔴 Trombofilias e TVP ✅
+- 🟡 Anemias megaloblásticas ✅
+- 🟡 Leucemias agudas ✅
+- 🟡 Linfomas ✅
+- 🟡 Mieloma múltiplo ✅
+- 🟡 Trombocitopenias (PTI, PTT) ✅
+- 🟡 Transfusão ✅
 
 ### Oncologia
 - 🔴 Rastreamento de câncer ✅
@@ -316,7 +316,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - 🔴 Doenças das vias biliares
 - 🟡 Câncer gástrico
 - 🟡 Câncer de esôfago
-- 🟡 Cirurgia bariátrica
+- 🟡 Cirurgia bariátrica ✅
 - 🟡 Câncer de pâncreas
 
 ### Coloproctologia
@@ -327,7 +327,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 
 ### Cirurgia Vascular
 - 🔴 Oclusão arterial aguda
-- 🔴 Trombose venosa profunda
+- 🔴 Trombose venosa profunda ✅
 - 🟡 Doença arterial obstrutiva periférica
 - 🟡 Aneurisma de aorta abdominal
 - 🟡 Insuficiência venosa crônica
@@ -343,7 +343,7 @@ O que estudar em cada matéria do Ciclo Clínico, por prioridade de prova.
 - ⚪ Indicações de revascularização ✅
 
 ### Cirurgia de Cabeça e Pescoço
-- 🟡 Nódulo de tireoide (cirurgia)
+- 🟡 Nódulo de tireoide (cirurgia) ✅
 - 🟡 Massas cervicais
 - ⚪ Câncer de boca e laringe
 
